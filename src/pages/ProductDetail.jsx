@@ -8,7 +8,7 @@ import SafeImage from "../components/SafeImage";
 import { cld } from "../utils/img";
 import { useCart } from "../store/cart";
 import ProductCard from "../components/ProductCard";
-import { useProduct } from "../hooks/api/useProducts";
+import { useProduct, useProducts, SHOP_CATALOGUE_PARAMS } from "../hooks/api/useProducts";
 import { useProductReviews } from "../hooks/api/useReviews";
 import ProductDetailSkeleton from "../components/ProductDetailSkeleton";
 import QuoteEnquiryModal from "../components/QuoteEnquiryModal";
@@ -248,6 +248,8 @@ export default function ProductDetail() {
   const { settings } = useSite();
 
   const { data, isLoading, isError, error, refetch, isFetching } = useProduct(identifier);
+  const { data: catalogueData } = useProducts(SHOP_CATALOGUE_PARAMS);
+  const catalogueList = catalogueData?.products || [];
   const p = data?.product;
   const related = data?.relatedProducts || [];
 
@@ -579,11 +581,18 @@ export default function ProductDetail() {
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {sizeFamily.options.map((opt) => {
+                  const matched = catalogueList.find((item) => item.sku === opt.sku);
+                  // Hide unpublished / draft family members once the catalogue is loaded so we never link to a 404.
+                  if (catalogueList.length > 0 && !matched) return null;
                   const isCurrent = opt.sku === p.sku;
+                  const targetSlug = matched?.slug || (isCurrent ? p.slug : null) || opt.sku;
+                  const livePrice = matched
+                    ? (matched.price == null ? "POA" : `$${Number(matched.price).toFixed(2).replace(/\.00$/, "")}`)
+                    : null;
                   return (
                     <Link
                       key={opt.sku}
-                      to={`/product/${opt.sku}`}
+                      to={`/product/${targetSlug}`}
                       className={`inline-flex items-center gap-2 rounded px-3 py-1.5 text-xs transition-all ${
                         isCurrent
                           ? 'border border-navy bg-navy text-white font-bold shadow-xs'
@@ -591,9 +600,9 @@ export default function ProductDetail() {
                       }`}
                     >
                       <span className="font-extrabold">{opt.name}</span>
-                      {!enquiry && opt.price && (
+                      {!enquiry && livePrice && (
                         <span className={`font-mono text-[11px] font-bold ${isCurrent ? 'text-gold' : 'text-primary'}`}>
-                          {opt.price}
+                          {livePrice}
                         </span>
                       )}
                     </Link>

@@ -64,6 +64,7 @@ function pageHtml(template, pathname, { product = null, items = null, body, cano
   const meta = getPageMeta(pathname, { product, items });
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = setTagContent(html, "name", "description", meta.desc);
+  if (meta.keywords) html = setTagContent(html, "name", "keywords", meta.keywords);
   html = setTagContent(html, "name", "robots", meta.robots);
   html = setTagContent(html, "property", "og:title", meta.title);
   html = setTagContent(html, "property", "og:description", meta.desc);
@@ -359,18 +360,6 @@ export async function prerender(outDir) {
             body: frame(categories, productBody(p, catBySlug.get(p.categorySlug), related)),
           }));
           count++;
-
-          // Prerender backwards-compatible snapshot for the SKU route with meta-refresh + canonical pointing to slug
-          if (sku && sku !== slug) {
-            const skuPath = `/product/${sku}`;
-            const redirectBody = frame(categories, `<p>Redirecting to <a href="/product/${esc(slug)}">${esc(p.name)}</a>...</p>`);
-            const redirectHtml = pageHtml(template, skuPath, {
-              product: p,
-              body: redirectBody,
-            }).replace("</head>", `    <meta http-equiv="refresh" content="0; url=/product/${esc(slug)}" />\n  </head>`);
-            await write(outDir, skuPath, redirectHtml);
-            count++;
-          }
         } catch {
           failed++; // that page falls back to the plain app shell
         }

@@ -3,6 +3,7 @@
    Node imports this file directly: keep it free of React/Vite code and keep the explicit .js extensions. */
 import { NEWS } from "../data/content.js";
 import { productImage } from "../data/images.js";
+import { PRODUCT_SEO } from "../data/productSeo.js";
 import { CATEGORY_NAMES, CATEGORY_CONTENT, subContentFor, subSlug } from "../data/seoContent.js";
 import { guideFor } from "../data/guides.js";
 import { FAQS } from "../data/company.js";
@@ -60,15 +61,28 @@ function fitDescription(text) {
   return d;
 }
 
+const DEFAULT_KEYWORDS =
+  "Truck & Trailer Parts Australia, Tail Lift Parts & Accessories, Shop Heavy Vehicle Spares, Australian Truck & Trailer Parts, Trailer Parts & Accessories Online Australia, buy online trailer parts in australia, Trailer Spare parts Australia, Trailer parts Melbourne, truck and trailer parts online, commercial truck parts, truck parts campbellfield, truck parts same day dispatch";
+
+const ROUTE_KEYWORDS = [
+  [/^\/$/, DEFAULT_KEYWORDS],
+  [/^\/shop\/tail-lifts$/, "Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lifts Australia, 1.5T tail lift, 2T aluminium tail lift, 3T steel tail lift, fleet truck parts supplier, truck parts campbellfield"],
+  [/^\/shop\/trailer-parts/, "Trailer Parts & Accessories Online Australia, trailer parts online, buy online trailer parts in australia, Trailer Spare parts Australia, trailer parts Melbourne, truck body parts, truck hardware, cam locks, door seals, cargo tracks, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"],
+  [/^\/shop\/accessories/, "truck accessories australia, trailer accessories australia, Australian Truck & Trailer Parts, heavy vehicle spare parts, commercial truck parts, truck body parts, FRP honeycomb panels, XPS insulated panels, truck toolboxes, truck parts melbourne, truck parts victoria"],
+  [/^\/shop/, "truck parts online, trailer parts online, truck and trailer parts australia, buy truck parts online australia, Shop Heavy Vehicle Spares, truck and trailer parts online, commercial truck parts, truck parts supplier, fleet truck parts supplier"],
+  [/^\/tail-lift-enquiry$/, "Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift quote, truck parts trade counter, truck parts campbellfield"],
+  [/^\/(about|contact)$/, "Aurex Truck Parts Australia, truck parts trade counter, truck parts campbellfield, truck parts melbourne, truck parts victoria, truck parts supplier, truck parts same day dispatch, fleet truck parts supplier"],
+];
+
 const META = [
-  [/^\/$/, [branded("Tail Lifts, Trailer Parts & Accessories"), "Tail lifts, trailer parts and truck body accessories from our Campbellfield VIC trade counter. Order by 2pm for same-day dispatch Australia-wide."]],
-  [/^\/shop\/tail-lifts$/, [branded("Hydraulic Tail Lifts (1.5T - 3T)"), "Hydraulic tail lifts from 1.5T aluminium to 3T steel for Australian rigids, vans and trailers, quoted to your chassis with fitment advice from our team."]],
-  [/^\/shop\/trailer-parts$/, [branded("Commercial Trailer Parts & Hardware"), "Heavy-duty cam locks, door gear, hinges, sliding post bases, coaming rails and cargo tracks, in stock at Campbellfield VIC and shipped Australia-wide."]],
-  [/^\/shop\/accessories$/, [branded("Truck & Trailer Fleet Accessories"), "Underbody toolboxes, FRP and XPS body panels, wheel nut covers, rubber buffers and workshop fittings, stocked in Campbellfield VIC for fast dispatch."]],
-  [/^\/shop(\/|$)/, [branded("Shop All Commercial Parts"), "Shop tail lifts, trailer parts and truck accessories with live stock from our Campbellfield VIC trade counter and express freight Australia-wide."]],
+  [/^\/$/, ["Truck & Trailer Parts Australia | Buy Online at Aurex", "Buy truck and trailer parts online at Aurex Australia. Explore hydraulic tail lifts, trailer hardware and truck accessories. Browse our range today!"]],
+  [/^\/shop\/tail-lifts$/, ["Hydraulic Tail Lifts Australia | Shop Online at Aurex", "Buy hydraulic truck tail lifts online at Aurex Australia. Explore aluminium and steel tail lifts in 1.5T, 2T and 3T capacities. Browse our range today!"]],
+  [/^\/shop\/trailer-parts$/, ["Trailer Parts & Hardware Australia | Buy Online", "Shop truck and trailer parts including door locks, hinges, cargo tracks, seals and latches. Browse commercial hardware online at Aurex Australia."]],
+  [/^\/shop\/accessories$/, ["Truck Body Accessories Australia | Shop Now", "Shop truck body and fleet accessories, including toolboxes, rubber buffers, wheel nut covers and composite panels at Aurex Truck Parts Australia."]],
+  [/^\/shop(\/|$)/, ["Truck & Trailer Parts Online Australia | Buy Now", "Browse hydraulic tail lifts, trailer hardware and truck accessories in one place. Find commercial truck and trailer parts online at Aurex Australia."]],
   [/^\/tail-lift-enquiry$/, [branded("Tail Lift Quote & Fitment Enquiry"), "Request a quote and fitment advice for a hydraulic tail lift. Send your chassis and body details and our Melbourne team replies within 4 business hours."]],
-  [/^\/about$/, [branded("About Us"), "Meet the Campbellfield trade counter behind the Aurex catalogue: VIN and fitment checks, exact quotes and fast freight to workshops across Australia."]],
-  [/^\/contact$/, [branded("Contact the Counter"), "Call +61 414 730 467 or send your VIN, photos and measurements for an exact price within 4 business hours. Counter open Mon to Fri, 9am to 5pm."]],
+  [/^\/about$/, ["About Aurex Truck Parts | Our Story & Expertise", "Get to know Aurex Truck Parts, an Australian supplier of truck and trailer components, hydraulic tail lifts and commercial vehicle accessories."]],
+  [/^\/contact$/, ["Contact Aurex | Truck & Trailer Parts Australia", "Contact Aurex Truck Parts Australia for truck parts, trailer components, hydraulic tail lifts and accessories. Get pricing and expert support today."]],
   [/^\/checkout$/, [branded("Checkout"), "Secure checkout for Aurex Truck Parts orders, with road and express freight Australia-wide or click-and-collect from our Campbellfield VIC counter."]],
   [/^\/track$/, [branded("Track Your Order"), "Track your Aurex Truck Parts order by order number or consignment ID and see its freight status from dispatch in Campbellfield VIC to delivery."]],
   [/^\/orders$/, [branded("My Orders"), "Your Aurex Truck Parts order history, with dispatch updates and freight tracking for every order placed on your account, all in one place."]],
@@ -81,7 +95,7 @@ const META = [
   [/^\/order-success(\/|$)/, [branded("Order Confirmed"), "Thank you for your order with Aurex Truck Parts Australia. Your commercial truck parts are being prepared for dispatch from Campbellfield VIC."]],
   [/^\/thank-you$/, [branded("Thank You"), "Thank you for contacting Aurex Truck Parts Australia. Your quotation enquiry has been received and our Campbellfield team will be in touch shortly."]],
   [/^\/policies$/, [branded("Shipping, Returns & Policies"), "Plain-English policies for Aurex Truck Parts orders in Australia: shipping and freight, returns, warranty claims, terms of sale and privacy."]],
-  [/^\/shipping$/, [branded("Shipping & Delivery Policy"), "Fast same-day dispatch from Campbellfield VIC across Australia. Road freight free over $200. Express courier and click & collect available."]],
+  [/^\/shipping$/, [branded("Shipping & Delivery Policy"), "Fast same-day dispatch from Campbellfield VIC across Australia. Flat $18 standard road freight, express courier, and 4-hour click & collect available."]],
   [/^\/returns$/, [branded("Returns & Refund Policy"), "30-day unused returns on commercial truck and trailer parts. Fast processing, replacements, and account credits from Aurex Campbellfield."]],
   [/^\/warranty$/, [branded("Warranty Policy"), "12-month commercial replacement warranty on Aurex truck and trailer body hardware, locks, hinges, and accessories."]],
   [/^\/terms$/, [branded("Terms & Conditions of Sale"), "Official terms and conditions for commercial vehicle parts sales, orders, quotations, and warranties with Aurex Truck Parts Australia."]],
@@ -224,8 +238,9 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const shopMatch = path.match(/^\/shop(?:\/([^/]+))?(?:\/([^/]+))?$/);
   const guideMatch = path.match(/^\/guides(?:\/([^/]+))?$/);
+  let keywords = (ROUTE_KEYWORDS.find(([rx]) => rx.test(path))?.[1]) || DEFAULT_KEYWORDS;
 
-  /* Product pages get the part's own name in the title and its fitment, price and stock in the description. */
+  /* Product pages prioritize curated Sheet3/DB SEO metadata (or fallback rules) with keywords & Product schema. */
   const pm = pathname.match(/^\/product\/([^/]+)/);
   let canonicalPath = path;
   if (pm) {
@@ -233,8 +248,12 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
     if (p) {
       const slug = p.slug || (p.name ? String(p.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') : p.sku);
       canonicalPath = `/product/${slug}`;
-      title = productTitle(p.name || p.sku);
-      desc = productDescription(p);
+      const curated = PRODUCT_SEO[p.sku] || PRODUCT_SEO[String(p.sku || "").toUpperCase()];
+      const rawTitle = (p.seo?.metaTitle && String(p.seo.metaTitle).trim()) || curated?.metaTitle;
+      const rawDesc = (p.seo?.metaDescription && String(p.seo.metaDescription).trim()) || curated?.metaDescription;
+      title = rawTitle ? (titleFits(rawTitle) ? rawTitle : productTitle(rawTitle)) : productTitle(p.name || p.sku);
+      desc = rawDesc || productDescription(p);
+      keywords = (p.seo?.keywords && String(p.seo.keywords).trim()) || curated?.keywords || `${p.name}, ${p.sku}, ${p.sub || ""}, ${DEFAULT_KEYWORDS}`;
       const pImg = productImage(p);
       if (pImg) {
         image = pImg.startsWith("http") ? pImg : `${SITE}${pImg}`;
@@ -302,7 +321,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
             "@type": "OfferShippingDetails",
             "shippingRate": {
               "@type": "MonetaryAmount",
-              "value": p.price >= 200 ? "0.00" : "15.00",
+              "value": "18.00",
               "currency": "AUD"
             },
             "shippingDestination": {
@@ -359,6 +378,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       if (entry) {
         title = branded(entry.title);
         desc = entry.description;
+        keywords = `${entry.name}, ${categoryName(cat)}, ${keywords}`;
         trail = [["Home", "/"], ["Shop", "/shop"], [categoryName(cat), `/shop/${cat}`], [entry.name, path]];
         if (entry.faqs?.length) {
           faqSchema = {
@@ -482,5 +502,5 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
     itemListSchema && { id: "itemlist-jsonld", data: itemListSchema },
   ].filter(Boolean);
 
-  return { title, desc: fitDescription(desc), image, robots, canonical: SITE + canonicalPath, schemas };
+  return { title, desc: fitDescription(desc), keywords, image, robots, canonical: SITE + canonicalPath, schemas };
 }

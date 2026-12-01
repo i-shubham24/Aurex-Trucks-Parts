@@ -25,12 +25,13 @@ export default function PageMeta() {
 
   useEffect(() => {
     /* Same values the build-time prerender wrote into this page's raw HTML (see src/seo/meta.js). */
-    const { title, desc, image: pageImage, robots, canonical: canonicalUrl, schemas } =
+    const { title, desc, keywords, image: pageImage, robots, canonical: canonicalUrl, schemas } =
       getPageMeta(pathname, { product: metaProduct, productMissing });
 
-    // Title & Description
+    // Title, Description & Keywords
     document.title = title;
     setMetaTag('meta[name="description"]', "content", desc);
+    if (keywords) setMetaTag('meta[name="keywords"]', "content", keywords);
     setMetaTag('meta[name="robots"]', "content", robots);
 
     // Canonical & Open Graph. index.html ships no canonical: a static one would point every route at the homepage.

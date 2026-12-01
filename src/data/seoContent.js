@@ -344,6 +344,20 @@ export const SUB_CONTENT = {
     ],
     guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
   },
+  "accessories/xps-insulated-panels": {
+    name: "XPS Insulated Panels",
+    title: "Insulated XPS Composite Panels",
+    description: "30mm closed-cell XPS insulated composite panels with food-grade FRP skins, 1200mm wide in 2800 and 3200mm lengths for refrigerated trucks.",
+    intro: "30mm extruded polystyrene (XPS) insulated composite panels with food-grade FRP gelcoat skins, 1200mm wide in 2800 and 3200mm lengths, for refrigerated van bodies and cold-chain trailers.",
+    notes: [
+      "Closed-cell XPS foam resists moisture absorption and helps limit thermal bridging across refrigerated walls and chiller boxes.",
+      "Panels are quoted to order, so send your refrigerated body dimensions and quantities to our Campbellfield trade counter.",
+    ],
+    faqs: [
+      { q: "When should I choose XPS panels over honeycomb?", a: "Choose XPS insulated panels for refrigerated trucks, chiller boxes and cold-chain haulage where thermal R-value matters; choose FRP honeycomb for dry freight bodies." },
+    ],
+    guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
+  },
 };
 
 export const subContentFor = (category, sub) => SUB_CONTENT[`${category}/${sub}`] || null;

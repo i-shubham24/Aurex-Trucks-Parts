@@ -9,107 +9,107 @@
     },
     {
       "source": "/product/ATP-ACC-17",
-      "destination": "/product/ATP-TP-119",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-road-train-510x250mm-atp-acc-17",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-18",
-      "destination": "/product/ATP-TP-120",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-oversize-510x250mm-atp-acc-18",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-19",
-      "destination": "/product/ATP-TP-121",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-long-vehicle-600x450mm-atp-acc-19",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-28",
-      "destination": "/product/ATP-TP-130",
+      "destination": "/product/3m-class-1-aluminium-rear-marking-plate-300x400mm-left-hand-atp-acc-28",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-29",
-      "destination": "/product/ATP-TP-131",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-plate-300x300mm-right-hand-atp-acc-29",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-30",
-      "destination": "/product/ATP-TP-132",
+      "destination": "/product/3m-class-1-aluminium-do-not-overtake-turning-vehicle-plate-300x100mm-atp-acc-30",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-31",
-      "destination": "/product/ATP-TP-133",
+      "destination": "/product/3m-class-1-41a-zebra-rear-marker-aluminium-plate-400x100mm-left-atp-acc-31",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-32",
-      "destination": "/product/ATP-TP-134",
+      "destination": "/product/3m-class-1-41b-zebra-rear-marker-aluminium-plate-400x100mm-right-atp-acc-32",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-35",
-      "destination": "/product/ATP-TP-137",
+      "destination": "/product/3m-class-1-reflective-sign-with-aluminium-plate-615a-600x150mm-left-atp-acc-35",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-ACC-36",
-      "destination": "/product/ATP-TP-138",
+      "destination": "/product/3m-class-1-reflective-sign-with-aluminium-plate-615b-600x150mm-right-atp-acc-36",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-01",
-      "destination": "/product/ATP-ACC-06",
+      "destination": "/product/frp-honeycomb-side-panel-4300x2300x20mm-atp-bp-01",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-02",
-      "destination": "/product/ATP-ACC-07",
+      "destination": "/product/frp-honeycomb-front-panel-2400x2300x20mm-atp-bp-02",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-03",
-      "destination": "/product/ATP-ACC-08",
+      "destination": "/product/frp-honeycomb-door-panel-2400x1200x20mm-atp-bp-03",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-04",
-      "destination": "/product/ATP-ACC-09",
+      "destination": "/product/frp-honeycomb-door-panel-2800x1200x20mm-atp-bp-04",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-05",
-      "destination": "/product/ATP-ACC-10",
+      "destination": "/product/frp-honeycomb-door-panel-3200x1200x20mm-atp-bp-05",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-06",
-      "destination": "/product/ATP-ACC-11",
+      "destination": "/product/frp-plywood-door-panel-2400x1200x20mm-atp-bp-06",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-07",
-      "destination": "/product/ATP-ACC-12",
+      "destination": "/product/frp-plywood-door-panel-2800x1200x20mm-atp-bp-07",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-08",
-      "destination": "/product/ATP-ACC-13",
+      "destination": "/product/frp-plywood-door-panel-3200x1200x20mm-atp-bp-08",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-09",
-      "destination": "/product/ATP-ACC-14",
+      "destination": "/product/insulated-xps-composite-panel-2800x1200x30mm-atp-bp-09",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-10",
-      "destination": "/product/ATP-ACC-15",
+      "destination": "/product/insulated-xps-composite-panel-3200x1200x30mm-atp-bp-10",
       "statusCode": 301
     },
     {
       "source": "/product/ATP-BP-11",
-      "destination": "/product/ATP-ACC-16",
+      "destination": "/product/frp-honeycomb-side-panel-4300x2300x20mm-industrial-raw-edge--atp-bp-11",
       "statusCode": 301
     },
     {
@@ -240,6 +240,1626 @@
     {
       "source": "/product/ATP-BP-13",
       "destination": "/shop/accessories",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-19",
+      "destination": "/shop/trailer-parts/door-hardware",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/dn16-paddle-handle-latch-304-stainless-polished",
+      "destination": "/shop/trailer-parts/door-hardware",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/dn16-paddle-handle-latch-304-stainless-polished-atp-tp-19",
+      "destination": "/shop/trailer-parts/door-hardware",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-01",
+      "destination": "/product/rubber-buffer-atp-acc-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rubber-buffer",
+      "destination": "/product/rubber-buffer-atp-acc-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rubber-buffer-250x80",
+      "destination": "/product/rubber-buffer-atp-acc-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-02",
+      "destination": "/product/steel-tool-box-1200x450x400-atp-acc-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-tool-box-1200x450x400",
+      "destination": "/product/steel-tool-box-1200x450x400-atp-acc-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-03",
+      "destination": "/product/chrome-plastic-wheel-nut-covers-32mm-push-on-pack-of-10-atp-acc-03",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/chrome-plastic-wheel-nut-covers-32mm-push-on-pack-of-10",
+      "destination": "/product/chrome-plastic-wheel-nut-covers-32mm-push-on-pack-of-10-atp-acc-03",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-04",
+      "destination": "/product/chrome-plastic-wheel-nut-covers-33mm-push-on-pack-of-10-atp-acc-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/chrome-plastic-wheel-nut-covers-33mm-push-on-pack-of-10",
+      "destination": "/product/chrome-plastic-wheel-nut-covers-33mm-push-on-pack-of-10-atp-acc-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-05",
+      "destination": "/product/heavy-duty-d-section-rubber-buffer-280mm-atp-acc-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-d-section-rubber-buffer-280mm",
+      "destination": "/product/heavy-duty-d-section-rubber-buffer-280mm-atp-acc-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-rubber-buffer-280mm",
+      "destination": "/product/heavy-duty-d-section-rubber-buffer-280mm-atp-acc-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-06",
+      "destination": "/product/frp-honeycomb-side-panel-4300x2300x20mm-atp-bp-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-honeycomb-side-panel-4300x2300x20mm",
+      "destination": "/product/frp-honeycomb-side-panel-4300x2300x20mm-atp-bp-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-07",
+      "destination": "/product/frp-honeycomb-front-panel-2400x2300x20mm-atp-bp-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-honeycomb-front-panel-2400x2300x20mm",
+      "destination": "/product/frp-honeycomb-front-panel-2400x2300x20mm-atp-bp-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-08",
+      "destination": "/product/frp-honeycomb-door-panel-2400x1200x20mm-atp-bp-03",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-honeycomb-door-panel-2400x1200x20mm",
+      "destination": "/product/frp-honeycomb-door-panel-2400x1200x20mm-atp-bp-03",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-09",
+      "destination": "/product/frp-honeycomb-door-panel-2800x1200x20mm-atp-bp-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-honeycomb-door-panel-2800x1200x20mm",
+      "destination": "/product/frp-honeycomb-door-panel-2800x1200x20mm-atp-bp-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-10",
+      "destination": "/product/frp-honeycomb-door-panel-3200x1200x20mm-atp-bp-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-honeycomb-door-panel-3200x1200x20mm",
+      "destination": "/product/frp-honeycomb-door-panel-3200x1200x20mm-atp-bp-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-11",
+      "destination": "/product/frp-plywood-door-panel-2400x1200x20mm-atp-bp-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-plywood-door-panel-2400x1200x20mm",
+      "destination": "/product/frp-plywood-door-panel-2400x1200x20mm-atp-bp-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-12",
+      "destination": "/product/frp-plywood-door-panel-2800x1200x20mm-atp-bp-07",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-plywood-door-panel-2800x1200x20mm",
+      "destination": "/product/frp-plywood-door-panel-2800x1200x20mm-atp-bp-07",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-13",
+      "destination": "/product/frp-plywood-door-panel-3200x1200x20mm-atp-bp-08",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-plywood-door-panel-3200x1200x20mm",
+      "destination": "/product/frp-plywood-door-panel-3200x1200x20mm-atp-bp-08",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-14",
+      "destination": "/product/insulated-xps-composite-panel-2800x1200x30mm-atp-bp-09",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/insulated-xps-composite-panel-2800x1200x30mm",
+      "destination": "/product/insulated-xps-composite-panel-2800x1200x30mm-atp-bp-09",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-15",
+      "destination": "/product/insulated-xps-composite-panel-3200x1200x30mm-atp-bp-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/insulated-xps-composite-panel-3200x1200x30mm",
+      "destination": "/product/insulated-xps-composite-panel-3200x1200x30mm-atp-bp-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-ACC-16",
+      "destination": "/product/frp-honeycomb-side-panel-4300x2300x20mm-industrial-raw-edge--atp-bp-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/frp-honeycomb-side-panel-4300x2300x20mm-industrial-raw-edge",
+      "destination": "/product/frp-honeycomb-side-panel-4300x2300x20mm-industrial-raw-edge--atp-bp-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TL-01",
+      "destination": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2400-24v-atp-tl-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2400-24v",
+      "destination": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2400-24v-atp-tl-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TL-02",
+      "destination": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2200-24v-atp-tl-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/2-0t-cantilever-tail-lift-2450x2200-aluminium",
+      "destination": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2200-24v-atp-tl-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2200-24v",
+      "destination": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2200-24v-atp-tl-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TL-03",
+      "destination": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2600-24v-atp-tl-03",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2600-24v",
+      "destination": "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2600-24v-atp-tl-03",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TL-04",
+      "destination": "/product/hydraulic-tail-lift-15t-aluminium-w2450xh2400-24v-atp-tl-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hydraulic-tail-lift-1-5t-aluminium-w2450xh2400-24v",
+      "destination": "/product/hydraulic-tail-lift-15t-aluminium-w2450xh2400-24v-atp-tl-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hydraulic-tail-lift-15t-aluminium-w2450xh2400-24v",
+      "destination": "/product/hydraulic-tail-lift-15t-aluminium-w2450xh2400-24v-atp-tl-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TL-05",
+      "destination": "/product/hydraulic-tail-lift-3t-steel-w2450xh2600-24v-atp-tl-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3-0t-cantilever-tail-lift-2450x2600-high-tensile-steel",
+      "destination": "/product/hydraulic-tail-lift-3t-steel-w2450xh2600-24v-atp-tl-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hydraulic-tail-lift-3t-steel-w2450xh2600-24v",
+      "destination": "/product/hydraulic-tail-lift-3t-steel-w2450xh2600-24v-atp-tl-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TL-06",
+      "destination": "/product/hydraulic-power-unit-12v-22kw-cw-accessories-atp-tl-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hydraulic-power-unit-12v-2-2kw-c-w-accessories",
+      "destination": "/product/hydraulic-power-unit-12v-22kw-cw-accessories-atp-tl-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hydraulic-power-unit-12v-22kw-cw-accessories",
+      "destination": "/product/hydraulic-power-unit-12v-22kw-cw-accessories-atp-tl-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-01",
+      "destination": "/product/27mm-steel-door-locking-gear-200l200r-atp-tp-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/27mm-commercial-door-locking-gear-kit-with-lever-handle-200l-200r",
+      "destination": "/product/27mm-steel-door-locking-gear-200l200r-atp-tp-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/27mm-steel-door-locking-gear-200l200r",
+      "destination": "/product/27mm-steel-door-locking-gear-200l200r-atp-tp-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/27mm-truck-body-door-locking-gear-kit-with-lever-handle-l-r",
+      "destination": "/product/27mm-steel-door-locking-gear-200l200r-atp-tp-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/door-gear-sub-assembly-27mm-steel",
+      "destination": "/product/27mm-steel-door-locking-gear-200l200r-atp-tp-01",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-02",
+      "destination": "/product/27mm-steel-door-locking-gear-without-latch-atp-tp-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/27mm-commercial-cam-gear-sub-assembly-less-operating-handle",
+      "destination": "/product/27mm-steel-door-locking-gear-without-latch-atp-tp-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/27mm-steel-door-locking-gear-without-latch",
+      "destination": "/product/27mm-steel-door-locking-gear-without-latch-atp-tp-02",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-04",
+      "destination": "/product/steel-hinges-atp-tp-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-steel-rear-door-hinge-with-weld-lug-280mm",
+      "destination": "/product/steel-hinges-atp-tp-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-hinges",
+      "destination": "/product/steel-hinges-atp-tp-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/strap-hinge-300mm-rear-door",
+      "destination": "/product/steel-hinges-atp-tp-04",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-05",
+      "destination": "/product/steel-hinges-atp-tp-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-steel-rear-door-strap-hinge-with-bolt-lug-280mm",
+      "destination": "/product/steel-hinges-atp-tp-05",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-06",
+      "destination": "/product/side-door-hinge-stainless-304-polished-atp-tp-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/side-door-hinge-stainless-304-polished",
+      "destination": "/product/side-door-hinge-stainless-304-polished-atp-tp-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-07",
+      "destination": "/product/steel-q-track-45m-atp-tp-07",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-q-track-4-5m",
+      "destination": "/product/steel-q-track-45m-atp-tp-07",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-q-track-45m",
+      "destination": "/product/steel-q-track-45m-atp-tp-07",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-08",
+      "destination": "/product/304-stainless-steel-q-track-45m-atp-tp-08",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/304-stainless-steel-q-track-4-5m",
+      "destination": "/product/304-stainless-steel-q-track-45m-atp-tp-08",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/304-stainless-steel-q-track-45m",
+      "destination": "/product/304-stainless-steel-q-track-45m-atp-tp-08",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-09",
+      "destination": "/product/steel-f-track-3050x132x2mm-atp-tp-09",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-f-track-3050x132x2mm",
+      "destination": "/product/steel-f-track-3050x132x2mm-atp-tp-09",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-10",
+      "destination": "/product/iron-column-zinc-plated-atp-tp-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/iron-column-zinc-plated",
+      "destination": "/product/iron-column-zinc-plated-atp-tp-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/slide-post-base-zinc-plated",
+      "destination": "/product/iron-column-zinc-plated-atp-tp-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-100",
+      "destination": "/product/heavy-duty-slide-out-step-ladder-2-step-zinc-plated-640x390mm-atp-tp-100",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-slide-out-step-ladder-2-step-zinc-plated-640x390mm",
+      "destination": "/product/heavy-duty-slide-out-step-ladder-2-step-zinc-plated-640x390mm-atp-tp-100",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/slide-out-step-ladder-2-step-640x390mm",
+      "destination": "/product/heavy-duty-slide-out-step-ladder-2-step-zinc-plated-640x390mm-atp-tp-100",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-101",
+      "destination": "/product/tipper-tail-gate-lock-bolt-25mm-dia-x-113mm-length-atp-tp-101",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/tipper-tail-gate-grain-lock-bolt-25mm-dia-x-113mm-length",
+      "destination": "/product/tipper-tail-gate-lock-bolt-25mm-dia-x-113mm-length-atp-tp-101",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/tipper-tail-gate-lock-bolt-25mm-dia-x-113mm-length",
+      "destination": "/product/tipper-tail-gate-lock-bolt-25mm-dia-x-113mm-length-atp-tp-101",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-102",
+      "destination": "/product/aluminium-tipper-tailgate-grain-lock-25mm-dia-x-88mm-length-atp-tp-102",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-tipper-tailgate-grain-lock-25mm-dia-x-88mm-length",
+      "destination": "/product/aluminium-tipper-tailgate-grain-lock-25mm-dia-x-88mm-length-atp-tp-102",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-108",
+      "destination": "/product/dangerous-goods-15-flip-multi-hazard-sign-350x350mm-aluminium-atp-acc-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/dangerous-goods-15-flip-multi-hazard-sign-350x350mm-aluminium",
+      "destination": "/product/dangerous-goods-15-flip-multi-hazard-sign-350x350mm-aluminium-atp-acc-06",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-109",
+      "destination": "/product/dangerous-goods-15-flip-multi-hazard-sign-350x350mm-abs-atp-acc-07",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/dangerous-goods-15-flip-multi-hazard-sign-350x350mm-abs",
+      "destination": "/product/dangerous-goods-15-flip-multi-hazard-sign-350x350mm-abs-atp-acc-07",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-11",
+      "destination": "/product/canvas-stand-1995wx1600h-steel-powder-coated-atp-tp-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/canvas-stand-1995wx1600h-steel-powder-coated",
+      "destination": "/product/canvas-stand-1995wx1600h-steel-powder-coated-atp-tp-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/guangzhou-heavy-duty-canvas-support-stand-1995mm-width",
+      "destination": "/product/canvas-stand-1995wx1600h-steel-powder-coated-atp-tp-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-canvas-support-stand-1995mm-width",
+      "destination": "/product/canvas-stand-1995wx1600h-steel-powder-coated-atp-tp-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-110",
+      "destination": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x400mm-left-hand-atp-acc-08",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x400mm-left-hand",
+      "destination": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x400mm-left-hand-atp-acc-08",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-111",
+      "destination": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x400mm-right-hand-atp-acc-09",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x400mm-right-hand",
+      "destination": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x400mm-right-hand-atp-acc-09",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-112",
+      "destination": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x300mm-left-hand-atp-acc-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x300mm-left-hand",
+      "destination": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x300mm-left-hand-atp-acc-10",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-113",
+      "destination": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x300mm-right-hand-atp-acc-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x300mm-right-hand",
+      "destination": "/product/3m-class-1-reflective-rear-marker-plate-sticker-300x300mm-right-hand-atp-acc-11",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-114",
+      "destination": "/product/3m-class-1-reflective-zebra-strip-sticker-400x100mm-41a-left-atp-acc-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-reflective-zebra-strip-sticker-400x100mm-41a-left",
+      "destination": "/product/3m-class-1-reflective-zebra-strip-sticker-400x100mm-41a-left-atp-acc-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-115",
+      "destination": "/product/3m-class-1-reflective-zebra-strip-sticker-400x100mm-41b-right-atp-acc-13",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-reflective-zebra-strip-sticker-400x100mm-41b-right",
+      "destination": "/product/3m-class-1-reflective-zebra-strip-sticker-400x100mm-41b-right-atp-acc-13",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-116",
+      "destination": "/product/3m-class-1-vehicle-zebra-rear-marker-sticker-600x150mm-left-side-atp-acc-14",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-vehicle-zebra-rear-marker-sticker-600x150mm-left-side",
+      "destination": "/product/3m-class-1-vehicle-zebra-rear-marker-sticker-600x150mm-left-side-atp-acc-14",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-117",
+      "destination": "/product/3m-class-1-vehicle-zebra-rear-marker-sticker-600x150mm-right-side-atp-acc-15",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-vehicle-zebra-rear-marker-sticker-600x150mm-right-side",
+      "destination": "/product/3m-class-1-vehicle-zebra-rear-marker-sticker-600x150mm-right-side-atp-acc-15",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-118",
+      "destination": "/product/3m-class-1-do-not-overtake-turning-vehicle-sticker-300x100mm-atp-acc-16",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-do-not-overtake-turning-vehicle-sticker-300x100mm",
+      "destination": "/product/3m-class-1-do-not-overtake-turning-vehicle-sticker-300x100mm-atp-acc-16",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-119",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-road-train-510x250mm-atp-acc-17",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-aluminium-rear-marker-sign-road-train-510x250mm",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-road-train-510x250mm-atp-acc-17",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-12",
+      "destination": "/product/canvas-stand-2045wx1600h-steel-powder-coated-atp-tp-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/canvas-stand-2045wx1600h-steel-powder-coated",
+      "destination": "/product/canvas-stand-2045wx1600h-steel-powder-coated-atp-tp-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/guangzhou-heavy-duty-canvas-support-stand-2045mm-width",
+      "destination": "/product/canvas-stand-2045wx1600h-steel-powder-coated-atp-tp-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-canvas-support-stand-2045mm-width",
+      "destination": "/product/canvas-stand-2045wx1600h-steel-powder-coated-atp-tp-12",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-120",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-oversize-510x250mm-atp-acc-18",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-aluminium-rear-marker-sign-oversize-510x250mm",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-oversize-510x250mm-atp-acc-18",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-121",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-long-vehicle-600x450mm-atp-acc-19",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-aluminium-rear-marker-sign-long-vehicle-600x450mm",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-sign-long-vehicle-600x450mm-atp-acc-19",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-13",
+      "destination": "/product/canvas-stand-1250wx1600h-steel-powder-coated-atp-tp-13",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/canvas-stand-1250wx1600h-steel-powder-coated",
+      "destination": "/product/canvas-stand-1250wx1600h-steel-powder-coated-atp-tp-13",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/guangzhou-heavy-duty-canvas-support-stand-1250mm-width",
+      "destination": "/product/canvas-stand-1250wx1600h-steel-powder-coated-atp-tp-13",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-canvas-support-stand-1250mm-width",
+      "destination": "/product/canvas-stand-1250wx1600h-steel-powder-coated-atp-tp-13",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-130",
+      "destination": "/product/3m-class-1-aluminium-rear-marking-plate-300x400mm-left-hand-atp-acc-28",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-aluminium-rear-marking-plate-300x400mm-left-hand",
+      "destination": "/product/3m-class-1-aluminium-rear-marking-plate-300x400mm-left-hand-atp-acc-28",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-131",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-plate-300x300mm-right-hand-atp-acc-29",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-aluminium-rear-marker-plate-300x300mm-right-hand",
+      "destination": "/product/3m-class-1-aluminium-rear-marker-plate-300x300mm-right-hand-atp-acc-29",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-132",
+      "destination": "/product/3m-class-1-aluminium-do-not-overtake-turning-vehicle-plate-300x100mm-atp-acc-30",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-aluminium-do-not-overtake-turning-vehicle-plate-300x100mm",
+      "destination": "/product/3m-class-1-aluminium-do-not-overtake-turning-vehicle-plate-300x100mm-atp-acc-30",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-133",
+      "destination": "/product/3m-class-1-41a-zebra-rear-marker-aluminium-plate-400x100mm-left-atp-acc-31",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-41a-zebra-rear-marker-aluminium-plate-400x100mm-left",
+      "destination": "/product/3m-class-1-41a-zebra-rear-marker-aluminium-plate-400x100mm-left-atp-acc-31",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-41a-zebra-rear-marker-aluminium-plate-400x100mm-left-hand",
+      "destination": "/product/3m-class-1-41a-zebra-rear-marker-aluminium-plate-400x100mm-left-atp-acc-31",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-134",
+      "destination": "/product/3m-class-1-41b-zebra-rear-marker-aluminium-plate-400x100mm-right-atp-acc-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-41b-zebra-rear-marker-aluminium-plate-400x100mm-right",
+      "destination": "/product/3m-class-1-41b-zebra-rear-marker-aluminium-plate-400x100mm-right-atp-acc-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-41b-zebra-rear-marker-aluminium-plate-400x100mm-right-hand",
+      "destination": "/product/3m-class-1-41b-zebra-rear-marker-aluminium-plate-400x100mm-right-atp-acc-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-137",
+      "destination": "/product/3m-class-1-reflective-sign-with-aluminium-plate-615a-600x150mm-left-atp-acc-35",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-reflective-sign-with-aluminium-plate-615a-600x150mm-left",
+      "destination": "/product/3m-class-1-reflective-sign-with-aluminium-plate-615a-600x150mm-left-atp-acc-35",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-138",
+      "destination": "/product/3m-class-1-reflective-sign-with-aluminium-plate-615b-600x150mm-right-atp-acc-36",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/3m-class-1-reflective-sign-with-aluminium-plate-615b-600x150mm-right",
+      "destination": "/product/3m-class-1-reflective-sign-with-aluminium-plate-615b-600x150mm-right-atp-acc-36",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-14",
+      "destination": "/product/steel-cargo-bar-with-handle-atp-tp-14",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/adjustable-heavy-duty-steel-cargo-shoring-bar-with-quick-release-lever-handle",
+      "destination": "/product/steel-cargo-bar-with-handle-atp-tp-14",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/adjustable-steel-cargo-shoring-bar-with-handle",
+      "destination": "/product/steel-cargo-bar-with-handle-atp-tp-14",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-cargo-bar-with-handle",
+      "destination": "/product/steel-cargo-bar-with-handle-atp-tp-14",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-15",
+      "destination": "/product/steel-spring-bolt-atp-tp-15",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-spring-bolt",
+      "destination": "/product/steel-spring-bolt-atp-tp-15",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-16",
+      "destination": "/product/steel-end-fitting-with-strap-atp-tp-16",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/f-track-spring-loaded-end-fitting-with-50mm-webbing-strap",
+      "destination": "/product/steel-end-fitting-with-strap-atp-tp-16",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-end-fitting-with-strap",
+      "destination": "/product/steel-end-fitting-with-strap-atp-tp-16",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-17",
+      "destination": "/product/steel-end-fitting-with-strap-atp-tp-17",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/e-and-q-track-heavy-duty-end-fitting-with-webbing-strap-and-forged-snap-hook",
+      "destination": "/product/steel-end-fitting-with-strap-atp-tp-17",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/e-q-track-end-fitting-with-webbing-strap-forged-snap-hook",
+      "destination": "/product/steel-end-fitting-with-strap-atp-tp-17",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-21",
+      "destination": "/product/stainless-steel-handle-atp-tp-21",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/stainless-steel-handle",
+      "destination": "/product/stainless-steel-handle-atp-tp-21",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-rear-door-grab-handle-stainless-steel-335mmx63mm",
+      "destination": "/product/stainless-steel-handle-atp-tp-21",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-23",
+      "destination": "/product/228mm-steel-hinges-atp-tp-23",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/228mm-steel-hinges",
+      "destination": "/product/228mm-steel-hinges-atp-tp-23",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/commercial-van-rear-door-stamped-steel-hinge-228mm",
+      "destination": "/product/228mm-steel-hinges-atp-tp-23",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rear-door-steel-hinge-228mm",
+      "destination": "/product/228mm-steel-hinges-atp-tp-23",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-24",
+      "destination": "/product/235mm-304-stainless-steel-hinges-atp-tp-24",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/235mm-304-stainless-steel-hinges",
+      "destination": "/product/235mm-304-stainless-steel-hinges-atp-tp-24",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/commercial-rear-door-304-stainless-steel-hinge-235mm",
+      "destination": "/product/235mm-304-stainless-steel-hinges-atp-tp-24",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/commercial-rear-door-304-stainless-steel-strap-hinge-235mm",
+      "destination": "/product/235mm-304-stainless-steel-hinges-atp-tp-24",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-26",
+      "destination": "/product/plastic-end-cap-atp-tp-26",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cargo-f-track-safety-end-cap-suits-85mm-track-profile",
+      "destination": "/product/plastic-end-cap-atp-tp-26",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/plastic-end-cap",
+      "destination": "/product/plastic-end-cap-atp-tp-26",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-27",
+      "destination": "/product/plastic-end-cap-atp-tp-27",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cargo-e-track-safety-end-cap-suits-132mm-track-profile",
+      "destination": "/product/plastic-end-cap-atp-tp-27",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-28",
+      "destination": "/product/roller-atp-tp-28",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/curtainsider-track-roller-assembly-with-threaded-stem-and-dual-lock-nuts",
+      "destination": "/product/roller-atp-tp-28",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/curtainsider-track-roller-assembly-with-threaded-stem-dual-lock-nuts",
+      "destination": "/product/roller-atp-tp-28",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/roller",
+      "destination": "/product/roller-atp-tp-28",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-29",
+      "destination": "/product/pvc-door-seal-20mm-x-5m-atp-tp-29",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pvc-door-seal-20mm-x-5m",
+      "destination": "/product/pvc-door-seal-20mm-x-5m-atp-tp-29",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-30",
+      "destination": "/product/pvc-door-seal-25mm-x-5m-atp-tp-30",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pvc-door-seal-25mm-x-5m",
+      "destination": "/product/pvc-door-seal-25mm-x-5m-atp-tp-30",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-31",
+      "destination": "/product/pvc-door-seal-30mm-x-4m-atp-tp-31",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pvc-door-seal-30mm-x-4m",
+      "destination": "/product/pvc-door-seal-30mm-x-4m-atp-tp-31",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-32",
+      "destination": "/product/pvc-door-seal-55mm-x-42m-atp-tp-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pvc-door-seal-55mm-x-4-2m",
+      "destination": "/product/pvc-door-seal-55mm-x-42m-atp-tp-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pvc-door-seal-55mm-x-42m",
+      "destination": "/product/pvc-door-seal-55mm-x-42m-atp-tp-32",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-33",
+      "destination": "/product/pvc-door-seal-85mm-x-5m-atp-tp-33",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pvc-door-seal-85mm-x-5m",
+      "destination": "/product/pvc-door-seal-85mm-x-5m-atp-tp-33",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-34",
+      "destination": "/product/pvc-door-seal-j-profile-25x30mm-x-5m-atp-tp-34",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/door-seal-j-profile-25x30mm-x-5m",
+      "destination": "/product/pvc-door-seal-j-profile-25x30mm-x-5m-atp-tp-34",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pvc-door-seal-j-profile-25x30mm-x-5m",
+      "destination": "/product/pvc-door-seal-j-profile-25x30mm-x-5m-atp-tp-34",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-35",
+      "destination": "/product/rubber-door-seal-30x55mm-atp-tp-35",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/epdm-rubber-door-seal-roll",
+      "destination": "/product/rubber-door-seal-30x55mm-atp-tp-35",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rubber-door-seal-30x55mm",
+      "destination": "/product/rubber-door-seal-30x55mm-atp-tp-35",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-36",
+      "destination": "/product/door-seal-grey-pvc-corner-tab-atp-tp-36",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/door-seal-grey-pvc-corner-tab",
+      "destination": "/product/door-seal-grey-pvc-corner-tab-atp-tp-36",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-37",
+      "destination": "/product/door-seal-black-rubber-corner-tab-atp-tp-37",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/door-seal-black-rubber-corner-tab",
+      "destination": "/product/door-seal-black-rubber-corner-tab-atp-tp-37",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-42",
+      "destination": "/product/side-door-steel-hinge-85x206mm-atp-tp-42",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/side-door-steel-hinge-85x206mm",
+      "destination": "/product/side-door-steel-hinge-85x206mm-atp-tp-42",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/side-door-steel-hinge-85x228mm",
+      "destination": "/product/side-door-steel-hinge-85x206mm-atp-tp-42",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-43",
+      "destination": "/product/rear-door-stainless-steel-hinge-260mm-with-bolt-lug-atp-tp-43",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rear-door-stainless-steel-hinge-260mm-with-bolt",
+      "destination": "/product/rear-door-stainless-steel-hinge-260mm-with-bolt-lug-atp-tp-43",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rear-door-stainless-steel-hinge-260mm-with-bolt-lug",
+      "destination": "/product/rear-door-stainless-steel-hinge-260mm-with-bolt-lug-atp-tp-43",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-45",
+      "destination": "/product/heavy-duty-door-cam-lock-kit-suits-34mm-pipe-atp-tp-45",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/door-cam-lock-kit-suits-34mm-pipe",
+      "destination": "/product/heavy-duty-door-cam-lock-kit-suits-34mm-pipe-atp-tp-45",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-door-cam-lock-kit-suits-34mm-pipe",
+      "destination": "/product/heavy-duty-door-cam-lock-kit-suits-34mm-pipe-atp-tp-45",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-47",
+      "destination": "/product/door-cam-lock-kit-suits-22mm-pipe-with-10mm-handle-atp-tp-47",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/door-cam-lock-kit-suits-22mm-pipe-with-10mm-handle",
+      "destination": "/product/door-cam-lock-kit-suits-22mm-pipe-with-10mm-handle-atp-tp-47",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-48",
+      "destination": "/product/curtain-tensioner-ht-left-hand-atp-tp-48",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/curtain-tensioner-ht-01",
+      "destination": "/product/curtain-tensioner-ht-left-hand-atp-tp-48",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/curtain-tensioner-ht-left-hand",
+      "destination": "/product/curtain-tensioner-ht-left-hand-atp-tp-48",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-49",
+      "destination": "/product/curtain-tensioner-ht-right-hand-atp-tp-49",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/curtain-tensioner-ht-02",
+      "destination": "/product/curtain-tensioner-ht-right-hand-atp-tp-49",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/curtain-tensioner-ht-right-hand",
+      "destination": "/product/curtain-tensioner-ht-right-hand-atp-tp-49",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-50",
+      "destination": "/product/cargo-o-track-85mm-zinc-plated-30m-atp-tp-50",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cargo-o-track-85mm-x-3m-zinc-plated",
+      "destination": "/product/cargo-o-track-85mm-zinc-plated-30m-atp-tp-50",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cargo-o-track-85mm-zinc-plated-30m",
+      "destination": "/product/cargo-o-track-85mm-zinc-plated-30m-atp-tp-50",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-52",
+      "destination": "/product/cargo-e-track-zinc-plated-132mm-30m-atp-tp-52",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cargo-e-track-zinc-plated-132mm-30m",
+      "destination": "/product/cargo-e-track-zinc-plated-132mm-30m-atp-tp-52",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cargo-i-track-zinc-plated-132mm-3-0m",
+      "destination": "/product/cargo-e-track-zinc-plated-132mm-30m-atp-tp-52",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-54",
+      "destination": "/product/cargo-e-track-heavy-duty-zinc-plated-30m-x-132mm-atp-tp-54",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cargo-e-track-heavy-duty-zinc-plated-30m-x-132mm",
+      "destination": "/product/cargo-e-track-heavy-duty-zinc-plated-30m-x-132mm-atp-tp-54",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cargo-e-track-zinc-plated-3-0m-x-132mm",
+      "destination": "/product/cargo-e-track-heavy-duty-zinc-plated-30m-x-132mm-atp-tp-54",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-58",
+      "destination": "/product/heavy-duty-door-retainer-steel-atp-tp-58",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-door-retainer-steel",
+      "destination": "/product/heavy-duty-door-retainer-steel-atp-tp-58",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-door-retainer-steel",
+      "destination": "/product/heavy-duty-door-retainer-steel-atp-tp-58",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-59",
+      "destination": "/product/heavy-duty-door-retainer-stainless-steel-atp-tp-59",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/door-retainer-stainless-steel",
+      "destination": "/product/heavy-duty-door-retainer-stainless-steel-atp-tp-59",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-door-retainer-stainless-steel",
+      "destination": "/product/heavy-duty-door-retainer-stainless-steel-atp-tp-59",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-60",
+      "destination": "/product/universal-truck-door-retainer-zinc-plated-545mm-arm-432mm-atp-tp-60",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/universal-truck-door-retainer-zinc-plated-545mm-arm-432mm",
+      "destination": "/product/universal-truck-door-retainer-zinc-plated-545mm-arm-432mm-atp-tp-60",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-61",
+      "destination": "/product/universal-truck-door-retainer-zinc-plated-502mm-arm-274mm-atp-tp-61",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/universal-truck-door-retainer-zinc-plated-502mm-arm-274mm",
+      "destination": "/product/universal-truck-door-retainer-zinc-plated-502mm-arm-274mm-atp-tp-61",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-62",
+      "destination": "/product/universal-truck-door-retainer-aluminium-body-490mm-arm-280mm-atp-tp-62",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/universal-truck-door-retainer-aluminium-body-490mm-arm-280mm",
+      "destination": "/product/universal-truck-door-retainer-aluminium-body-490mm-arm-280mm-atp-tp-62",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-63",
+      "destination": "/product/stainless-steel-recessed-paddle-lock-kit-152x320mm-atp-tp-63",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/recessed-paddle-handle-kit-152x320mm-stainless-steel",
+      "destination": "/product/stainless-steel-recessed-paddle-lock-kit-152x320mm-atp-tp-63",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/stainless-steel-recessed-paddle-lock-kit-152x320mm",
+      "destination": "/product/stainless-steel-recessed-paddle-lock-kit-152x320mm-atp-tp-63",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-64",
+      "destination": "/product/paddle-lock-kit-left-hand-105x25mm-atp-tp-64",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/paddle-lock-kit-left-hand-105x25mm",
+      "destination": "/product/paddle-lock-kit-left-hand-105x25mm-atp-tp-64",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-65",
+      "destination": "/product/flush-mount-paddle-lock-heavy-duty-black-powder-coated-atp-tp-65",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/flush-mount-paddle-lock-heavy-duty-black-powder-coated",
+      "destination": "/product/flush-mount-paddle-lock-heavy-duty-black-powder-coated-atp-tp-65",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-67",
+      "destination": "/product/flush-mount-paddle-lock-stainless-steel-with-blind-mount-atp-tp-67",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/flush-mount-paddle-lock-stainless-steel-with-blind-mount",
+      "destination": "/product/flush-mount-paddle-lock-stainless-steel-with-blind-mount-atp-tp-67",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-68",
+      "destination": "/product/stainless-steel-t-handle-paddle-lock-atp-tp-68",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/stainless-steel-t-handle-paddle-lock",
+      "destination": "/product/stainless-steel-t-handle-paddle-lock-atp-tp-68",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/stainless-steel-t-handle-paddle-lock-318mmx-152mm",
+      "destination": "/product/stainless-steel-t-handle-paddle-lock-atp-tp-68",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-69",
+      "destination": "/product/radius-guard-mounting-bracket-semi-trailer-atp-tp-69",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/radius-guard-mounting-bracket",
+      "destination": "/product/radius-guard-mounting-bracket-semi-trailer-atp-tp-69",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/radius-guard-mounting-bracket-semi-trailer",
+      "destination": "/product/radius-guard-mounting-bracket-semi-trailer-atp-tp-69",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-70",
+      "destination": "/product/sliding-post-base-locking-assembly-for-curtain-siders-atp-tp-70",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/sliding-post-base-locking-assembly-for-curtain-siders",
+      "destination": "/product/sliding-post-base-locking-assembly-for-curtain-siders-atp-tp-70",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-71",
+      "destination": "/product/steel-curtain-truck-gate-1220x1500mm-atp-tp-71",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-curtain-truck-gate-1220x1500mm",
+      "destination": "/product/steel-curtain-truck-gate-1220x1500mm-atp-tp-71",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/steel-gate-1220x1500mm-curtain-truck-side-gate",
+      "destination": "/product/steel-curtain-truck-gate-1220x1500mm-atp-tp-71",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-72",
+      "destination": "/product/weld-on-gate-pocket-4-inch-for-truck-bodies-atp-tp-72",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/weld-on-gate-pocket-4-inch-for-truck-bodies",
+      "destination": "/product/weld-on-gate-pocket-4-inch-for-truck-bodies-atp-tp-72",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-73",
+      "destination": "/product/heavy-duty-tipper-hinge-with-gudgeon-with-hole-atp-tp-73",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-tipper-hinge-with-gudgeon-with-hole",
+      "destination": "/product/heavy-duty-tipper-hinge-with-gudgeon-with-hole-atp-tp-73",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-74",
+      "destination": "/product/heavy-duty-tipper-hinge-with-gudgeon-without-hole-atp-tp-74",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-tipper-hinge-with-gudgeon-without-hole",
+      "destination": "/product/heavy-duty-tipper-hinge-with-gudgeon-without-hole-atp-tp-74",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-75",
+      "destination": "/product/heavy-duty-over-centre-latch-fastener-f05-17c-01-atp-tp-75",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-over-centre-latch-fastener-f05-17c-01",
+      "destination": "/product/heavy-duty-over-centre-latch-fastener-f05-17c-01-atp-tp-75",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/over-centre-latch-fastener-heavy-duty",
+      "destination": "/product/heavy-duty-over-centre-latch-fastener-f05-17c-01-atp-tp-75",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-77",
+      "destination": "/product/anti-luce-clip-12mm-bolt-on-heavy-duty-atp-tp-77",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/anti-luce-clip-12mm-bolt-on",
+      "destination": "/product/anti-luce-clip-12mm-bolt-on-heavy-duty-atp-tp-77",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/anti-luce-clip-12mm-bolt-on-heavy-duty",
+      "destination": "/product/anti-luce-clip-12mm-bolt-on-heavy-duty-atp-tp-77",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-78",
+      "destination": "/product/heavy-duty-spring-latch-12mm-pin-160mm-length-atp-tp-78",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-spring-latch-12mm-pin-160mm-length",
+      "destination": "/product/heavy-duty-spring-latch-12mm-pin-160mm-length-atp-tp-78",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/spring-latch-12mm-pin-160mm-length",
+      "destination": "/product/heavy-duty-spring-latch-12mm-pin-160mm-length-atp-tp-78",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-79",
+      "destination": "/product/recessed-tie-down-lashing-ring-2000kg-2t-atp-tp-79",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/recessed-tie-down-lashing-ring-2000kg-2t",
+      "destination": "/product/recessed-tie-down-lashing-ring-2000kg-2t-atp-tp-79",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-80",
+      "destination": "/product/side-guard-lateral-protection-system-3500mm-pair-atp-tp-80",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/side-guard-lateral-protection-system-3500mm-pair",
+      "destination": "/product/side-guard-lateral-protection-system-3500mm-pair-atp-tp-80",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-81",
+      "destination": "/product/side-guard-lateral-protection-system-6500mm-pair-atp-tp-81",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/side-guard-lateral-protection-system-6500mm-pair",
+      "destination": "/product/side-guard-lateral-protection-system-6500mm-pair-atp-tp-81",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-82",
+      "destination": "/product/adjustable-side-guard-side-rail-bracket-735mm-length-atp-tp-82",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/adjustable-side-guard-side-rail-bracket-735mm-length",
+      "destination": "/product/adjustable-side-guard-side-rail-bracket-735mm-length-atp-tp-82",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-83",
+      "destination": "/product/aluminium-side-guard-rail-profile-tube-65m-length-atp-tp-83",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-side-guard-rail-profile-tube-65m-length",
+      "destination": "/product/aluminium-side-guard-rail-profile-tube-65m-length-atp-tp-83",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-aluminium-side-guard-lateral-protection-rail-profile-tube-6-5m",
+      "destination": "/product/aluminium-side-guard-rail-profile-tube-65m-length-atp-tp-83",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-aluminium-side-guard-lateral-protection-rail-profile-tube-65m",
+      "destination": "/product/aluminium-side-guard-rail-profile-tube-65m-length-atp-tp-83",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-84",
+      "destination": "/product/aluminium-side-guard-tube-end-cover-atp-tp-84",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-side-guard-rail-end-cover-cap-suits-100x30mm-tube",
+      "destination": "/product/aluminium-side-guard-tube-end-cover-atp-tp-84",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-side-guard-tube-end-cover",
+      "destination": "/product/aluminium-side-guard-tube-end-cover-atp-tp-84",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-85",
+      "destination": "/product/aluminium-guardrail-90-degree-corner-joint-atp-tp-85",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-guardrail-90-degree-corner-joint",
+      "destination": "/product/aluminium-guardrail-90-degree-corner-joint-atp-tp-85",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-side-guard-90-degree-corner-joint-connector",
+      "destination": "/product/aluminium-guardrail-90-degree-corner-joint-atp-tp-85",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-86",
+      "destination": "/product/aluminium-guardrail-corner-cover-cap-atp-tp-86",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-guardrail-corner-cover-cap",
+      "destination": "/product/aluminium-guardrail-corner-cover-cap-atp-tp-86",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-87",
+      "destination": "/product/aluminium-roof-coil-08mm-x-2515mm-wide-per-kg-atp-tp-87",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-roof-coil-0-8mm-x-2515mm-wide-per-kg",
+      "destination": "/product/aluminium-roof-coil-08mm-x-2515mm-wide-per-kg-atp-tp-87",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-roof-coil-08mm-x-2515mm-wide-per-kg",
+      "destination": "/product/aluminium-roof-coil-08mm-x-2515mm-wide-per-kg-atp-tp-87",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-88",
+      "destination": "/product/aluminium-top-rail-body-profile-01-50-metres-atp-tp-88",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-top-rail-body-profile-01-5-0-metres",
+      "destination": "/product/aluminium-top-rail-body-profile-01-50-metres-atp-tp-88",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-top-rail-body-profile-01-50-metres",
+      "destination": "/product/aluminium-top-rail-body-profile-01-50-metres-atp-tp-88",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-89",
+      "destination": "/product/aluminium-intermediate-body-profile-02-43-metres-atp-tp-89",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-intermediate-body-profile-02-4-3-metres",
+      "destination": "/product/aluminium-intermediate-body-profile-02-43-metres-atp-tp-89",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-intermediate-body-profile-02-43-metres",
+      "destination": "/product/aluminium-intermediate-body-profile-02-43-metres-atp-tp-89",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-90",
+      "destination": "/product/aluminium-transport-bottom-rail-side-coaming-43m-atp-tp-90",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-transport-bottom-rail-side-coaming-4-3m",
+      "destination": "/product/aluminium-transport-bottom-rail-side-coaming-43m-atp-tp-90",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-transport-bottom-rail-side-coaming-43m",
+      "destination": "/product/aluminium-transport-bottom-rail-side-coaming-43m-atp-tp-90",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-91",
+      "destination": "/product/aluminium-roof-bow-support-top-hat-profile-50m-atp-tp-91",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-roof-bow-support-top-hat-profile-50m",
+      "destination": "/product/aluminium-roof-bow-support-top-hat-profile-50m-atp-tp-91",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/roof-bow-support-aluminium-top-hat-5m",
+      "destination": "/product/aluminium-roof-bow-support-top-hat-profile-50m-atp-tp-91",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-92",
+      "destination": "/product/truck-aluminium-cast-corner-cap-ptb-atp-tp-92",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-aluminium-cast-corner-cap-ptb",
+      "destination": "/product/truck-aluminium-cast-corner-cap-ptb-atp-tp-92",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-body-aluminium-corner-cap",
+      "destination": "/product/truck-aluminium-cast-corner-cap-ptb-atp-tp-92",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-body-aluminium-corner-cap-ptb-with-matching-outer-cover",
+      "destination": "/product/truck-aluminium-cast-corner-cap-ptb-atp-tp-92",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-94",
+      "destination": "/product/truck-aluminium-cast-corner-cap-allt-atp-tp-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-aluminium-cast-corner-cap-allt",
+      "destination": "/product/truck-aluminium-cast-corner-cap-allt-atp-tp-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-body-aluminium-corner-cap-allt-outer-cover",
+      "destination": "/product/truck-aluminium-cast-corner-cap-allt-atp-tp-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-body-aluminium-corner-cap-allt-with-matching-outer-cover",
+      "destination": "/product/truck-aluminium-cast-corner-cap-allt-atp-tp-94",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-96",
+      "destination": "/product/truck-aluminium-corner-cap-3-way-atp-tp-96",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/aluminium-corner-cap-3-way",
+      "destination": "/product/truck-aluminium-corner-cap-3-way-atp-tp-96",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/truck-aluminium-corner-cap-3-way",
+      "destination": "/product/truck-aluminium-corner-cap-3-way-atp-tp-96",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-97",
+      "destination": "/product/heavy-duty-alloy-grain-door-400mm-wide-atp-tp-97",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/alloy-grain-door-400mm-wide",
+      "destination": "/product/heavy-duty-alloy-grain-door-400mm-wide-atp-tp-97",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-alloy-grain-door-400mm-wide",
+      "destination": "/product/heavy-duty-alloy-grain-door-400mm-wide-atp-tp-97",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-98",
+      "destination": "/product/7-step-tipper-truck-ladder-aluminium-atp-tp-98",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/7-step-tipper-truck-ladder-aluminium",
+      "destination": "/product/7-step-tipper-truck-ladder-aluminium-atp-tp-98",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ATP-TP-99",
+      "destination": "/product/heavy-duty-slide-out-step-ladder-3-step-zinc-plated-745x345mm-atp-tp-99",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/heavy-duty-slide-out-step-ladder-3-step-zinc-plated-745x345mm",
+      "destination": "/product/heavy-duty-slide-out-step-ladder-3-step-zinc-plated-745x345mm-atp-tp-99",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/slide-out-step-ladder-3-step-zinc-plated-745x345mm",
+      "destination": "/product/heavy-duty-slide-out-step-ladder-3-step-zinc-plated-745x345mm-atp-tp-99",
       "statusCode": 301
     }
   ],

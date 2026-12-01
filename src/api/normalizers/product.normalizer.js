@@ -62,6 +62,7 @@ export function normalizeProduct(p) {
     inventory: p.inventory || { stock: 15 },
     isFeatured: Boolean(p.isFeatured),
     isBestSeller: Boolean(p.isBestSeller),
+    seo: p.seo || null,
   };
 }
 
