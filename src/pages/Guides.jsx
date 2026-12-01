@@ -116,9 +116,9 @@ export default function Guide() {
           </Link>
         </div>
       </article>
-      <section className="mx-auto max-w-3xl px-4 pb-12 pt-10">
+      <section className="mx-auto max-w-5xl px-4 pb-12 pt-10">
         <h2 className="text-xl font-extrabold tracking-tight">More guides</h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((g) => <li key={g.slug}><GuideCard g={g} /></li>)}
         </ul>
       </section>
@@ -134,9 +134,9 @@ export function GuidesIndex() {
       </p>
       <h1 className="mt-1 text-3xl font-extrabold tracking-tight md:text-4xl">Truck &amp; Trailer Parts Guides</h1>
       <p className="mt-1 max-w-2xl text-sm text-steel">
-        Plain-English guides from our Campbellfield trade counter: compliance basics, how parts work and what to measure before you order.
+        Plain-English buying and sizing guides from our Australian trade team: VSB 12 compliance, ADR 84/00 side guards, cargo restraint tracks, door hardware, tippers and tail lifts.
       </p>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {GUIDES.map((g) => <li key={g.slug}><GuideCard g={g} size="lg" /></li>)}
       </ul>
     </main>

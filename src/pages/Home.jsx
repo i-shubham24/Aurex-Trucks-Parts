@@ -660,6 +660,20 @@ function HomeIntro() {
           {HOME_CONTENT.paragraphs.map((p) => (
             <p key={p.slice(0, 24)} className="mt-3 text-sm leading-6 text-steel">{p.replace("{address}", COMPANY.address)}</p>
           ))}
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3 text-[12px] font-bold text-ink">
+            <li className="rounded border border-line bg-white px-3 py-2">
+              <span className="block font-mono text-[10px] uppercase tracking-wider text-navy">Nationwide Road Freight</span>
+              Flat $18 across Australia
+            </li>
+            <li className="rounded border border-line bg-white px-3 py-2">
+              <span className="block font-mono text-[10px] uppercase tracking-wider text-navy">Same-Day Dispatch</span>
+              Orders placed before 2 pm AEST
+            </li>
+            <li className="rounded border border-line bg-white px-3 py-2">
+              <span className="block font-mono text-[10px] uppercase tracking-wider text-navy">Interstate Express</span>
+              Syd / Bne / Adl 1-2d · Per 2-5d
+            </li>
+          </ul>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/shop" className="inline-flex items-center gap-1.5 rounded-md bg-gold px-5 py-3 text-sm font-bold text-ink transition-colors hover:bg-navy hover:text-white">
               Shop all parts <ArrowRight size={15} />

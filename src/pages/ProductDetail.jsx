@@ -222,15 +222,55 @@ function getRelevantGuide(p, isTailLift) {
       snippet: "Check NHVR regulations for Categories 33, 34, 41, 81 and 615 plates."
     };
   }
-  if (p.sub?.includes('Honeycomb') || p.sub?.includes('Plywood') || p.sub?.includes('XPS') || p.sub?.includes('Panel')) {
+  if (p.sub?.includes('Honeycomb') || p.sub?.includes('Plywood') || p.sub?.includes('XPS') || p.sub?.includes('Panel') || p.sub === 'Profiles' || p.sub === 'Corner Caps' || p.sub === 'Roof Coils') {
     return {
       title: "FRP Honeycomb vs Plywood vs XPS Panels",
       url: "/guides/frp-honeycomb-vs-plywood-vs-xps-panels",
-      badge: "Material Comparison Guide",
-      snippet: "Compare structural strength, core weight, and thermal insulation."
+      badge: "Material & Profile Guide",
+      snippet: "Compare panel cores, weights, thermal insulation and body profiles."
     };
   }
-  if (p.sub?.includes('Door') || p.sub?.includes('Gear') || p.sub?.includes('Hinge') || p.sub?.includes('Lock') || p.sub?.includes('Seal')) {
+  if (p.sub === 'Side Guards') {
+    return {
+      title: "ADR 84/00 Side Guards & Lateral Protection",
+      url: "/guides/adr-84-side-guards-lateral-protection",
+      badge: "Lateral Protection Guide",
+      snippet: "Select 3500mm/6500mm rail kits, 735mm brackets and corner joints."
+    };
+  }
+  if (p.sub === 'Tracks' || p.sub === 'Cargo Control') {
+    return {
+      title: "Cargo Track Guide: E, F, I vs Q-Track",
+      url: "/guides/cargo-track-e-track-f-track-q-track-guide",
+      badge: "Load Restraint Guide",
+      snippet: "Match webbing end fittings, shoring bars, D-rings and safety caps."
+    };
+  }
+  if (p.sub === 'Tipper Hardware') {
+    return {
+      title: "Tipper Hardware: Grain Locks & Gudgeon Hinges",
+      url: "/guides/tipper-tailgate-hinges-grain-locks-guide",
+      badge: "Tipper Fitment Guide",
+      snippet: "Compare 25mm gudgeon hinges, grain chutes, locks and step ladders."
+    };
+  }
+  if (p.sub === 'Curtain Gear' || p.sub === 'Gates' || p.sub === 'Gate Hardware' || p.sub === 'Canvas Stands' || p.sub === 'Structure') {
+    return {
+      title: "Curtainsider Tensioners, Rollers & Side Gates",
+      url: "/guides/curtainsider-tautliner-gates-tensioners-guide",
+      badge: "Tautliner Hardware Guide",
+      snippet: "Check HT-01/HT-02 handing, sliding post bases and 4-inch gate pockets."
+    };
+  }
+  if (p.sub === 'Tool Boxes' || p.sub === 'Wheel Accessories' || p.sub === 'Buffers' || p.sub === 'Latches' || p.sub === 'Fasteners') {
+    return {
+      title: "Truck Tool Boxes, Latches & Wheel Nut Care",
+      url: "/guides/truck-toolboxes-latches-wheel-nut-accessories",
+      badge: "Fleet Outfitting Guide",
+      snippet: "Fit 1200mm toolboxes, paddle locks, draw latches and 32/33mm caps."
+    };
+  }
+  if (p.sub?.includes('Door') || p.sub?.includes('Gear') || p.sub?.includes('Hinge') || p.sub?.includes('Lock') || p.sub?.includes('Seal') || p.sub === 'Bolts') {
     return {
       title: "Truck & Trailer Door Hardware Explained",
       url: "/guides/truck-trailer-door-hardware",
@@ -779,7 +819,7 @@ export default function ProductDetail() {
                   <p className="text-xs font-bold uppercase tracking-wider text-steel mb-1.5">
                     Engineering Overview & Fleet Application
                   </p>
-                  <p className="text-sm leading-relaxed text-ink font-normal">
+                  <p className="text-sm leading-relaxed text-ink font-normal whitespace-pre-line">
                     {p.description || p.desc}
                   </p>
                 </div>

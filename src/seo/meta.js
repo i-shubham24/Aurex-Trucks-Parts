@@ -100,7 +100,7 @@ const META = [
   [/^\/warranty$/, [branded("Warranty Policy"), "12-month commercial replacement warranty on Aurex truck and trailer body hardware, locks, hinges, and accessories."]],
   [/^\/terms$/, [branded("Terms & Conditions of Sale"), "Official terms and conditions for commercial vehicle parts sales, orders, quotations, and warranties with Aurex Truck Parts Australia."]],
   [/^\/privacy$/, [branded("Privacy Policy"), "How Aurex Truck Parts collects, handles, and protects customer, account, and quotation data under Australian privacy law."]],
-  [/^\/guides$/, [branded("Truck & Trailer Parts Guides"), "Plain-English guides to rear marking plates (VSB 12), truck and trailer door hardware, body panels and choosing a tail lift."]],
+  [/^\/guides$/, [branded("Truck & Trailer Parts Guides"), "Plain-English guides to VSB 12 marker plates, ADR 84/00 side guards, cargo tracks, door & tipper hardware, toolboxes and tail lifts."]],
 ];
 
 /* Routes the app actually serves (see App.jsx); anything else renders the 404 page. */

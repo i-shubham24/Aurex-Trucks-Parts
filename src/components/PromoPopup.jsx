@@ -5,11 +5,12 @@ import useLockBody from "../utils/useLockBody";
 
 const SESSION_KEY = "aurex_promo_popup_session_seen";
 const COUPON_CODE = "AUREX10";
+const PROMO_POPUP_PAUSED = true;
 
 export default function PromoPopup() {
   const [show, setShow] = useState(false);
   const [copied, setCopied] = useState(false);
-  useLockBody(show);
+  useLockBody(!PROMO_POPUP_PAUSED && show);
 
   const close = useCallback(() => {
     setShow(false);
@@ -21,6 +22,7 @@ export default function PromoPopup() {
   }, []);
 
   useEffect(() => {
+    if (PROMO_POPUP_PAUSED) return;
     // Only show if not dismissed in the current browser session
     try {
       if (sessionStorage.getItem(SESSION_KEY) === "1") return;

@@ -14,7 +14,7 @@ const CartDrawer = lazy(() => import("./components/CartDrawer"));
 const CompareTray = lazy(() => import("./components/CompareTray"));
 const AuthModal = lazy(() => import("./components/AuthModal"));
 const RatingPromptModal = lazy(() => import("./components/RatingPromptModal"));
-const PromoPopup = lazy(() => import("./components/PromoPopup"));
+// Promo popup paused per user request; AUREX10 coupon remains active in CartDrawer and Checkout.
 import Home from "./pages/Home";
 
 /* Everything except the landing page loads on demand. */
@@ -226,7 +226,6 @@ function Shell() {
         onComplete={authModal.onComplete}
       />
       <RatingPromptModal />
-      <PromoPopup />
       </Suspense>
     </>
   );

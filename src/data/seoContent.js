@@ -10,28 +10,28 @@ export const subSlug = (name) =>
 
 /* Homepage H1 and overview section; "{address}" is replaced with the trade counter address. */
 export const HOME_CONTENT = {
-  h1: "Truck & Trailer Parts Australia · Tail Lift Parts & Accessories · Melbourne Trade Counter",
-  heading: "Australian Truck & Trailer Parts, Tail Lifts & Heavy Vehicle Spares",
+  h1: "Truck & Trailer Parts Australia · Tail Lifts & Fleet Spares",
+  heading: "Heavy-Duty Truck & Trailer Parts Supplied Australia-Wide",
   paragraphs: [
-    "Aurex Truck Parts is Australia's dedicated supplier of commercial heavy vehicle spares, hydraulic tail lifts, and heavy-duty trailer parts & accessories online Australia. Engineered for transport fleets, commercial body builders, and repair workshops, our catalogue provides ADR-compliant hardware, certified load restraint systems, and replacement components built to endure harsh Australian freight corridors.",
-    "Order online for fast Australia-wide dispatch or visit our Melbourne trade counter at {address}. Whether you need to buy online trailer parts in Australia or collect urgent truck and trailer parts online today, we stock over 140+ verified lines ready for immediate dispatch.",
+    "Aurex Truck Parts supplies commercial transport fleets, bodybuilders, workshops and owner-drivers right across Australia with stocked trailer hardware, cargo restraint gear, composite body panels and hydraulic tail lifts.",
+    "Order online for daily express dispatch from our Campbellfield VIC hub to Sydney, Brisbane, Adelaide, Perth and regional freight corridors at flat $18 standard road freight, or collect fast from our Melbourne counter at {address}.",
   ],
   subsections: [
     {
-      title: "Tail Lift Parts & Accessories in Australia",
-      content: "As commercial tail lift specialists, we engineer and stock high-performance cantilever tail lifts and replacement tail lift truck parts in Australia. Our inventory ranges from 1.5-tonne lightweight aluminium units for urban delivery vehicles to 2.0-tonne and 3.0-tonne high-tensile steel lifts for heavy regional haulage. In addition to full lift assemblies, we supply genuine hydraulic power packs (12V and 24V), cylinders, heavy-duty foot controls, wander leads, safety flags, and pivot pins. For Melbourne fleet operators seeking tail lift truck parts Melbourne, our Campbellfield workshop provides technical sizing, VIN-matched advice, and same-day collection.",
+      title: "Commercial Truck & Trailer Hardware Nationwide",
+      content: "We stock over 120 active trailer and truck body lines built for tough Australian highway conditions: 22mm, 27mm and 34mm door cam lock gear, forged weld-on and bolt-on strap hinges, 304 stainless washdown hardware, recessed flush paddle locks, PVC and EPDM perimeter door seals, 3-way tipper hardware, aluminium body extrusions and heavy steel toolboxes.",
     },
     {
-      title: "Shop Heavy Vehicle Spares & Trailer Parts Melbourne",
-      content: "Commercial transport uptime depends on heavy hardware that survives constant road vibration and heavy payloads. Aurex is your premier source for trailer spare parts Australia, covering 27mm cam door locks, heavy-duty stainless steel and forged steel hinges, recessed paddle latches, weld-on spring bolts, and continuous EPDM automotive door rubber seals. Located in Campbellfield (VIC 3061) right along the Hume Highway transport corridor, we are the first stop for trailer parts Melbourne mechanics and fleet managers rely on when vehicle downtime is not an option.",
+      title: "Cargo Restraint, Composite Panels & Statutory Vehicle Signage",
+      content: "Outfit pantechs, tautliners and tippers with structural F-track, E-track, I-track, O-track and stainless Q-track cargo systems alongside load-rated webbing fittings, shoring bars, recessed 2T lashing rings and 3500mm/6500mm ADR 84/00 lateral side guards. All Class 1 3M rear marker plates (Cat 33, 34, 41, 615), LONG VEHICLE / ROAD TRAIN / OVERSIZE signs and ADG 15-flip dangerous goods placards meet Australian NHVR and VSB 12 requirements.",
     },
     {
-      title: "Cargo Restraint, Body Panels & Australian Transport Signage",
-      content: "Keep your trailers secure and compliant with Australia's Heavy Vehicle National Law (HVNL). Our cargo restraint selection includes F-track and E-track logistics systems, shoring bars, spring-loaded cargo fittings, and commercial tie-down tracks. We also manufacture precision composite body panels, including lightweight FRP polypropylene honeycomb panels, heavy-duty plywood core panels, and XPS thermal insulated panels for refrigerated transport bodies. All safety signage (including 3M Class 1 reflective rear marking plates, Cat 34A, Cat 41A/B zebra plates, and 'Do Not Overtake Turning Vehicle' plates) complies strictly with NHVR VSB 12 regulations.",
+      title: "Hydraulic Cantilever Tail Lifts & Power Packs",
+      content: "Matched to Australian fleet chassis and payloads, our 24V aluminium cantilever tail lifts (1.5T and 2.0T) and 3.0T hot-dip galvanized steel units feature four-cylinder geometry, hose-burst safety valves and full ADR 84/00 & AS/NZS 1418.8 compliance, backed by 12V 2.2kW replacement hydraulic power units.",
     },
     {
-      title: "Fast Nationwide Delivery & Melbourne Trade Counter Click & Collect",
-      content: "We understand that every hour a truck is off the road costs your business money. All stocked lines ordered by 2:00 PM AEST dispatch same-day from our Melbourne warehouse. Metro Melbourne and Victoria regional orders receive overnight express courier delivery. Interstate freight reaches Sydney, Brisbane, and Adelaide within 1 to 2 business days, and Perth or regional hubs within 2 to 5 business days. Flat $18 standard road freight is available nationwide. Alternatively, choose our 4-hour Click & Collect service to pick up your trailer parts & accessories directly from our Campbellfield trade counter.",
+      title: "Fast Interstate Freight & 4-Hour Melbourne Click & Collect",
+      content: "Stocked hardware ordered before 2:00 PM AEST dispatches the same business day. Standard flat $18 road freight reaches metro Sydney, Brisbane and Adelaide in 1 to 2 business days and Perth or regional hubs within 2 to 5 business days, alongside free 4-hour Click & Collect for Melbourne and Victorian workshops.",
     },
   ],
   // [label, path, part number whose photo the homepage tile shows]; links without a photo render as buttons.
@@ -41,10 +41,10 @@ export const HOME_CONTENT = {
     ["Door hardware", "/shop/trailer-parts/door-hardware", "ATP-TP-65"],
     ["Door seals", "/shop/trailer-parts/door-seals", "ATP-TP-34"],
     ["Cargo tracks", "/shop/trailer-parts/tracks", "ATP-TP-54"],
-    ["Tipper hardware", "/shop/trailer-parts/tipper-hardware", "ATP-TP-106"],
+    ["Tipper hardware", "/shop/trailer-parts/tipper-hardware", "ATP-TP-97"],
     ["Side guards", "/shop/trailer-parts/side-guards", "ATP-TP-83"],
     ["Corner caps", "/shop/trailer-parts/corner-caps", "ATP-TP-96"],
-    ["Tool boxes & accessories", "/shop/accessories", "ATP-ACC-02"],
+    ["Steel tool boxes", "/shop/accessories/tool-boxes", "ATP-ACC-02"],
     ["FRP honeycomb panels", "/shop/accessories/frp-honeycomb-panels", "ATP-ACC-06"],
     ["Tail lifts", "/shop/tail-lifts", "ATP-TL-02"],
     ["Rear marking plates", "/shop/trailer-parts/safety-signage-marker-plates", "ATP-TP-109"],
@@ -83,7 +83,7 @@ export const CATEGORY_CONTENT = {
       { q: "Do you offer trade pricing?", a: "Yes. ABN workshops and fleet accounts save up to 5 to 10% with priority quotes and 30 day terms. Volume breaks apply over 5 units." },
       { q: "Can I collect from Campbellfield?", a: "Yes. Click and Collect from our Campbellfield trade counter is free, with a 4-hour turnaround." },
     ],
-    guides: ["truck-trailer-door-hardware", "rear-marking-plates-vsb12"],
+    guides: ["truck-trailer-door-hardware", "rear-marking-plates-vsb12", "adr-84-side-guards-lateral-protection", "cargo-track-e-track-f-track-q-track-guide"],
   },
   accessories: {
     heading: "Body panels and fleet accessories",
@@ -95,7 +95,7 @@ export const CATEGORY_CONTENT = {
       { q: "Which panel suits a refrigerated body?", a: "The XPS insulated composite panels, which have a closed-cell extruded polystyrene foam core between FRP skins, are listed for refrigerated van bodies, chiller boxes and temperature-controlled transport." },
       { q: "Honeycomb or plywood-core panels?", a: "FRP honeycomb panels are chosen to save weight. FRP plywood panels have a solid plywood core, listed for heavy-duty doors where hinges, latches and keepers need maximum screw holding." },
     ],
-    guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
+    guides: ["frp-honeycomb-vs-plywood-vs-xps-panels", "truck-toolboxes-latches-wheel-nut-accessories"],
   },
 };
 
@@ -145,7 +145,7 @@ export const SUB_CONTENT = {
       { q: "Which hinge kit size do I need?", a: "Match the size to your tailgate's duty and the existing hinge pins: 30mm for standard tipping tailgates, 40mm for heavy commercial tailgates, 50mm for severe-duty rock and bulk bodies. Send measurements if you're replacing an existing kit." },
       { q: "Do you have ladders for tipper bodies?", a: "Yes. A 7-step aluminium tipper ladder, and 2-step and 3-step zinc-plated slide-out ladders that mount under the chassis." },
     ],
-    guides: [],
+    guides: ["tipper-tailgate-hinges-grain-locks-guide"],
   },
   "trailer-parts/side-guards": {
     name: "Side Guards",
@@ -160,7 +160,7 @@ export const SUB_CONTENT = {
       { q: "Are side guards a legal requirement?", a: "It depends on the vehicle type, when it was built and where it operates. Check with your body builder or the NHVR before relying on a fitment for compliance." },
       { q: "Can I buy parts to repair a damaged guard?", a: "Yes. Profile tube, brackets, end caps, corner covers and connectors are all sold separately." },
     ],
-    guides: [],
+    guides: ["adr-84-side-guards-lateral-protection"],
   },
   "trailer-parts/cargo-control": {
     name: "Cargo Control",
@@ -175,7 +175,7 @@ export const SUB_CONTENT = {
       { q: "Which end fitting suits my track?", a: "Use E & Q-track fittings with E or Q track and F-track fittings with F track. If you're unsure which profile you have, send a photo of the track to the counter." },
       { q: "What's the shoring bar for?", a: "It braces across the body of a pantech or van to stop loads moving. The quick-release lever handle adjusts it to the body width." },
     ],
-    guides: ["truck-trailer-door-hardware"],
+    guides: ["cargo-track-e-track-f-track-q-track-guide"],
   },
   "trailer-parts/door-seals": {
     name: "Door Seals",
@@ -204,7 +204,7 @@ export const SUB_CONTENT = {
     faqs: [
       { q: "E-track, F-track, O-track or Q-track?", a: "They're different profiles with different slot patterns, and fittings aren't interchangeable between them. If you're adding to an existing body, match the track already fitted. For a new body, ask the counter which system suits your load." },
     ],
-    guides: [],
+    guides: ["cargo-track-e-track-f-track-q-track-guide"],
   },
   "trailer-parts/door-gear": {
     name: "Door Gear",
@@ -260,7 +260,7 @@ export const SUB_CONTENT = {
     faqs: [
       { q: "Which corner cap do I need?", a: "Match the cap to the one you're replacing, or send a photo of the corner and the profiles meeting there. The counter will identify the style." },
     ],
-    guides: [],
+    guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
   },
   "trailer-parts/latches": {
     name: "Latches",
@@ -273,7 +273,7 @@ export const SUB_CONTENT = {
     faqs: [
       { q: "Spring latch or over-centre fastener?", a: "Use a spring latch to lock something in place, and an over-centre fastener to clamp a gate or drop side closed against rattle." },
     ],
-    guides: [],
+    guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
   },
   "trailer-parts/locks": {
     name: "Locks",
@@ -286,7 +286,7 @@ export const SUB_CONTENT = {
     faqs: [
       { q: "Left or right hand?", a: "It depends on which side the lock's latch must throw. Match the part you're replacing, or tell the counter which way the door opens." },
     ],
-    guides: ["truck-trailer-door-hardware"],
+    guides: ["truck-toolboxes-latches-wheel-nut-accessories", "truck-trailer-door-hardware"],
   },
   "trailer-parts/curtain-gear": {
     name: "Curtain Gear",
@@ -299,7 +299,7 @@ export const SUB_CONTENT = {
     faqs: [
       { q: "Do you carry other curtainsider parts?", a: "Yes. See Canvas Stands for roof supports, Tracks for Q-track, and Cargo Control for curtainsider track rollers and strap fittings." },
     ],
-    guides: [],
+    guides: ["curtainsider-tautliner-gates-tensioners-guide"],
   },
   "trailer-parts/canvas-stands": {
     name: "Canvas Stands",
@@ -312,7 +312,7 @@ export const SUB_CONTENT = {
     faqs: [
       { q: "Which width do I need?", a: "Measure an existing stand, or the inside width of the body where the stand sits, then pick the nearest of 1250, 1995 or 2045mm." },
     ],
-    guides: [],
+    guides: ["curtainsider-tautliner-gates-tensioners-guide"],
   },
   "accessories/frp-honeycomb-panels": {
     name: "FRP Honeycomb Panels",
@@ -357,6 +357,149 @@ export const SUB_CONTENT = {
       { q: "When should I choose XPS panels over honeycomb?", a: "Choose XPS insulated panels for refrigerated trucks, chiller boxes and cold-chain haulage where thermal R-value matters; choose FRP honeycomb for dry freight bodies." },
     ],
     guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
+  },
+  "accessories/tool-boxes": {
+    name: "Tool Boxes",
+    title: "Steel Truck & Trailer Tool Boxes",
+    description: "Lockable 1200 x 450 x 400mm steel tool boxes for ute trays, rigid truck chassis rails and trailer drawbars, shipped Australia-wide.",
+    intro: "Heavy-duty commercial 1200 x 450 x 400mm steel tool box with lockable lid closure for storing straps, chains, binders and tools across trays, chassis rails and A-frames.",
+    notes: [
+      "Verify chassis clearance above exhaust shields, air tanks and tyre arcs before bolting onto underbody brackets or tray headboards.",
+    ],
+    faqs: [
+      { q: "What fits inside a 1200 x 450 x 400mm truck toolbox?", a: "A 1.2-metre underbody or deck locker comfortably holds ratchet tie-down straps, load binders, transport chains, shackle kits and wheel braces." },
+    ],
+    guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
+  },
+  "accessories/buffers": {
+    name: "Buffers",
+    title: "Truck Dock & Tailgate Rubber Buffers",
+    description: "250x80mm and 280mm heavy D-section vulcanised rubber dock buffers with recessed bolt holes for commercial trucks, docks and tailgates.",
+    intro: "Compact 250 x 80mm and heavy 280 x 80 x 75mm D-section vulcanised rubber buffer blocks that protect truck rear coaming frames, loading ramps and tipper tailgates.",
+    notes: [
+      "Recessed bolt channels sit fastener heads safely below the strike face to prevent scratching loading dock plates. Tighten mounting bolts diagonally onto a flat, rust-free channel.",
+    ],
+    faqs: [
+      { q: "250x80mm buffer or 280mm D-section buffer?", a: "Choose the 250x80mm block for compact trays, doors and light decks; choose the hollow 280mm D-section block for heavy warehouse docks and semi-trailer rear coamings." },
+    ],
+    guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
+  },
+  "accessories/wheel-accessories": {
+    name: "Wheel Accessories",
+    title: "Chrome Truck Wheel Nut Covers (32mm & 33mm)",
+    description: "Pack of 10 push-on mirror-chrome ABS wheel nut covers in 32mm and 33mm sizes with internal grip splines for trucks and trailers.",
+    intro: "32mm and 33mm mirror-chrome electroplated ABS push-on wheel nut cover packs with internal serrated grip teeth to protect commercial truck wheel nuts from road grime and salt.",
+    notes: [
+      "Check your socket wrench size before ordering: European and trailer axles commonly take 32mm caps, while Japanese and heavy drive studs commonly take 33mm caps.",
+    ],
+    faqs: [
+      { q: "How do I check 32mm vs 33mm nut cover sizing?", a: "Test your wheel nut with a 32mm or 33mm socket or Vernier caliper across flat hex faces; push-on spline caps fit snugly without special tools." },
+    ],
+    guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
+  },
+  "tail-lifts/power-units": {
+    name: "Power Units",
+    title: "12V Hydraulic Tail Lift Power Units & Packs",
+    description: "Complete 12V 2.2kW electro-hydraulic power pack with 8L steel tank, lowering solenoid valve, 150A relay and pre-wired harness.",
+    intro: "Drop-in replacement 12V DC 2.2kW hydraulic power unit assembly with integrated safety relief valve, manual lowering override, 150A solenoid and slotted chassis bracket.",
+    notes: [
+      "Confirm vehicle battery voltage (12V vs 24V), mounting clearances and port fittings (G3/8 BSPP) before ordering replacement hydraulic packs.",
+    ],
+    faqs: [
+      { q: "Does the 12V 2.2kW power unit suit tippers and tail lifts?", a: "Yes, it suits 12V commercial tail lifts, tippers and loading hoists up to 21 MPa nominal relief pressure; confirm flow rate and voltage against your existing unit." },
+    ],
+    guides: ["choosing-a-tail-lift"],
+  },
+  "trailer-parts/roof-coils": {
+    name: "Roof Coils",
+    title: "Aluminium Truck & Trailer Roof Coils (2515mm)",
+    description: "0.8mm x 2515mm wide 5052-H32 marine aluminium truck roof coil (sold per kg) for one-piece seamless pantech and van roofs.",
+    intro: "Continuous tension-levelled 0.8mm x 2515mm wide marine-grade 5052-H32 aluminium sheet coil eliminating leaky lap joints across truck and trailer roofs.",
+    notes: [
+      "Wide 2515mm sheet spans standard rigid pantech and semi-trailer widths cleanly in one piece, trimming deadweight compared with steel sheeting.",
+    ],
+    faqs: [
+      { q: "How is the 2515mm aluminium roof coil sold?", a: "It is priced per kilogram and cut/supplied to suit bodybuilder roof lengths; combine with Top Rail 01 and 5.0m Top-Hat Roof Bows." },
+    ],
+    guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
+  },
+  "trailer-parts/gates": {
+    name: "Gates",
+    title: "Curtainsider Steel Side Gates (1220 x 1500mm)",
+    description: "Enamel-blue 1220 x 1500mm tubular steel curtainsider side gate with horizontal bracing and drop-in 4-inch pocket pins.",
+    intro: "1220 x 1500mm welded tubular steel curtainsider side containment gate with mid-rail brace and drop-in pins seating straight into 4-inch trailer coaming pockets.",
+    notes: [
+      "Pair with our Weld-On 4-Inch Gate Pockets (100 x 50mm opening) and HT-01/HT-02 curtain tensioners for complete tautliner load containment.",
+    ],
+    faqs: [
+      { q: "Will the 1220x1500mm steel gate suit 4-inch coaming pockets?", a: "Yes, the lower pins drop cleanly into standard 100 x 50mm (4-inch) coaming gate pockets." },
+    ],
+    guides: ["curtainsider-tautliner-gates-tensioners-guide"],
+  },
+  "trailer-parts/gate-hardware": {
+    name: "Gate Hardware",
+    title: "Weld-On 4-Inch Trailer Gate Pockets",
+    description: "Pressed mild steel 4-inch (100 x 50mm internal) weld-on coaming gate pockets for truck trays, flatbeds and curtainsiders.",
+    intro: "Heavy pressed mild steel 4-inch weld-on side gate pockets featuring a U-notch coaming saddle and 100 x 50mm internal clearance.",
+    notes: [
+      "Suits flatbeds, bogie trailers and tautliners; clean mill scale before welding along the side coaming rail.",
+    ],
+    faqs: [
+      { q: "What gate leg size fits a 4-inch pocket?", a: "It accepts standard 100 x 50mm (4-inch) steel curtain gate and dropside posts." },
+    ],
+    guides: ["curtainsider-tautliner-gates-tensioners-guide"],
+  },
+  "trailer-parts/brackets": {
+    name: "Brackets",
+    title: "Semi-Trailer Radius Guard Mounting Brackets",
+    description: "Galvanised 275 x 65 x 5mm gusseted steel radius mudguard mounting brackets for semi-trailers and heavy trucks.",
+    intro: "Heavy 5mm galvanized structural steel radius mounting brackets (275 x 65mm) with triangular bracing for rigid trailer wheel mudguards.",
+    notes: [
+      "Inspect mudguard brackets regularly on linehaul and quarry trailers; replace bent mounts before guards crack or foul tyres.",
+    ],
+    faqs: [
+      { q: "Do radius guard brackets come galvanized?", a: "Yes, this heavy 5mm bracket is galvanized against road spray and gravel impact." },
+    ],
+    guides: ["adr-84-side-guards-lateral-protection"],
+  },
+  "trailer-parts/fasteners": {
+    name: "Fasteners",
+    title: "Anti-Luce Dropside Fasteners (12mm Bolt-On)",
+    description: "Zinc-plated 12mm bolt-on anti-luce drop catches with M12 shank and serrated adjustment collar for ute trays and trailers.",
+    intro: "Heavy-duty 12mm pin M12 bolt-on anti-luce clips with rotating locking groove and nut adjustment for dropsides, gates and ramps.",
+    notes: [
+      "Adjust the hex lock collar on fitting so dropside gates pull snugly against seals without tailgate rattle on unsealed tracks.",
+    ],
+    faqs: [
+      { q: "Weld-on or bolt-on anti-luce clip?", a: "This M12 bolt-on anti-luce fastener bolts cleanly through coamings or tray pockets without welding." },
+    ],
+    guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
+  },
+  "trailer-parts/bolts": {
+    name: "Bolts",
+    title: "Heavy Steel Spring Bolts for Doors & Gates",
+    description: "Self-returning steel spring bolts for truck box tailgates, trailer ramps, livestock crates and farm dropside doors.",
+    intro: "Heavy commercial carbon steel spring bolt latches with open-hold notch keeping gates, ramps and access doors safely latched.",
+    notes: [
+      "Weld or bolt cleanly onto gate stiles; lock the shoot handle open while unloading so heavy ramps swing unobstructed.",
+    ],
+    faqs: [
+      { q: "Can this spring bolt hold open while loading?", a: "Yes, pull and rotate the lever into the receiver notch to lock the bolt retracted cleanly." },
+    ],
+    guides: ["truck-trailer-door-hardware"],
+  },
+  "trailer-parts/structure": {
+    name: "Structure",
+    title: "Curtainsider Slide Post Bottom Bases",
+    description: "Zinc-plated heavy steel curtainsider sliding post bottom locking bases for removable tautliner side pillars.",
+    intro: "Zinc-plated structural steel sliding post base assemblies anchoring movable tautliner pillars firmly along bottom trailer side coamings.",
+    notes: [
+      "Keep bottom coaming tracks clear of pallet splinters so sliding post latches lock square without play.",
+    ],
+    faqs: [
+      { q: "Are these left or right handed?", a: "Check your bottom coaming profile and pillar cross-section against the dimensions in the listing before ordering." },
+    ],
+    guides: ["curtainsider-tautliner-gates-tensioners-guide"],
   },
 };
 
