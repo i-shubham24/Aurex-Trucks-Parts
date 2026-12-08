@@ -26,6 +26,7 @@ const CategoryByParam = lazy(() => import("./pages/Shop").then((m) => ({ default
 const Policies = lazy(() => import("./pages/Policies"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Article = lazy(() => import("./pages/Article"));
+const NewsIndex = lazy(() => import("./pages/NewsIndex"));
 const Guide = lazy(() => import("./pages/Guides"));
 const GuidesIndex = lazy(() => import("./pages/Guides").then((m) => ({ default: m.GuidesIndex })));
 const Checkout = lazy(() => import("./pages/Checkout"));
@@ -204,6 +205,7 @@ function Shell() {
         <Route path="/privacy" element={<Policies initial="privacy" />} />
         <Route path="/p/:sku" element={<ProductDetail />} />
         <Route path="/product/:slug" element={<ProductDetail />} />
+        <Route path="/news" element={<NewsIndex />} />
         <Route path="/news/:slug" element={<Article />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order-success/:id" element={<OrderSuccess />} />

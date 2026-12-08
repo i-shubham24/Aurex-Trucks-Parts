@@ -64,6 +64,8 @@ export const CATEGORY_CONTENT = {
     notes: [
       "Our hydraulic cantilever tail lifts come in three capacities: 1.5 tonne aluminium, 2 tonne aluminium and 3 tonne steel. All run on 24V and have 2450mm-wide platforms, with depths of 2200, 2400 or 2600mm depending on the model. A 12V 2.2kW hydraulic power unit is also listed for tail lift systems.",
       "As a rule of thumb from the counter: 1.5T aluminium suits vans and light rigids, 2T aluminium suits most rigid trucks and tray bodies, and 3T steel suits heavy rigids and heavy pallet work.",
+      "A truck tail lift is a hydraulic platform at the rear of the body that raises loads from the ground to the deck, turning a rigid truck into a hydraulic lift truck for pallet work without a forklift. It is also called a tailgate lift, a liftgate or, in the UK, a lorry tail lift.",
+      "Aluminium truck tail lifts weigh less than steel ones, which leaves more payload on light rigids and vans. Steel lifts suit the heaviest daily work, such as beverage, building supplies and pallet freight, where the platform takes knocks from pallet jacks and forklifts.",
       "Tail lifts are quoted rather than sold off the shelf, because each one is matched to the chassis, platform size, voltage and mounting brackets. Send your chassis model, rear overhang, bed height, body type and the heaviest load you lift, and we confirm the fit before quoting.",
     ],
     faqs: [
@@ -74,10 +76,12 @@ export const CATEGORY_CONTENT = {
     guides: ["choosing-a-tail-lift"],
   },
   "trailer-parts": {
-    heading: "Trailer and truck body parts",
+    heading: "Truck body hardware and trailer parts",
     notes: [
-      "Hardware for building and repairing truck and trailer bodies: door gear and cam locks, hinges, door retainers, paddle locks, door seals, cargo tracks and restraint fittings, curtainsider gear, tipper hardware, side guards, aluminium body profiles and corner caps, plus rear marking plates and heavy vehicle signs.",
-      "Most lines are stocked at our Campbellfield trade counter. Matching a replacement is easiest with measurements of the old part and a photo, so send both if you're unsure.",
+      "Truck body hardware for building and repairing truck and trailer bodies: door gear and cam locks, hinges, door retainers, paddle locks, door seals, cargo tracks and restraint fittings, curtainsider gear, tipper hardware, side guards, aluminium body profiles and corner caps, plus rear marking plates and heavy vehicle signs.",
+      "Most of these truck and trailer components are stocked at our Melbourne trade counter in Campbellfield VIC, where workshops and body builders can collect, and the rest of Australia is served by road freight. Matching a replacement for an original (OEM) part is easiest with measurements of the old part and a photo, so send both if you're unsure.",
+      "For refrigerated, food and wash-down bodies, the stainless steel truck components are listed together across the range: 304 stainless rear door and side door hinges, a stainless door retainer, a stainless grab handle, stainless T-handle, flush and recessed paddle locks, and 304 stainless Q-track. All are supplied from our Melbourne counter in Campbellfield.",
+      "Body builders usually order by system rather than by single part: a rear door set (locking gear, hinges, seals and retainers), a curtainsider set (tensioners, post bases, gates and pockets) or a tipper set (tailgate hinges, lock bolts and grain locks). Ordering a set together means the parts are checked against each other before dispatch.",
     ],
     faqs: [
       { q: "Do you offer trade pricing?", a: "Yes. ABN workshops and fleet accounts save up to 5 to 10% with priority quotes and 30 day terms. Volume breaks apply over 5 units." },
@@ -135,14 +139,15 @@ export const SUB_CONTENT = {
   "trailer-parts/tipper-hardware": {
     name: "Tipper Hardware",
     title: "Tipper Body Hardware & Tailgate Hinges",
-    description: "3-way tailgate hinge kits (30, 40, 50mm), tipper hinges with gudgeons, tailgate lock bolts, grain locks, alloy grain doors and tipper ladders.",
-    intro: "3-way tailgate hinge kits in 30, 40 and 50mm, tipper hinges with gudgeons, tailgate lock bolts, an aluminium grain lock and alloy grain door, plus slide-out and fixed ladders for tipper bodies.",
+    description: "Heavy-duty tipper hinges with gudgeons, a 25mm tailgate grain lock bolt, an aluminium grain lock, a 400mm alloy grain door and tipper ladders.",
+    intro: "Heavy-duty tipper tailgate hinges with gudgeons (with or without a hole), a 25mm tailgate grain lock bolt, an aluminium grain lock and a 400mm alloy grain door, plus slide-out and fixed ladders for tipper bodies.",
     notes: [
-      "3-way tailgate hinge kits let a tailgate open more than one way, including swinging to the side. The kit size sets the duty: 30mm suits 2-way and 3-way tipping tailgates, 40mm heavy commercial tailgates, and 50mm severe-duty rock and bulk bodies.",
+      "A tipper tailgate hangs from hinges along its top edge so it can swing out as the body tips. A 2-way tailgate also drops down from the bottom, and a 3-way (swing) tailgate can swing to the side as well. Whichever type you run, the tipper body hinges and their gudgeons take the full weight of the gate and the load pushing against it, so replace worn pins and gudgeons before the gate starts to sag or drag.",
       "The 400mm alloy grain door and the 25mm grain lock fit tailgate cut-outs on grain tippers and trailers, for controlled unloading.",
     ],
     faqs: [
-      { q: "Which hinge kit size do I need?", a: "Match the size to your tailgate's duty and the existing hinge pins: 30mm for standard tipping tailgates, 40mm for heavy commercial tailgates, 50mm for severe-duty rock and bulk bodies. Send measurements if you're replacing an existing kit." },
+      { q: "Do you sell 2-way or 3-way tailgate hinge kits?", a: "Complete 2-way and 3-way tailgate hinge kits aren't in the online range at the moment. For replacing a worn tipper hinge, the heavy-duty tipper hinges with gudgeons are listed here. Send the pin diameter and hinge measurements to the counter to check the fit." },
+      { q: "Gudgeon hinge with or without a hole?", a: "Both versions are listed. Match the hinge you are replacing, or send a photo and measurements to the counter and we'll confirm which one fits." },
       { q: "Do you have ladders for tipper bodies?", a: "Yes. A 7-step aluminium tipper ladder, and 2-step and 3-step zinc-plated slide-out ladders that mount under the chassis." },
     ],
     guides: ["tipper-tailgate-hinges-grain-locks-guide"],
@@ -155,6 +160,7 @@ export const SUB_CONTENT = {
     notes: [
       "Side guards, also called lateral protection, fill the open space between the wheels to reduce the risk of pedestrians, cyclists and motorcyclists going under the vehicle.",
       "The 3500mm pair suits rigid trucks and short trailers, and the 6500mm pair suits semi-trailers and B-doubles. The rail caps suit 100 × 30mm tube.",
+      "Side guards are also known as side under-run protection, chassis guards or truck chassis guard rails, and this shelf carries the chassis guard hardware to go with them. The aluminium profile tube can be cut to length to suit the space between the axles, and damaged sections can be replaced without changing the whole system.",
     ],
     faqs: [
       { q: "Are side guards a legal requirement?", a: "It depends on the vehicle type, when it was built and where it operates. Check with your body builder or the NHVR before relying on a fitment for compliance." },
@@ -269,9 +275,12 @@ export const SUB_CONTENT = {
     intro: "A spring-loaded locking latch, a heavy-duty spring latch with 12mm pin (160mm long) and a heavy-duty over-centre latch fastener for trailer gates, ramps, tailgates, ute trays, drop sides and tipper gates.",
     notes: [
       "Spring latches lock a pin into a gate, ramp or door. Over-centre fasteners pull a gate or drop side up tight and hold it there under tension.",
+      "Check three things before ordering a replacement latch: the pin diameter, how far the pin has to travel to engage the keeper, and whether the latch bolts or welds on. Measuring the old latch and its keeper together avoids a part that fits the gate but misses the striker.",
     ],
     faqs: [
       { q: "Spring latch or over-centre fastener?", a: "Use a spring latch to lock something in place, and an over-centre fastener to clamp a gate or drop side closed against rattle." },
+      { q: "Can I weld a spring latch onto a steel gate?", a: "Yes, on steel gates and drop sides. Remove the spring and any plastic parts first if the latch has them, keep the weld away from the pin bore, and paint the weld afterwards to stop rust. For aluminium bodies use a bolt-on latch." },
+      { q: "Why does my tailgate still rattle with the latch closed?", a: "A spring latch locks a gate but does not pull it tight. If the gate rattles on rough roads, add an over-centre fastener or an anti-luce fastener so the gate is clamped against its stop." },
     ],
     guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
   },
@@ -295,9 +304,12 @@ export const SUB_CONTENT = {
     intro: "Left- and right-hand HT curtain tensioners and a sliding post base locking assembly for curtainsider and tautliner bodies.",
     notes: [
       "Curtain tensioners tighten the side curtain at the ends of the body. Sliding post base locks hold the removable side posts in position. Tensioners are handed, so order the left or right version to suit the end of the body.",
+      "Worn tensioners are the usual cause of a curtain that flaps at speed or will not close square at the rear post. Replace tensioners in pairs on the same side so both ends of the curtain pull evenly, and check the curtain buckles and straps at the same time.",
     ],
     faqs: [
       { q: "Do you carry other curtainsider parts?", a: "Yes. See Canvas Stands for roof supports, Tracks for Q-track, and Cargo Control for curtainsider track rollers and strap fittings." },
+      { q: "How do I tell a left-hand tensioner from a right-hand one?", a: "Stand behind the vehicle facing forward. The tensioner on your left is left-hand and the one on your right is right-hand. Match the part you are replacing, or send a photo to the counter." },
+      { q: "Do the sliding post base locks suit my body?", a: "They suit removable side posts that slide along a bottom rail. Measure the post section and the rail profile and compare them with the dimensions in the listing, or send them to the counter to check before ordering." },
     ],
     guides: ["curtainsider-tautliner-gates-tensioners-guide"],
   },
@@ -308,9 +320,12 @@ export const SUB_CONTENT = {
     intro: "Heavy-duty canvas support stands in 1250mm, 1995mm and 2045mm widths for tautliner bodies.",
     notes: [
       "Canvas stands support the roof canvas across the body. Choose the width to suit the inside of your body and match the existing stands.",
+      "A bent or missing canvas stand lets the roof canvas sag and hold water, which wears the canvas and can let it tear in wind. Replace damaged stands with the same width so the canvas sits evenly along the body, and check the fixings at each end while the stand is out.",
     ],
     faqs: [
       { q: "Which width do I need?", a: "Measure an existing stand, or the inside width of the body where the stand sits, then pick the nearest of 1250, 1995 or 2045mm." },
+      { q: "Are canvas stands the same as roof bows?", a: "They do a similar job: both support the roof covering across the width of the body. Canvas stands are used on tautliner and curtainsider bodies with a canvas roof." },
+      { q: "How many stands does a body need?", a: "Match the number and spacing already on the body. Body builders space them so the canvas does not sag between supports, so replace like for like." },
     ],
     guides: ["curtainsider-tautliner-gates-tensioners-guide"],
   },
@@ -338,9 +353,12 @@ export const SUB_CONTENT = {
     notes: [
       "The solid plywood core gives hinges, latches and keepers more to hold than a honeycomb core, which suits doors working hard on distribution and linehaul fleets.",
       "Panels are quoted to order, so send the door sizes and quantities.",
+      "FRP plywood panels are used where a door has to stay flat and keep its hardware tight after years of daily opening. The gelcoat skins wipe clean and resist scuffs from pallet jacks and forklifts. Seal any cut edges and fixing holes so moisture cannot reach the plywood core.",
     ],
     faqs: [
       { q: "Why plywood-core for doors?", a: "Doors carry the most hardware and take the knocks. A solid core holds screws and bolts better than a honeycomb core." },
+      { q: "Can panels be cut to size?", a: "Yes. Panels can be cut to size by the body builder. Seal every cut edge and drilled hole so water cannot get into the core." },
+      { q: "What do I need to send for a quote?", a: "Send the door sizes (height and width), the number of doors and the delivery postcode. The counter will confirm panel lengths and freight." },
     ],
     guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
   },
@@ -352,9 +370,12 @@ export const SUB_CONTENT = {
     notes: [
       "Closed-cell XPS foam resists moisture absorption and helps limit thermal bridging across refrigerated walls and chiller boxes.",
       "Panels are quoted to order, so send your refrigerated body dimensions and quantities to our Campbellfield trade counter.",
+      "For a refrigerated body, the panel is only part of the job: seal panel joints and corners, use door seals that suit refrigerated doors, and keep fixings from bridging the two skins. Gaps and cold bridges cost more in fridge running time than a few millimetres of panel thickness.",
     ],
     faqs: [
       { q: "When should I choose XPS panels over honeycomb?", a: "Choose XPS insulated panels for refrigerated trucks, chiller boxes and cold-chain haulage where thermal R-value matters; choose FRP honeycomb for dry freight bodies." },
+      { q: "Are XPS panels suitable for food transport?", a: "The panels have food-grade FRP gelcoat skins, so the surfaces can be washed down. Ask your body builder about the full body build, including seals and floors, for your food safety plan." },
+      { q: "What do I need to send for a quote?", a: "Send the body dimensions, the number and size of panels, whether the body is chiller or freezer, and the delivery postcode." },
     ],
     guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
   },
@@ -365,9 +386,12 @@ export const SUB_CONTENT = {
     intro: "Heavy-duty commercial 1200 x 450 x 400mm steel tool box with lockable lid closure for storing straps, chains, binders and tools across trays, chassis rails and A-frames.",
     notes: [
       "Verify chassis clearance above exhaust shields, air tanks and tyre arcs before bolting onto underbody brackets or tray headboards.",
+      "Mount a tool box on brackets rated for its loaded weight, not its empty weight. A full box of chains and binders can weigh several times the box itself, so use all the mounting points, check the bolts after the first few hundred kilometres, and keep heavy items low and near the mounting side.",
     ],
     faqs: [
       { q: "What fits inside a 1200 x 450 x 400mm truck toolbox?", a: "A 1.2-metre underbody or deck locker comfortably holds ratchet tie-down straps, load binders, transport chains, shackle kits and wheel braces." },
+      { q: "Where can I mount the tool box?", a: "Common spots are under the tray between the chassis rails, on a headboard, or on a trailer drawbar. Check clearance to tyres, exhaust, air tanks and moving parts before drilling." },
+      { q: "Is the tool box lockable?", a: "Yes, the lid has a lockable closure. For replacement locks, see the paddle locks under Trailer Parts." },
     ],
     guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
   },
@@ -378,9 +402,12 @@ export const SUB_CONTENT = {
     intro: "Compact 250 x 80mm and heavy 280 x 80 x 75mm D-section vulcanised rubber buffer blocks that protect truck rear coaming frames, loading ramps and tipper tailgates.",
     notes: [
       "Recessed bolt channels sit fastener heads safely below the strike face to prevent scratching loading dock plates. Tighten mounting bolts diagonally onto a flat, rust-free channel.",
+      "Replace buffers before they wear through to the mounting bolts. A worn buffer lets the body or dock plate take the impact, which damages the rear frame and the dock. Fit buffers at the same height on both sides so the truck meets the dock square.",
     ],
     faqs: [
       { q: "250x80mm buffer or 280mm D-section buffer?", a: "Choose the 250x80mm block for compact trays, doors and light decks; choose the hollow 280mm D-section block for heavy warehouse docks and semi-trailer rear coamings." },
+      { q: "What bolts do I need?", a: "Use bolts and washers that suit the hole size in the buffer and the thickness of the frame you are bolting to. Keep the bolt heads below the face of the rubber so they never touch the dock." },
+      { q: "Can I use these buffers on a tailgate?", a: "Yes. They suit tailgates, rear frames and loading ramps where metal would otherwise strike metal." },
     ],
     guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
   },
@@ -391,9 +418,12 @@ export const SUB_CONTENT = {
     intro: "32mm and 33mm mirror-chrome electroplated ABS push-on wheel nut cover packs with internal serrated grip teeth to protect commercial truck wheel nuts from road grime and salt.",
     notes: [
       "Check your socket wrench size before ordering: European and trailer axles commonly take 32mm caps, while Japanese and heavy drive studs commonly take 33mm caps.",
+      "Nut covers keep dirt and road salt off wheel nuts and studs, which makes them easier to undo at the next tyre change. Remove the covers before any wheel work, check wheel nut torque to the vehicle maker's figure, and refit the covers once the nuts are checked.",
     ],
     faqs: [
       { q: "How do I check 32mm vs 33mm nut cover sizing?", a: "Test your wheel nut with a 32mm or 33mm socket or Vernier caliper across flat hex faces; push-on spline caps fit snugly without special tools." },
+      { q: "How many covers do I need?", a: "One cover per wheel nut. A ten-stud wheel takes one pack of ten, so count the studs on each wheel you want to cover." },
+      { q: "Do nut covers get in the way of wheel nut checks?", a: "They have to come off for a torque check or to see nut indicators. They push on and pull off without tools." },
     ],
     guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
   },
@@ -404,9 +434,12 @@ export const SUB_CONTENT = {
     intro: "Drop-in replacement 12V DC 2.2kW hydraulic power unit assembly with integrated safety relief valve, manual lowering override, 150A solenoid and slotted chassis bracket.",
     notes: [
       "Confirm vehicle battery voltage (12V vs 24V), mounting clearances and port fittings (G3/8 BSPP) before ordering replacement hydraulic packs.",
+      "Many tail lift faults that look like a failed pump are electrical: flat batteries, a corroded earth or a tired solenoid. Check battery voltage under load and the main earth before replacing a power unit, and when you do replace it, change the hydraulic oil and filter at the same time.",
     ],
     faqs: [
       { q: "Does the 12V 2.2kW power unit suit tippers and tail lifts?", a: "Yes, it suits 12V commercial tail lifts, tippers and loading hoists up to 21 MPa nominal relief pressure; confirm flow rate and voltage against your existing unit." },
+      { q: "Will a 12V power unit work on a 24V truck?", a: "No. The power unit must match the vehicle and lift voltage. Check the label on your existing unit or ask the counter." },
+      { q: "What information do you need to match a replacement?", a: "Send the lift make and model, the voltage, a photo of the existing power unit and its label, and the hose port sizes." },
     ],
     guides: ["choosing-a-tail-lift"],
   },
@@ -417,9 +450,12 @@ export const SUB_CONTENT = {
     intro: "Continuous tension-levelled 0.8mm x 2515mm wide marine-grade 5052-H32 aluminium sheet coil eliminating leaky lap joints across truck and trailer roofs.",
     notes: [
       "Wide 2515mm sheet spans standard rigid pantech and semi-trailer widths cleanly in one piece, trimming deadweight compared with steel sheeting.",
+      "A one-piece roof sheet has no lap joints for water to get through, which is where many pantech and van roofs start to leak. Work out the length from the body length plus the overhang you need at each end, and ask the counter to convert that to weight for the quote.",
     ],
     faqs: [
       { q: "How is the 2515mm aluminium roof coil sold?", a: "It is priced per kilogram and cut/supplied to suit bodybuilder roof lengths; combine with Top Rail 01 and 5.0m Top-Hat Roof Bows." },
+      { q: "What thickness is the roof coil?", a: "It is 0.8mm 5052-H32 aluminium, 2515mm wide." },
+      { q: "Do you supply the roof frame parts?", a: "Yes. Top rails, roof bows and other body profiles are listed under Profiles, so the roof can be ordered as a set." },
     ],
     guides: ["frp-honeycomb-vs-plywood-vs-xps-panels"],
   },
@@ -430,9 +466,12 @@ export const SUB_CONTENT = {
     intro: "1220 x 1500mm welded tubular steel curtainsider side containment gate with mid-rail brace and drop-in pins seating straight into 4-inch trailer coaming pockets.",
     notes: [
       "Pair with our Weld-On 4-Inch Gate Pockets (100 x 50mm opening) and HT-01/HT-02 curtain tensioners for complete tautliner load containment.",
+      "Side gates hold the load in when the curtain is open and stop freight pushing against the curtain on the road. Check that the gate pins are straight and the coaming pockets are clean before loading, and replace a bent gate rather than forcing it into the pockets.",
     ],
     faqs: [
       { q: "Will the 1220x1500mm steel gate suit 4-inch coaming pockets?", a: "Yes, the lower pins drop cleanly into standard 100 x 50mm (4-inch) coaming gate pockets." },
+      { q: "How many gates does a curtainsider need?", a: "That depends on the body length and the load. Match the number already fitted, or ask your body builder." },
+      { q: "Do you sell the pockets the gate sits in?", a: "Yes. Weld-on 4-inch gate pockets are listed under Gate Hardware." },
     ],
     guides: ["curtainsider-tautliner-gates-tensioners-guide"],
   },
@@ -443,9 +482,12 @@ export const SUB_CONTENT = {
     intro: "Heavy pressed mild steel 4-inch weld-on side gate pockets featuring a U-notch coaming saddle and 100 x 50mm internal clearance.",
     notes: [
       "Suits flatbeds, bogie trailers and tautliners; clean mill scale before welding along the side coaming rail.",
+      "Space pockets to suit the gates and posts you will use, and line them up so every gate drops in without forcing. A pocket welded slightly out of line makes the gate bind, and drivers end up hammering the gate in and bending the pins.",
     ],
     faqs: [
       { q: "What gate leg size fits a 4-inch pocket?", a: "It accepts standard 100 x 50mm (4-inch) steel curtain gate and dropside posts." },
+      { q: "Can I bolt these pockets on instead of welding?", a: "These pockets are made to be welded to a steel coaming rail. For aluminium bodies, ask the counter about other options." },
+      { q: "Do they come painted?", a: "They are supplied in mild steel ready for welding. Paint or galvanise after welding to protect them from rust." },
     ],
     guides: ["curtainsider-tautliner-gates-tensioners-guide"],
   },
@@ -456,9 +498,12 @@ export const SUB_CONTENT = {
     intro: "Heavy 5mm galvanized structural steel radius mounting brackets (275 x 65mm) with triangular bracing for rigid trailer wheel mudguards.",
     notes: [
       "Inspect mudguard brackets regularly on linehaul and quarry trailers; replace bent mounts before guards crack or foul tyres.",
+      "Mudguard brackets take vibration and stone strikes all day. Check them for cracks at the weld and at the bend whenever the trailer is serviced. A broken bracket lets the guard drop onto the tyre, so replace cracked brackets in pairs on the same axle.",
     ],
     faqs: [
       { q: "Do radius guard brackets come galvanized?", a: "Yes, this heavy 5mm bracket is galvanized against road spray and gravel impact." },
+      { q: "What size are the brackets?", a: "They are 275 × 65mm in 5mm galvanised steel with a brace for extra strength." },
+      { q: "Do they suit any mudguard?", a: "They suit radius mudguards on semi-trailers and heavy trucks. Check the hole positions against your guard before ordering." },
     ],
     guides: ["adr-84-side-guards-lateral-protection"],
   },
@@ -469,9 +514,12 @@ export const SUB_CONTENT = {
     intro: "Heavy-duty 12mm pin M12 bolt-on anti-luce clips with rotating locking groove and nut adjustment for dropsides, gates and ramps.",
     notes: [
       "Adjust the hex lock collar on fitting so dropside gates pull snugly against seals without tailgate rattle on unsealed tracks.",
+      "Anti-luce fasteners pull a dropside or gate tight and hold it there, so it cannot bounce open on rough roads. Fit them at each gate post, set the adjustment so the gate is firm but still easy to release, and recheck the adjustment as the seals bed in.",
     ],
     faqs: [
       { q: "Weld-on or bolt-on anti-luce clip?", a: "This M12 bolt-on anti-luce fastener bolts cleanly through coamings or tray pockets without welding." },
+      { q: "How is the fastener adjusted?", a: "Use the adjustment nut on the M12 shank to set how tightly the fastener pulls the gate closed, then lock it in place." },
+      { q: "Is it suitable for ute trays?", a: "Yes. It suits ute tray dropsides, trailer gates and ramps." },
     ],
     guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
   },
@@ -482,9 +530,12 @@ export const SUB_CONTENT = {
     intro: "Heavy commercial carbon steel spring bolt latches with open-hold notch keeping gates, ramps and access doors safely latched.",
     notes: [
       "Weld or bolt cleanly onto gate stiles; lock the shoot handle open while unloading so heavy ramps swing unobstructed.",
+      "A spring bolt shoots into its keeper on its own when the gate or door closes, so it is quick to use with gloves on. Line up the keeper so the bolt enters without rubbing, and grease the bolt now and then so it keeps springing home in dust and wet weather.",
     ],
     faqs: [
       { q: "Can this spring bolt hold open while loading?", a: "Yes, pull and rotate the lever into the receiver notch to lock the bolt retracted cleanly." },
+      { q: "Can the spring bolt be welded or bolted on?", a: "It can be welded or bolted onto the gate frame. Line it up with its keeper before fixing it in place." },
+      { q: "What is it used for?", a: "Truck box tailgates, trailer ramps, livestock crates and dropside doors: anywhere a gate needs to latch itself when it is closed." },
     ],
     guides: ["truck-trailer-door-hardware"],
   },
@@ -495,9 +546,11 @@ export const SUB_CONTENT = {
     intro: "Zinc-plated structural steel sliding post base assemblies anchoring movable tautliner pillars firmly along bottom trailer side coamings.",
     notes: [
       "Keep bottom coaming tracks clear of pallet splinters so sliding post latches lock square without play.",
+      "If a sliding post will not lock square, check the bottom rail before blaming the base: splinters, stones and dented rail edges are the usual cause. Replace a worn or bent base so the post sits upright, otherwise the curtain will not tension evenly along the body.",
     ],
     faqs: [
       { q: "Are these left or right handed?", a: "Check your bottom coaming profile and pillar cross-section against the dimensions in the listing before ordering." },
+      { q: "How do I know the base will fit my rail?", a: "Measure your bottom rail profile and post section, then compare them with the dimensions in the listing, or send the measurements and a photo to the counter." },
     ],
     guides: ["curtainsider-tautliner-gates-tensioners-guide"],
   },

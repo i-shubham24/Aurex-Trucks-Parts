@@ -173,7 +173,13 @@ function sitemapXml(entries) {
     + entries.map(([p, lastmod]) => `  <url><loc>${esc(SITE + p)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("\n")
     + "\n</urlset>\n";
 }
-const guideSitemapEntries = () => [["/guides", GUIDES.map((g) => g.updated).sort().pop()], ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated])];
+/* The API's sitemap.xml lists /policies but not the single-policy pages or the news index, so they go here. */
+const guideSitemapEntries = () => [
+  ["/guides", GUIDES.map((g) => g.updated).sort().pop()],
+  ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated]),
+  ["/news", null],
+  ...["/shipping", "/returns", "/warranty", "/terms", "/privacy"].map((p) => [p, null]),
+];
 
 async function write(outDir, pathname, html) {
   const dir = path.join(outDir, ...pathname.split("/").filter(Boolean));
@@ -246,6 +252,7 @@ export async function prerender(outDir) {
   ]);
   const catalogueOk = productsRes.status === "fulfilled" && categoriesRes.status === "fulfilled";
   if (!catalogueOk) {
+    if (process.env.VERCEL) throw new Error(`catalogue unavailable: ${(productsRes.reason || categoriesRes.reason)?.message}`);
     console.warn(`[prerender] catalogue unavailable, skipping shop and product pages: ${(productsRes.reason || categoriesRes.reason)?.message}`);
   }
 
@@ -266,6 +273,7 @@ export async function prerender(outDir) {
     .map(normalizeCategory)
     .filter((c) => c && SAFE_SEGMENT.test(c.slug))
     .sort((a, b) => a.sortOrder - b.sortOrder);
+  if (process.env.VERCEL && (!products.length || !categories.length)) throw new Error("catalogue came back empty");
   const catBySlug = new Map(categories.map((c) => [c.slug, c]));
 
   // The app shows a CMS post when there is one and falls back to the built-in NEWS copy.
@@ -287,6 +295,11 @@ export async function prerender(outDir) {
     count++;
   }
 
+  await write(outDir, "/news", pageHtml(template, "/news", {
+    body: frame(categories, crumbs([["Home", "/"], ["Stock Notes"]]) + `<h1>Stock Notes: New Ranges &amp; Counter Updates</h1>`
+      + `<ul>${posts.map((n) => `<li><a href="/news/${encodeURIComponent(n.slug)}">${esc(n.title)}</a>${n.excerpt ? `: ${esc(n.excerpt)}` : ""}</li>`).join("")}</ul>`),
+  }));
+  count++;
   for (const post of posts) {
     const pathname = `/news/${post.slug}`;
     await write(outDir, pathname, pageHtml(template, pathname, {
@@ -367,6 +380,10 @@ export async function prerender(outDir) {
     };
     await Promise.all(Array.from({ length: 8 }, worker));
     if (failed) console.warn(`[prerender] ${failed} product page(s) skipped`);
+    // A skipped product is served by the noindex fallback until the next build, so don't publish many of them.
+    if (process.env.VERCEL && failed > Math.max(3, products.length * 0.05)) {
+      throw new Error(`${failed} of ${products.length} product pages could not be rendered`);
+    }
   }
 
   // Homepage: index.html is only served for "/", since app routes are rewritten to app.html.

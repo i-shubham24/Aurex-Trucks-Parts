@@ -26,6 +26,9 @@ function prerenderPlugin() {
         const pages = await prerender(outDir)
         console.log(`[prerender] wrote ${pages} page snapshots`)
       } catch (err) {
+        // On Vercel a deploy without product snapshots would serve every product from the noindex fallback
+        // (vercel.json rewrites /product/:sku to 404.html), so fail and keep the previous deployment live.
+        if (process.env.VERCEL) throw new Error(`[prerender] failed, deployment stopped: ${err.message}`)
         console.warn(`[prerender] skipped: ${err.message}`)
       }
     },

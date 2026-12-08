@@ -83,24 +83,24 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-6">
           <div>
             <p className="text-sm font-bold">Shop</p>
-            <ul className="mt-3 space-y-2 text-[13px] text-steel">
-              <li><Link to="/shop/tail-lifts" className="transition-colors hover:text-navy hover:underline">Tail Lifts</Link></li>
-              <li><Link to="/shop/trailer-parts" className="transition-colors hover:text-navy hover:underline">Trailer Parts</Link></li>
-              <li><Link to="/shop/accessories" className="transition-colors hover:text-navy hover:underline">Accessories</Link></li>
-              <li><Link to={{ pathname: "/", hash: "#bestsellers" }} className="transition-colors hover:text-navy hover:underline">Best Sellers</Link></li>
+            <ul className="mt-2 text-[13px] text-steel">
+              <li><Link to="/shop/tail-lifts" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Tail Lifts</Link></li>
+              <li><Link to="/shop/trailer-parts" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Trailer Parts</Link></li>
+              <li><Link to="/shop/accessories" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Accessories</Link></li>
+              <li><Link to={{ pathname: "/", hash: "#bestsellers" }} className="inline-block py-1 transition-colors hover:text-navy hover:underline">Best Sellers</Link></li>
             </ul>
           </div>
           <div>
             <p className="text-sm font-bold">Information</p>
-            <ul className="mt-3 space-y-2 text-[13px] text-steel">
-              <li><Link to="/about" className="transition-colors hover:text-navy hover:underline">About Us</Link></li>
-              <li><Link to={{ pathname: "/", hash: "#reviews" }} className="transition-colors hover:text-navy hover:underline">Reviews</Link></li>
-              <li><Link to={{ pathname: "/", hash: "#faq" }} className="transition-colors hover:text-navy hover:underline">FAQ</Link></li>
-              <li><Link to="/guides" className="transition-colors hover:text-navy hover:underline">Guides</Link></li>
-              <li><Link to="/contact" className="transition-colors hover:text-navy hover:underline">Contact</Link></li>
-              <li><Link to="/shipping" className="transition-colors hover:text-navy hover:underline">Shipping &amp; Returns</Link></li>
-              <li><Link to="/terms" className="transition-colors hover:text-navy hover:underline">Terms &amp; Conditions</Link></li>
-              <li><Link to="/privacy" className="transition-colors hover:text-navy hover:underline">Privacy Policy</Link></li>
+            <ul className="mt-2 text-[13px] text-steel">
+              <li><Link to="/about" className="inline-block py-1 transition-colors hover:text-navy hover:underline">About Us</Link></li>
+              <li><Link to={{ pathname: "/", hash: "#reviews" }} className="inline-block py-1 transition-colors hover:text-navy hover:underline">Reviews</Link></li>
+              <li><Link to={{ pathname: "/", hash: "#faq" }} className="inline-block py-1 transition-colors hover:text-navy hover:underline">FAQ</Link></li>
+              <li><Link to="/guides" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Guides</Link></li>
+              <li><Link to="/contact" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Contact</Link></li>
+              <li><Link to="/shipping" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Shipping &amp; Returns</Link></li>
+              <li><Link to="/terms" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Terms &amp; Conditions</Link></li>
+              <li><Link to="/privacy" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Privacy Policy</Link></li>
             </ul>
           </div>
         </div>

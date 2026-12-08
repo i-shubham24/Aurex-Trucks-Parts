@@ -24,7 +24,8 @@ export default function Article() {
 
   /* Per-article BlogPosting schema for rich results. */
   useEffect(() => {
-    if (!post) return;
+    // Built-in stories get their schema from src/seo/meta.js (and the prerendered HTML); this covers CMS posts.
+    if (!post || NEWS.some((n) => n.slug === slug)) return;
     const el = document.createElement("script");
     el.type = "application/ld+json";
     el.id = "article-ld";
@@ -72,7 +73,7 @@ export default function Article() {
     <main>
       <article className="mx-auto max-w-3xl px-4 pt-6">
         <p className="text-[12px] text-faint">
-          <Link to="/" className="hover:text-navy hover:underline">Home</Link> / <span className="font-semibold text-ink">Stock Notes</span>
+          <Link to="/" className="hover:text-navy hover:underline">Home</Link> / <Link to="/news" className="hover:text-navy hover:underline">Stock Notes</Link>
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{post.tag}</span>

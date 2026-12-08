@@ -11,7 +11,8 @@ import { FAQS } from "../data/company.js";
 export const BASE = "Aurex Truck Parts Australia";
 /* The www host is the one Vercel serves; the bare domain 308-redirects to it. */
 export const SITE = "https://www.aurextruckparts.com.au";
-export const DEFAULT_IMAGE = `${SITE}/logo.jpeg`;
+/* Default share image (1200 x 630, as index.html declares); the logo stays the Organization logo. */
+export const DEFAULT_IMAGE = `${SITE}/images/web/aurex-og.jpg`;
 
 /* What SEO tools accept before flagging a tag: titles of at most 60 characters that also fit Google's title
    width (Screaming Frog flags over 561px), and descriptions of 120 to 155 characters. */
@@ -44,6 +45,12 @@ const DESC_PADDING = [
   "Aurex Truck Parts, Campbellfield VIC.",
   "Shipped Australia-wide.",
 ];
+
+/* "02 Sep 2026" -> "2026-09-02"; null when the date can't be read. */
+function isoDate(text) {
+  const d = new Date(`${text} 12:00 UTC`);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+}
 
 /* Brings any description into DESC_MIN..DESC_MAX: a short one gets a closing sentence, a long one is cut at
    its last full sentence (or, failing that, its last whole word). */
@@ -100,13 +107,14 @@ const META = [
   [/^\/warranty$/, [branded("Warranty Policy"), "12-month commercial replacement warranty on Aurex truck and trailer body hardware, locks, hinges, and accessories."]],
   [/^\/terms$/, [branded("Terms & Conditions of Sale"), "Official terms and conditions for commercial vehicle parts sales, orders, quotations, and warranties with Aurex Truck Parts Australia."]],
   [/^\/privacy$/, [branded("Privacy Policy"), "How Aurex Truck Parts collects, handles, and protects customer, account, and quotation data under Australian privacy law."]],
+  [/^\/news$/, [branded("Stock Notes & Range Updates"), "New truck and trailer parts on the shelf at the Aurex Campbellfield VIC counter, range updates and practical fitting notes from our trade team."]],
   [/^\/guides$/, [branded("Truck & Trailer Parts Guides"), "Plain-English guides to VSB 12 marker plates, ADR 84/00 side guards, cargo tracks, door & tipper hardware, toolboxes and tail lifts."]],
 ];
 
 /* Routes the app actually serves (see App.jsx); anything else renders the 404 page. */
 const KNOWN_ROUTES = [
   /^\/$/, /^\/about$/, /^\/contact$/, /^\/tail-lift-enquiry$/, /^\/enquiry\/tail-lift$/,
-  /^\/shop(\/[^/]+){0,2}$/, /^\/guides(\/[^/]+)?$/, /^\/policies$/, /^\/(shipping|returns|warranty|terms|privacy)$/, /^\/product\/[^/]+$/, /^\/p\/[^/]+$/, /^\/news\/[^/]+$/,
+  /^\/shop(\/[^/]+){0,2}$/, /^\/guides(\/[^/]+)?$/, /^\/policies$/, /^\/(shipping|returns|warranty|terms|privacy)$/, /^\/product\/[^/]+$/, /^\/p\/[^/]+$/, /^\/news(\/[^/]+)?$/,
   /^\/checkout$/, /^\/order-success\/[^/]+$/, /^\/thank-you$/, /^\/orders$/, /^\/profile$/, /^\/track$/,
   /^\/login$/, /^\/signup$/, /^\/forgot-password$/, /^\/reset-password$/,
 ];
@@ -368,6 +376,19 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         if (a.img) {
           image = a.img.startsWith("http") ? a.img : `${SITE}${a.img}`;
         }
+        trail = [["Home", "/"], ["Stock Notes", "/news"], [a.title, path]];
+        const published = isoDate(a.date);
+        article = {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": a.title,
+          "description": a.excerpt,
+          ...(published && { "datePublished": published, "dateModified": published }),
+          "author": { "@type": "Organization", "name": BASE, "url": `${SITE}/` },
+          "publisher": { "@id": `${SITE}/#store` },
+          "mainEntityOfPage": SITE + path,
+          "image": [image],
+        };
       } else {
         title = branded("Stock Notes");
       }

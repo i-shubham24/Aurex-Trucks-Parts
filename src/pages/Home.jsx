@@ -21,6 +21,9 @@ import { ProductGridSkeleton } from "../components/ProductCardSkeleton";
 import { useBlogs } from "../hooks/api/useBlogs";
 import { useTestimonials } from "../hooks/api/useReviews";
 
+const HERO_LARGE = "/images/web/aurex-tail-lift.webp";
+const HERO_SMALL = "/images/web/aurex-tail-lift-768.webp";
+
 
 function SecHead({ title, link, linkLabel }) {
   const Cmp = link && link.startsWith("/") ? Link : "a";
@@ -97,7 +100,7 @@ function Hero() {
                   onClick={() => setI(k)}
                   aria-label={`Slide ${k + 1}`}
                   aria-current={k === i}
-                  className="group/dot flex h-8 items-center px-0.5"
+                  className="group/dot flex h-8 min-w-6 items-center justify-center px-0.5"
                 >
                   <span className={`block h-1.5 rounded-sm transition-all ${k === i ? "w-8 bg-gold" : "w-2.5 bg-line-dark group-hover/dot:bg-faint"}`} />
                 </button>
@@ -132,6 +135,8 @@ function Hero() {
               <img
                 key={slide.id || slide.title || idx}
                 src={cld(src, 1400)}
+                // Phones get the 768px copy of the default hero (same pair as the preload in index.html).
+                {...(src === HERO_LARGE && { srcSet: `${HERO_SMALL} 768w, ${HERO_LARGE} 1280w`, sizes: "(min-width: 768px) 50vw, 100vw" })}
                 alt={slide.title}
                 loading={idx === 0 ? "eager" : "lazy"}
                 fetchPriority={idx === 0 ? "high" : "auto"}
@@ -603,7 +608,7 @@ function Reviews() {
         <div className="mt-7 flex items-center justify-center gap-4">
           <button onClick={() => setI((i + items.length - 1) % items.length)} aria-label="Previous review" className="grid h-8 w-8 place-items-center rounded-md border border-gray-600 text-white transition-colors hover:border-gold hover:text-gold">←</button>
           <div className="flex gap-1.5">
-            {items.map((x, k) => <button key={x.id || x.name || k} onClick={() => setI(k)} aria-label={`Review ${k + 1}`} aria-current={k === i} className="group/dot flex h-8 items-center px-0.5"><span className={`block h-1.5 rounded-sm transition-all ${k === i ? "w-8 bg-gold" : "w-2.5 bg-gray-600 group-hover/dot:bg-gray-400"}`} /></button>)}
+            {items.map((x, k) => <button key={x.id || x.name || k} onClick={() => setI(k)} aria-label={`Review ${k + 1}`} aria-current={k === i} className="group/dot flex h-8 min-w-6 items-center justify-center px-0.5"><span className={`block h-1.5 rounded-sm transition-all ${k === i ? "w-8 bg-gold" : "w-2.5 bg-gray-600 group-hover/dot:bg-gray-400"}`} /></button>)}
           </div>
           <button onClick={() => setI((i + 1) % items.length)} aria-label="Next review" className="grid h-8 w-8 place-items-center rounded-md bg-gold font-bold text-ink transition-colors hover:bg-white">→</button>
         </div>
