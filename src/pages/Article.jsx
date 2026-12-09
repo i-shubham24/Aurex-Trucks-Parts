@@ -11,7 +11,7 @@ export default function Article() {
   const { slug } = useParams();
 
   const { data: blogData, isLoading: blogLoading } = useBlog(slug);
-  const { data: allBlogsData } = useBlogs({ limit: 20 });
+  const { data: allBlogsData } = useBlogs({ limit: 100 });
 
   // Fallback to static NEWS if API didn't return or while transitioning
   const post = blogData?.blog || NEWS.find((n) => n.slug === slug);
@@ -128,8 +128,11 @@ export default function Article() {
 
       <section className="mx-auto max-w-7xl px-4 pt-10 pb-4">
         <h2 className="mb-4 text-2xl font-extrabold tracking-tight">Parts guides</h2>
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {GUIDES.map((g) => <li key={g.slug}><GuideCard g={g} /></li>)}
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {((allBlogsData?.blogs || []).filter((b) => b.type === "GUIDE" && b.slug).length > 0
+            ? (allBlogsData?.blogs || []).filter((b) => b.type === "GUIDE" && b.slug)
+            : GUIDES
+          ).map((g) => <li key={g.slug}><GuideCard g={g} /></li>)}
         </ul>
         <Link
           to="/blogs"

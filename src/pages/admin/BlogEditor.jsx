@@ -410,55 +410,58 @@ export default function BlogEditor() {
   }
 
   return (
-    <div className="min-h-screen bg-mist/40 p-4 md:p-6 lg:p-8">
-      {/* Top Header / Sticky Bar */}
-      <div className="sticky top-0 z-30 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line bg-white/95 px-4 py-3.5 backdrop-blur-md shadow-sm rounded-xl">
-        <div className="flex items-center gap-3">
+    <div className="space-y-6">
+      {/* Page Action Header (non-sticky so it never collides with Staff Console top bar) */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-5 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex min-w-0 flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
           <Link
             to="/admin/blogs"
             onClick={confirmLeave}
-            className="flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-bold text-steel transition hover:border-gold hover:text-ink"
+            className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-bold text-steel transition hover:border-gold hover:text-ink"
           >
             <ArrowLeft size={14} /> Back to Articles
           </Link>
 
-          <div className="hidden sm:block h-4 w-px bg-line" />
+          <div className="hidden h-5 w-px shrink-0 bg-line sm:block" />
 
-          <div>
-            <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-gold">
                 {isEdit ? "EDITING STORY" : "NEW ARTICLE"}
               </span>
               <span
-                className={`rounded px-1.5 py-0.2 text-[10px] font-bold uppercase ${form.isPublished ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600"
-                  }`}
+                className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                  form.isPublished ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600"
+                }`}
               >
                 {form.isPublished ? "Published" : "Draft"}
               </span>
             </div>
-            <h1 className="line-clamp-1 text-base font-extrabold text-ink md:text-lg">
+            <h1 className="mt-0.5 break-words text-base font-extrabold leading-snug text-ink md:text-lg">
               {form.title || (isEdit ? "Edit Article" : "Draft New Article")}
             </h1>
           </div>
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 xl:shrink-0">
           {/* Tab Switcher */}
           <div className="flex items-center rounded-lg border border-line bg-mist p-0.5 text-xs font-bold">
             <button
               type="button"
               onClick={() => setViewTab("editor")}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${viewTab === "editor" ? "bg-white text-ink shadow-sm" : "text-steel hover:text-ink"
-                }`}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
+                viewTab === "editor" ? "bg-white text-ink shadow-sm" : "text-steel hover:text-ink"
+              }`}
             >
               <FileText size={13} /> Story Editor
             </button>
             <button
               type="button"
               onClick={() => setViewTab("preview")}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${viewTab === "preview" ? "bg-white text-ink shadow-sm" : "text-steel hover:text-ink"
-                }`}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 transition ${
+                viewTab === "preview" ? "bg-white text-ink shadow-sm" : "text-steel hover:text-ink"
+              }`}
             >
               <Eye size={13} /> Live Preview
             </button>
@@ -469,7 +472,7 @@ export default function BlogEditor() {
               to={`${form.type === "GUIDE" ? "/guides/" : "/blogs/"}${form.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:flex items-center gap-1 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-bold text-navy transition hover:border-navy"
+              className="inline-flex items-center gap-1 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-bold text-navy transition hover:border-navy"
               title="Open storefront article"
             >
               Storefront <ExternalLink size={12} />
@@ -508,7 +511,7 @@ export default function BlogEditor() {
 
       {/* Error alert */}
       {err && (
-        <div className="mb-6 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-bold text-red-700 shadow-sm">
+        <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-bold text-red-700 shadow-sm">
           <AlertTriangle size={18} className="shrink-0 text-red-600" />
           <span>{err}</span>
         </div>
@@ -516,9 +519,9 @@ export default function BlogEditor() {
 
       {/* VIEW 1: STORY EDITOR */}
       {viewTab === "editor" && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px] 2xl:grid-cols-[minmax(0,1fr)_360px]">
           {/* Main Left Editor Column */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* Core Info Card */}
             <div className="rounded-2xl border border-line bg-white p-5 md:p-7 shadow-sm">
               <label className="mb-2 block text-xs font-bold uppercase tracking-wider text-steel">
@@ -568,7 +571,7 @@ export default function BlogEditor() {
                     Warning: Another article is already using this slug. Slugs must be unique across the site.
                   </p>
                 ) : (
-                  <p className="mt-1.5 font-mono text-[11px] text-faint">
+                  <p className="mt-1.5 break-all font-mono text-[11px] text-faint">
                     Live route: https://www.aurextruckparts.com.au{form.type === "GUIDE" ? "/guides/" : "/blogs/"}{form.slug || "article-slug"}
                   </p>
                 )}
@@ -851,7 +854,7 @@ export default function BlogEditor() {
           </div>
 
           {/* Right Sidebar Column */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* Publishing & Visibility Settings */}
             <div className="rounded-2xl border border-line bg-white p-5 shadow-sm">
               <h3 className="mb-3.5 font-mono text-[11px] font-bold uppercase tracking-wider text-steel">
@@ -1057,15 +1060,52 @@ export default function BlogEditor() {
                 </div>
               </div>
             </div>
+            <div className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <Link
+                  to="/admin/blogs"
+                  onClick={confirmLeave}
+                  className="rounded-lg border border-line bg-white px-4 py-2 text-xs font-bold text-steel transition hover:border-line-dark hover:text-ink"
+                >
+                  Cancel
+                </Link>
+                {!form.isPublished && (
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => handleSave(false)}
+                    className="rounded-lg border border-line bg-white px-4 py-2 text-xs font-extrabold text-steel hover:border-line-dark hover:text-ink disabled:opacity-50"
+                  >
+                    Save as Draft
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={saving || uploading}
+                  onClick={() => handleSave()}
+                  className="flex items-center gap-1.5 rounded-lg bg-gold px-5 py-2 text-xs font-extrabold text-ink shadow-sm transition hover:bg-gold-light active:scale-95 disabled:opacity-50"
+                >
+                  {saving ? (
+                    <>
+                      <Loader2 size={14} className="animate-spin text-ink" /> Saving...
+                    </>
+                  ) : (
+                    <>
+                      <Check size={15} /> {isEdit ? "Save Changes" : "Publish Article"}
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
 
       {/* VIEW 2: LIVE STOREFRONT PREVIEW */}
       {viewTab === "preview" && (
-        <div className="mx-auto max-w-4xl rounded-2xl border border-line bg-white p-6 md:p-10 shadow-sm">
-          <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-steel">
+        <div className="mx-auto max-w-4xl rounded-2xl border border-line bg-white p-5 sm:p-6 md:p-10 shadow-sm">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+            <span className="break-all font-mono text-xs font-bold uppercase tracking-wider text-steel">
               Storefront Preview: {form.type === "GUIDE" ? "/guides/" : "/blogs/"}{form.slug || "slug"}
             </span>
             <button

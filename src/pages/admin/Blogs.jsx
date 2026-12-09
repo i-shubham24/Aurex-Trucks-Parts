@@ -131,13 +131,13 @@ export default function Blogs() {
   };
 
   return (
-    <div className="p-4 md:p-6 lg:p-8">
+    <div className="space-y-5">
       {/* Title & Actions */}
       <AdminTitle
         kicker="CONTENT & SEO MANAGEMENT"
         title={`Blogs & Guides (${blogs.length})`}
         right={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => refetch()}
               disabled={isFetching}
@@ -157,7 +157,7 @@ export default function Blogs() {
       />
 
       {/* Top Metric Cards */}
-      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="Total Articles" value={stats.total} sub="In database" />
         <Stat label="Live / Published" value={stats.published} sub="Visible on storefront" />
         <Stat label="Drafts" value={stats.drafts} sub="Unpublished" />
@@ -165,8 +165,8 @@ export default function Blogs() {
       </div>
 
       {/* Search & Filter Toolbar */}
-      <div className="mb-4 flex flex-col gap-3 rounded-xl border border-line bg-white p-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1">
+      <div className="flex flex-col gap-3 rounded-xl border border-line bg-white p-3.5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative min-w-0 flex-1">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-steel" />
           <input
             type="text"
@@ -185,14 +185,14 @@ export default function Blogs() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
           {/* Category filter */}
           <div className="flex items-center gap-1.5 text-xs text-steel">
-            <Filter size={13} />
+            <Filter size={13} className="hidden shrink-0 sm:block" />
             <select
               value={filterCat}
               onChange={(e) => setFilterCat(e.target.value)}
-              className="h-9 rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink outline-none transition focus:border-gold"
+              className="h-9 w-full rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink outline-none transition focus:border-gold sm:w-auto"
             >
               <option value="all">All Categories</option>
               {CATEGORIES.map((c) => (
@@ -207,7 +207,7 @@ export default function Blogs() {
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
-            className="h-9 rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink outline-none transition focus:border-gold"
+            className="h-9 w-full rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink outline-none transition focus:border-gold sm:w-auto"
           >
             <option value="all">All Types</option>
             <option value="ARTICLE">Weekly Blogs</option>
@@ -219,7 +219,7 @@ export default function Blogs() {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="h-9 rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink outline-none transition focus:border-gold"
+            className="h-9 w-full rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink outline-none transition focus:border-gold sm:w-auto"
           >
             <option value="all">All Status</option>
             <option value="published">Published</option>
@@ -228,10 +228,108 @@ export default function Blogs() {
         </div>
       </div>
 
-      {/* Blogs Table */}
-      <div className="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
+      {/* Mobile Cards View (< md) */}
+      <div className="space-y-3 md:hidden">
+        {isLoading ? (
+          <div className="rounded-xl border border-line bg-white p-8 text-center text-sm text-steel">
+            <Loader2 size={24} className="mx-auto mb-2 animate-spin text-gold" />
+            Loading articles from database...
+          </div>
+        ) : filteredBlogs.length === 0 ? (
+          <div className="rounded-xl border border-line bg-white p-8 text-center text-sm text-steel">
+            {search || filterCat !== "all" || filterStatus !== "all" || filterType !== "all"
+              ? "No articles match the current filter criteria."
+              : 'No articles found in the database. Click "+ Add Article" to create your first post.'}
+          </div>
+        ) : (
+          filteredBlogs.map((b) => {
+            const coverUrl =
+              b.coverImage ||
+              b.img ||
+              (b.coverImageObj && typeof b.coverImageObj === "object" ? b.coverImageObj.url : "");
+            const blogId = b._id || b.id || b.slug;
+            const routePrefix = b.type === "GUIDE" ? "/guides/" : "/blogs/";
+            const hasCustomSeo = Boolean(b.seo?.metaTitle || b.seo?.metaDescription);
+            const typeLabel = b.type === "GUIDE" ? "Guide" : b.type === "ARTICLE" ? "Weekly Blog" : "Workshop News";
+
+            return (
+              <div key={blogId} className="rounded-xl border border-line bg-white p-3.5 shadow-sm space-y-3">
+                <div className="flex items-start gap-3">
+                  <Link
+                    to={`/admin/blogs/edit/${blogId}`}
+                    className="relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded border border-line bg-mist"
+                  >
+                    <SafeImage src={coverUrl} alt={b.title} className="h-full w-full object-cover" fallbackIconSize={16} />
+                  </Link>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${b.type === "GUIDE" ? "bg-navy/10 text-navy" : "bg-mist text-steel"}`}>
+                        {typeLabel}
+                      </span>
+                      {hasCustomSeo && (
+                        <span className="rounded bg-green-50 px-1.5 py-0.5 text-[10px] font-bold text-green-700">SEO</span>
+                      )}
+                      <span className="rounded border border-gold/40 bg-gold/10 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-primary">
+                        {b.tag || b.category}
+                      </span>
+                    </div>
+                    <Link to={`/admin/blogs/edit/${blogId}`} className="mt-1 block break-words text-sm font-extrabold leading-snug text-ink hover:text-navy hover:underline">
+                      {b.title}
+                    </Link>
+                    <p className="mt-0.5 break-all font-mono text-[11px] text-faint">
+                      {routePrefix}{b.slug}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5">
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleTogglePublish(b)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                        b.isPublished ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-600"
+                      }`}
+                    >
+                      <span className={`h-1.5 w-1.5 rounded-full ${b.isPublished ? "bg-green-600" : "bg-gray-400"}`} />
+                      {b.isPublished ? "Published" : "Draft"}
+                    </button>
+                    <span className="font-mono text-[11px] text-faint">{b.date || "Recent"}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Link
+                      to={`${routePrefix}${b.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg border border-line bg-white p-1.5 text-navy hover:border-navy"
+                      title="Preview on Storefront"
+                    >
+                      <ExternalLink size={15} />
+                    </Link>
+                    <Link
+                      to={`/admin/blogs/edit/${blogId}`}
+                      className="rounded-lg border border-line bg-white p-1.5 text-steel hover:border-gold hover:text-ink"
+                      title="Edit article"
+                    >
+                      <Edit3 size={15} />
+                    </Link>
+                    <button
+                      onClick={() => setDeleteTarget(b)}
+                      className="rounded-lg border border-line bg-white p-1.5 text-red-500 hover:border-red-400 hover:bg-red-50"
+                      title="Delete article"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop Blogs Table (>= md) */}
+      <div className="hidden md:block overflow-hidden rounded-xl border border-line bg-white shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] border-collapse text-left">
+          <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr>
                 <th className={`${th} w-16`}>Cover</th>
@@ -253,7 +351,7 @@ export default function Blogs() {
               ) : filteredBlogs.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="p-8 text-center text-sm text-steel">
-                    {search || filterCat !== "all" || filterStatus !== "all"
+                    {search || filterCat !== "all" || filterStatus !== "all" || filterType !== "all"
                       ? "No articles match the current filter criteria."
                       : "No articles found in the database. Click \"+ Add Article\" to create your first post."}
                   </td>

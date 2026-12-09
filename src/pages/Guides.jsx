@@ -65,11 +65,11 @@ export function GuideCard({ g, size = "md" }) {
   const descText = g.description || g.excerpt || g.summary;
   const dateIso = g.updated || (g.publishedAt ? String(g.publishedAt).slice(0, 10) : g.updatedAt ? String(g.updatedAt).slice(0, 10) : "");
   return (
-    <Link to={`/guides/${g.slug}`} className="group block h-full overflow-hidden rounded-md border border-line bg-white transition-colors hover:border-navy">
-      {imgSrc && <SafeImage src={imgSrc} alt={imgAlt} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" fallbackIconSize={24} />}
-      <span className={`block ${size === "lg" ? "p-5" : "p-4"}`}>
-        <span className={`block font-extrabold leading-snug text-ink ${size === "lg" ? "text-lg" : ""}`}>{g.title}</span>
-        {descText && <span className={`mt-1.5 block text-sm text-steel ${size === "lg" ? "leading-6" : ""}`}>{descText}</span>}
+    <Link to={`/guides/${g.slug}`} className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-white transition-colors hover:border-navy">
+      {imgSrc && <SafeImage src={imgSrc} alt={imgAlt} loading="lazy" decoding="async" className="aspect-[16/9] w-full shrink-0 object-cover transition-transform duration-300 group-hover:scale-[1.02]" fallbackIconSize={24} />}
+      <span className={`flex flex-1 flex-col ${size === "lg" ? "p-5" : "p-4"}`}>
+        <span className={`block break-words font-extrabold leading-snug text-ink ${size === "lg" ? "text-lg" : ""}`}>{g.title}</span>
+        {descText && <span className={`mt-1.5 block flex-1 text-sm text-steel ${size === "lg" ? "leading-6" : ""}`}>{descText}</span>}
         {size === "lg" && dateIso && <span className="mt-3 block font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint">Updated {updatedOn(dateIso)}</span>}
       </span>
     </Link>

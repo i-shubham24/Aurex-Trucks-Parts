@@ -478,11 +478,11 @@ function Blog() {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-12">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-faint">From the counter</p>
-          <h2 className="mt-1 text-2xl font-extrabold tracking-tight md:text-[28px]">Stock Notes & Workshop News</h2>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight md:text-[28px]">Stock Notes &amp; Workshop News</h2>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <Link to="/blogs" className="text-[13px] font-bold text-navy underline underline-offset-4 hover:text-gold">
             All blogs &amp; guides →
           </Link>
@@ -490,7 +490,7 @@ function Blog() {
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Link to={articleHref(lead)} className="card-zoom group grid border-2 border-ink bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,32,73,0.18)]">
+        <Link to={articleHref(lead)} className="card-zoom group flex flex-col border-2 border-ink bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,32,73,0.18)]">
           <span className="relative block overflow-hidden bg-mist">
             <SafeImage
               src={blogImage(lead)}
@@ -500,31 +500,34 @@ function Blog() {
               fallbackIconSize={32}
             />
           </span>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-2 p-5">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint"><span className="text-primary">{lead.tag}</span> · {lead.date}</span>
-            <span className="min-w-52 flex-1">
-              <span className="block text-xl font-extrabold leading-snug transition-colors group-hover:text-navy md:text-2xl">{lead.title}</span>
+          <span className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-2 p-4 sm:p-5">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint">
+              <span className="text-primary">{lead.tag || "News"}</span>{lead.date ? ` · ${lead.date}` : ""}
+            </span>
+            <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
+              <span className="block break-words text-xl font-extrabold leading-snug transition-colors group-hover:text-navy md:text-2xl">{lead.title}</span>
             </span>
             <span className="text-[13px] font-bold text-navy underline underline-offset-4 transition-all group-hover:gap-2 group-hover:text-gold">Read →</span>
           </span>
         </Link>
         <div className="grid content-start gap-4">
           {rest.map((n, k) => (
-            <Link key={n.slug || n.id || n.title} to={articleHref(n)} className="card-zoom group grid grid-cols-[140px_minmax(0,1fr)] border-2 border-ink bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,32,73,0.18)] sm:grid-cols-[200px_minmax(0,1fr)]">
-              <span className="relative block min-h-full overflow-hidden bg-mist">
+            <Link key={n.slug || n.id || n.title} to={articleHref(n)} className="card-zoom group grid grid-cols-1 border-2 border-ink bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,32,73,0.18)] sm:grid-cols-[200px_minmax(0,1fr)]">
+              <span className="relative block aspect-[16/9] overflow-hidden bg-mist sm:aspect-auto sm:min-h-[120px]">
                 <SafeImage
                   src={blogImage(n)}
                   alt={n.title}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="h-full w-full object-cover sm:absolute sm:inset-0"
                   fallbackIconSize={20}
                 />
               </span>
               <span className="flex min-w-0 flex-col justify-center gap-1.5 p-4">
-                <span className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-faint">
-                  <span className="text-gold">N{String(k + 2).padStart(2, "0")}</span> {n.date.toUpperCase()} · {n.tag.toUpperCase()}
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-faint">
+                  <span className="text-gold">N{String(k + 2).padStart(2, "0")}</span>
+                  <span>{[n.date, n.tag].filter(Boolean).join(" · ").toUpperCase()}</span>
                 </span>
-                <span className="text-[16px] font-extrabold leading-snug transition-colors group-hover:text-navy">{n.title}</span>
+                <span className="break-words text-[16px] font-extrabold leading-snug transition-colors group-hover:text-navy">{n.title}</span>
                 <span className="text-[13px] font-bold text-navy underline underline-offset-4 transition-colors group-hover:text-gold">Read →</span>
               </span>
             </Link>

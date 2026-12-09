@@ -32,8 +32,8 @@ export default function NewsIndex() {
         <Link to="/" className="hover:text-navy hover:underline">Home</Link> /{" "}
         <span className="font-semibold text-ink">Blogs</span>
       </p>
-      <div className="mt-1 flex flex-wrap items-end justify-between gap-4">
-        <div>
+      <div className="mt-1 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
           <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
             Truck &amp; Trailer Parts Blogs &amp; Guides
           </h1>
@@ -41,7 +41,7 @@ export default function NewsIndex() {
             Weekly workshop notes, fleet maintenance updates and plain-English buying guides from our Campbellfield VIC trade team: VSB 12 compliance, ADR 84/00 side guards, cargo tracks, trailer hardware and tail lifts.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter blogs and guides">
+        <div className="flex shrink-0 flex-wrap gap-2" role="tablist" aria-label="Filter blogs and guides">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -64,9 +64,9 @@ export default function NewsIndex() {
       {showPosts && posts.length > 0 && (
         <section className="mt-8">
           {tab === "all" && (
-            <div className="mb-4 flex items-baseline justify-between gap-2">
+            <div className="mb-4 flex items-baseline justify-between gap-3">
               <h2 className="text-xl font-extrabold tracking-tight">Latest Weekly Blogs &amp; Counter Notes</h2>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-faint">
+              <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-bold uppercase tracking-wider text-faint">
                 {posts.length} articles
               </span>
             </div>
@@ -78,10 +78,10 @@ export default function NewsIndex() {
                 <li key={n.slug}>
                   <Link
                     to={`/blogs/${n.slug}`}
-                    className="card-zoom group block h-full overflow-hidden rounded-md border border-line bg-white transition-all hover:-translate-y-1 hover:border-gold"
+                    className="card-zoom group flex h-full flex-col overflow-hidden rounded-md border border-line bg-white transition-all hover:-translate-y-1 hover:border-gold"
                   >
                     {img && (
-                      <span className="block overflow-hidden bg-mist">
+                      <span className="block shrink-0 overflow-hidden bg-mist">
                         <SafeImage
                           src={img}
                           alt={n.title}
@@ -91,14 +91,14 @@ export default function NewsIndex() {
                         />
                       </span>
                     )}
-                    <span className="block p-4">
+                    <span className="flex flex-1 flex-col p-4 sm:p-5">
                       <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-faint">
                         {[n.date, n.tag].filter(Boolean).join(" · ")}
                       </span>
-                      <span className="mt-1 block font-extrabold leading-snug transition-colors group-hover:text-navy">
+                      <span className="mt-1 block break-words text-base font-extrabold leading-snug transition-colors group-hover:text-navy sm:text-lg">
                         {n.title}
                       </span>
-                      {n.excerpt && <span className="mt-1 block text-sm leading-6 text-steel">{n.excerpt}</span>}
+                      {n.excerpt && <span className="mt-1.5 block flex-1 text-sm leading-6 text-steel">{n.excerpt}</span>}
                     </span>
                   </Link>
                 </li>
@@ -111,9 +111,9 @@ export default function NewsIndex() {
       {showGuides && (
         <section className="mt-10">
           {tab === "all" && (
-            <div className="mb-4 flex items-baseline justify-between gap-2">
+            <div className="mb-4 flex items-baseline justify-between gap-3">
               <h2 className="text-xl font-extrabold tracking-tight">Parts &amp; Compliance Guides</h2>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-faint">
+              <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-bold uppercase tracking-wider text-faint">
                 {guides.length} guides
               </span>
             </div>

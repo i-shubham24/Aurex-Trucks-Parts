@@ -220,21 +220,21 @@ export default function AdminLayout() {
       </aside>
       <div className="min-w-0 flex-1 flex flex-col">
         {/* Top header bar for desktop & mobile */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-white px-4 py-3 shadow-xs md:px-6">
-          <div className="flex items-center gap-3">
-            <button onClick={() => setOpen(!open)} aria-label="Menu" className="grid h-9 w-9 place-items-center rounded border border-line-dark lg:hidden">{open ? <X size={18} /> : <Menu size={18} />}</button>
-            <p className="text-sm font-extrabold text-ink">Staff Console <span className="hidden sm:inline font-mono text-xs font-normal text-faint">· Internal Management</span></p>
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-line bg-white px-4 py-3 shadow-xs md:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <button onClick={() => setOpen(!open)} aria-label="Menu" className="grid h-9 w-9 shrink-0 place-items-center rounded border border-line-dark lg:hidden">{open ? <X size={18} /> : <Menu size={18} />}</button>
+            <p className="truncate text-sm font-extrabold text-ink">Staff Console <span className="hidden sm:inline font-mono text-xs font-normal text-faint">· Internal Management</span></p>
           </div>
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4">
             <Link to="/" target="_blank" className="hidden text-xs font-bold text-steel hover:text-navy underline sm:inline-flex">Storefront ↗</Link>
             <div className="hidden h-4 w-px bg-line sm:block" />
-            <div className="text-right">
-              <p className="text-xs font-extrabold text-ink">{user.name}</p>
+            <div className="hidden text-right sm:block">
+              <p className="max-w-[120px] truncate text-xs font-extrabold text-ink sm:max-w-none">{user.name}</p>
               <p className="hidden font-mono text-[10px] text-faint md:block">{user.email}</p>
             </div>
             <button
               onClick={() => { logout(); go("/admin"); }}
-              className="flex items-center gap-1.5 rounded-md bg-red-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-red-700 active:scale-95"
+              className="flex shrink-0 items-center gap-1.5 rounded-md bg-red-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-red-700 active:scale-95"
               title="Log out of Staff Console"
             >
               <LogOut size={13} />
