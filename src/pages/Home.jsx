@@ -284,7 +284,7 @@ function Arrivals() {
 
 function LiftsBand() {
   const ref = useRef(null);
-  const { data, isLoading } = useProducts({ category: "tail-lifts", limit: 20 });
+  const { data, isLoading } = useProducts({ category: "tail-lifts", limit: HOME_POOL });
   const items = data?.products || [];
 
   return (

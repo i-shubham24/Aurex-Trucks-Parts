@@ -13,7 +13,8 @@ import SafeImage from "./SafeImage";
 import { cld } from "../utils/img";
 import useLockBody from "../utils/useLockBody";
 import { useCategories } from "../hooks/api/useCategories";
-import { useProducts } from "../hooks/api/useProducts";
+import { SHOP_CATALOGUE_PARAMS, useProducts } from "../hooks/api/useProducts";
+import { makeMatcher } from "../utils/search";
 
 const iconBtn =
   "group/tip relative grid h-11 w-11 shrink-0 place-items-center rounded-md text-ink transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
@@ -58,8 +59,33 @@ function SearchBox({ onDone, autoFocus = false }) {
     return () => clearTimeout(id);
   }, [q, loc.pathname, loc.search, go]);
 
-  const { data } = useProducts({ search: term, limit: 6 }, { enabled: term.length > 1 });
-  const matches = term.length > 1 ? data?.products || [] : [];
+  // Reuse the CDN-cached/prefetched full catalogue for instant client-side search when <= 500 items
+  const { data: catalogueData } = useProducts(SHOP_CATALOGUE_PARAMS, {
+    enabled: focus || term.length > 1,
+  });
+  const catalogue = catalogueData?.products || [];
+  const totalCatalogue = catalogueData?.total || catalogueData?.pagination?.total || catalogue.length;
+  const canFilterLocally = catalogue.length > 0 && totalCatalogue <= catalogue.length;
+
+  const { data: remoteData } = useProducts(
+    { search: term, limit: 6 },
+    { enabled: term.length > 1 && !canFilterLocally }
+  );
+
+  const matches = useMemo(() => {
+    if (term.length <= 1) return [];
+    if (canFilterLocally) {
+      const matcher = makeMatcher(term);
+      return catalogue
+        .filter((p) =>
+          matcher(
+            `${p.sku} ${p.name} ${p.sub || ""} ${p.fit || ""} ${p.oem || ""} ${p.shortDescription || ""} ${(p.alternatePartNumbers || []).join(" ")}`
+          )
+        )
+        .slice(0, 6);
+    }
+    return remoteData?.products || [];
+  }, [term, canFilterLocally, catalogue, remoteData]);
 
   const submit = (e) => {
     e.preventDefault();
