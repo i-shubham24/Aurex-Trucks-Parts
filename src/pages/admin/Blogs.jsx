@@ -45,6 +45,7 @@ export default function Blogs() {
   // Search & Filter state
   const [search, setSearch] = useState("");
   const [filterCat, setFilterCat] = useState("all");
+  const [filterType, setFilterType] = useState("all");
   const [filterStatus, setFilterStatus] = useState("all");
 
   // Delete confirmation modal state
@@ -67,14 +68,15 @@ export default function Blogs() {
         (Array.isArray(b.tags) && b.tags.some((t) => t.toLowerCase().includes(q)));
 
       const matchesCat = filterCat === "all" || b.category === filterCat || b.tag === filterCat;
+      const matchesType = filterType === "all" || (b.type || "NEWS") === filterType;
       const matchesStatus =
         filterStatus === "all" ||
         (filterStatus === "published" && b.isPublished) ||
         (filterStatus === "draft" && !b.isPublished);
 
-      return matchesSearch && matchesCat && matchesStatus;
+      return matchesSearch && matchesCat && matchesType && matchesStatus;
     });
-  }, [blogs, search, filterCat, filterStatus]);
+  }, [blogs, search, filterCat, filterType, filterStatus]);
 
   // Overall stats
   const stats = useMemo(() => {
@@ -132,8 +134,8 @@ export default function Blogs() {
     <div className="p-4 md:p-6 lg:p-8">
       {/* Title & Actions */}
       <AdminTitle
-        kicker="CONTENT MANAGEMENT"
-        title={`Blogs & News (${blogs.length})`}
+        kicker="CONTENT & SEO MANAGEMENT"
+        title={`Blogs & Guides (${blogs.length})`}
         right={
           <div className="flex items-center gap-2">
             <button
@@ -201,6 +203,18 @@ export default function Blogs() {
             </select>
           </div>
 
+          {/* Type filter */}
+          <select
+            value={filterType}
+            onChange={(e) => setFilterType(e.target.value)}
+            className="h-9 rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-ink outline-none transition focus:border-gold"
+          >
+            <option value="all">All Types</option>
+            <option value="ARTICLE">Weekly Blogs</option>
+            <option value="GUIDE">Technical Guides</option>
+            <option value="NEWS">Workshop News</option>
+          </select>
+
           {/* Status filter */}
           <select
             value={filterStatus}
@@ -253,6 +267,10 @@ export default function Blogs() {
 
                   const blogId = b._id || b.id || b.slug;
 
+                  const routePrefix = b.type === "GUIDE" ? "/guides/" : "/blogs/";
+                  const hasCustomSeo = Boolean(b.seo?.metaTitle || b.seo?.metaDescription);
+                  const typeLabel = b.type === "GUIDE" ? "Guide" : b.type === "ARTICLE" ? "Weekly Blog" : "Workshop News";
+
                   return (
                     <tr key={blogId} className="transition-colors hover:bg-mist/40">
                       {/* Cover Image Thumbnail */}
@@ -282,10 +300,10 @@ export default function Blogs() {
                         <div className="mt-0.5 line-clamp-1 text-xs text-steel">
                           {b.excerpt || b.summary || "No summary provided"}
                         </div>
-                        <div className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-faint">
-                          <span>/blogs/{b.slug}</span>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-faint">
+                          <span>{routePrefix}{b.slug}</span>
                           <Link
-                            to={`/blogs/${b.slug}`}
+                            to={`${routePrefix}${b.slug}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center text-gold hover:underline"
@@ -293,6 +311,14 @@ export default function Blogs() {
                           >
                             <ExternalLink size={11} className="ml-0.5" />
                           </Link>
+                          <span className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${b.type === "GUIDE" ? "bg-navy/10 text-navy" : "bg-mist text-steel"}`}>
+                            {typeLabel}
+                          </span>
+                          {hasCustomSeo && (
+                            <span className="rounded bg-green-50 px-1.5 py-0.5 text-[10px] font-bold text-green-700" title="Custom SEO meta configured">
+                              SEO
+                            </span>
+                          )}
                         </div>
                       </td>
 

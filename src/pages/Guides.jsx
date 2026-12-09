@@ -1,9 +1,15 @@
 import { Link, useParams } from "react-router-dom";
 import { GUIDES, guideFor } from "../data/guides";
 import { GUIDE_COVER } from "../data/images";
+import { useBlog, useBlogs } from "../hooks/api/useBlogs";
+import SafeImage from "../components/SafeImage";
 
-const updatedOn = (iso) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+const updatedOn = (iso) => {
+  if (!iso) return "";
+  const clean = String(iso).slice(0, 10);
+  const d = new Date(`${clean}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+};
 
 function Block({ b }) {
   if (b.h) return <h2 className="pt-3 text-xl font-extrabold tracking-tight">{b.h}</h2>;
@@ -54,13 +60,17 @@ function Block({ b }) {
 
 export function GuideCard({ g, size = "md" }) {
   const cover = GUIDE_COVER[g.slug];
+  const imgSrc = g.coverImage || g.img || cover?.src;
+  const imgAlt = cover?.alt || g.title;
+  const descText = g.description || g.excerpt || g.summary;
+  const dateIso = g.updated || (g.publishedAt ? String(g.publishedAt).slice(0, 10) : g.updatedAt ? String(g.updatedAt).slice(0, 10) : "");
   return (
     <Link to={`/guides/${g.slug}`} className="group block h-full overflow-hidden rounded-md border border-line bg-white transition-colors hover:border-navy">
-      {cover && <img src={cover.src} alt={cover.alt || g.title} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />}
+      {imgSrc && <SafeImage src={imgSrc} alt={imgAlt} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" fallbackIconSize={24} />}
       <span className={`block ${size === "lg" ? "p-5" : "p-4"}`}>
         <span className={`block font-extrabold leading-snug text-ink ${size === "lg" ? "text-lg" : ""}`}>{g.title}</span>
-        <span className={`mt-1.5 block text-sm text-steel ${size === "lg" ? "leading-6" : ""}`}>{g.description}</span>
-        {size === "lg" && <span className="mt-3 block font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint">Updated {updatedOn(g.updated)}</span>}
+        {descText && <span className={`mt-1.5 block text-sm text-steel ${size === "lg" ? "leading-6" : ""}`}>{descText}</span>}
+        {size === "lg" && dateIso && <span className="mt-3 block font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint">Updated {updatedOn(dateIso)}</span>}
       </span>
     </Link>
   );
@@ -68,7 +78,11 @@ export function GuideCard({ g, size = "md" }) {
 
 export default function Guide() {
   const { slug } = useParams();
-  const guide = guideFor(slug);
+  const { data: blogData } = useBlog(slug);
+  const { data: allBlogsData } = useBlogs({ limit: 100 });
+  const staticGuide = guideFor(slug);
+  const cmsGuide = blogData?.blog?.type === "GUIDE" ? blogData.blog : null;
+  const guide = cmsGuide || staticGuide;
 
   if (!guide) {
     return (
@@ -79,8 +93,14 @@ export default function Guide() {
     );
   }
 
-  const others = GUIDES.filter((g) => g.slug !== guide.slug);
+  const cmsGuides = (allBlogsData?.blogs || []).filter((b) => b.type === "GUIDE" && b.slug);
+  const guidePool = cmsGuides.length > 0 ? cmsGuides : GUIDES;
+  const others = guidePool.filter((g) => g.slug !== guide.slug);
   const cover = GUIDE_COVER[guide.slug];
+  const heroSrc = guide.coverImage || guide.img || cover?.src;
+  const heroAlt = cover?.alt || guide.title;
+  const guideDate = guide.updated || (guide.updatedAt ? String(guide.updatedAt).slice(0, 10) : guide.publishedAt ? String(guide.publishedAt).slice(0, 10) : "");
+  const sources = guide.sources || staticGuide?.sources || [];
 
   return (
     <main>
@@ -92,17 +112,17 @@ export default function Guide() {
         </p>
         <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight md:text-[40px]">{guide.title}</h1>
         <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint">
-          Updated {updatedOn(guide.updated)} · Aurex trade counter, Campbellfield VIC
+          {guideDate ? `Updated ${updatedOn(guideDate)} · ` : ""}Aurex trade counter, Campbellfield VIC
         </p>
-        {cover && <img src={cover.src} alt={cover.alt} width="1600" height="900" decoding="async" className="mt-5 aspect-[16/9] w-full rounded-md object-cover" />}
+        {heroSrc && <SafeImage src={heroSrc} alt={heroAlt} width="1600" height="900" decoding="async" className="mt-5 aspect-[16/9] w-full rounded-md object-cover" fallbackIconSize={32} />}
         <div className="mt-6 space-y-4">
-          {guide.body.map((b, k) => <Block key={k} b={b} />)}
+          {Array.isArray(guide.body) && guide.body.map((b, k) => <Block key={k} b={b} />)}
         </div>
-        {guide.sources.length > 0 && (
+        {sources.length > 0 && (
           <div className="mt-8 border-t border-line pt-4 text-sm text-steel">
             <h2 className="font-extrabold text-ink">Source</h2>
             <ul className="mt-1 space-y-1">
-              {guide.sources.map((s) => (
+              {sources.map((s) => (
                 <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-navy underline">{s.label}</a></li>
               ))}
             </ul>

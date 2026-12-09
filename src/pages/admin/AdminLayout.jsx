@@ -23,7 +23,7 @@ const GROUPS = [
   {
     label: "Content",
     links: [
-      { to: "/admin/blogs", label: "Blogs & News", Icon: Newspaper },
+      { to: "/admin/blogs", label: "Blogs & Guides", Icon: Newspaper },
       { to: "/admin/reviews", label: "Customer Reviews", Icon: Star },
     ],
   },

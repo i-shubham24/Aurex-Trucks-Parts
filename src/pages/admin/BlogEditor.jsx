@@ -49,6 +49,7 @@ const DEFAULT_FORM = {
   slug: "",
   summary: "",
   excerpt: "",
+  type: "ARTICLE",
   category: "Workshop News",
   tag: "Tail Lifts",
   tags: [],
@@ -56,6 +57,12 @@ const DEFAULT_FORM = {
   readTimeMinutes: 5,
   isPublished: true,
   imageUrl: "",
+  sources: [],
+  seo: {
+    metaTitle: "",
+    metaDescription: "",
+    keywords: "",
+  },
   body: [
     { p: "" },
   ],
@@ -130,6 +137,7 @@ export default function BlogEditor() {
       slug: blog.slug || "",
       summary: blog.summary || blog.excerpt || "",
       excerpt: blog.excerpt || blog.summary || "",
+      type: blog.type || "NEWS",
       category: blog.category || "Workshop News",
       tag: blog.tag || (blog.tags && blog.tags[0]) || "Tail Lifts",
       tags: Array.isArray(blog.tags) ? [...blog.tags] : blog.tag ? [blog.tag] : [],
@@ -137,6 +145,12 @@ export default function BlogEditor() {
       readTimeMinutes: blog.readTimeMinutes || 5,
       isPublished: blog.isPublished !== false,
       imageUrl: imgUrl,
+      sources: Array.isArray(blog.sources) ? JSON.parse(JSON.stringify(blog.sources)) : [],
+      seo: {
+        metaTitle: blog.seo?.metaTitle || "",
+        metaDescription: blog.seo?.metaDescription || "",
+        keywords: blog.seo?.keywords || "",
+      },
       body: bodySections,
     };
     setForm(loadedForm);
@@ -318,10 +332,13 @@ export default function BlogEditor() {
       return;
     }
 
-    // Filter empty body blocks
+    // Filter empty body blocks while preserving structured guide blocks (table, note, links)
     const cleanedBody = form.body.filter((sec) => {
       if (sec.p && sec.p.trim()) return true;
       if (sec.h && sec.h.trim()) return true;
+      if (sec.note && sec.note.trim()) return true;
+      if (sec.table?.rows?.length) return true;
+      if (Array.isArray(sec.links) && sec.links.length > 0) return true;
       if (Array.isArray(sec.list) && sec.list.some((item) => item.trim())) return true;
       return false;
     });
@@ -334,6 +351,7 @@ export default function BlogEditor() {
       slug: finalSlug,
       summary: form.summary.trim() || form.excerpt.trim(),
       excerpt: form.excerpt.trim() || form.summary.trim(),
+      type: form.type || "ARTICLE",
       category: form.category || "Workshop News",
       tag: form.tag || form.tags[0] || form.category || "Workshop News",
       tags: form.tags.length > 0 ? form.tags : [form.tag || form.category || "Workshop News"],
@@ -343,6 +361,12 @@ export default function BlogEditor() {
       imageUrl: form.imageUrl.trim(),
       coverImage: form.imageUrl.trim() ? { url: form.imageUrl.trim() } : undefined,
       img: form.imageUrl.trim(),
+      sources: Array.isArray(form.sources) ? form.sources : [],
+      seo: {
+        metaTitle: (form.seo?.metaTitle || "").trim(),
+        metaDescription: (form.seo?.metaDescription || "").trim(),
+        keywords: (form.seo?.keywords || "").trim(),
+      },
       body: cleanedBody.length > 0 ? cleanedBody : [{ p: form.summary || form.excerpt || form.title }],
     };
 
@@ -442,7 +466,7 @@ export default function BlogEditor() {
 
           {form.slug && (
             <Link
-              to={`/blogs/${form.slug}`}
+              to={`${form.type === "GUIDE" ? "/guides/" : "/blogs/"}${form.slug}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden lg:flex items-center gap-1 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-bold text-navy transition hover:border-navy"
@@ -528,7 +552,7 @@ export default function BlogEditor() {
                     }`}
                 >
                   <span className="flex items-center border-r border-line bg-mist px-3.5 font-mono text-xs font-bold text-steel select-none shrink-0">
-                    /blogs/
+                    {form.type === "GUIDE" ? "/guides/" : "/blogs/"}
                   </span>
                   <input
                     type="text"
@@ -545,7 +569,7 @@ export default function BlogEditor() {
                   </p>
                 ) : (
                   <p className="mt-1.5 font-mono text-[11px] text-faint">
-                    Live route: https://www.aurextruckparts.com.au/blogs/{form.slug || "article-slug"}
+                    Live route: https://www.aurextruckparts.com.au{form.type === "GUIDE" ? "/guides/" : "/blogs/"}{form.slug || "article-slug"}
                   </p>
                 )}
               </div>
@@ -685,8 +709,143 @@ export default function BlogEditor() {
                         </button>
                       </div>
                     )}
+
+                    {/* Callout Note */}
+                    {section.note !== undefined && (
+                      <div className="mt-3">
+                        <label className="mb-1 block text-xs font-bold text-steel">Highlighted Counter Note</label>
+                        <textarea
+                          rows={2}
+                          value={section.note || ""}
+                          onChange={(e) => updateBodySection(sIdx, "note", e.target.value)}
+                          className="w-full rounded-lg border border-gold/50 bg-gold/5 p-3 text-xs font-medium text-ink outline-none focus:border-gold"
+                        />
+                      </div>
+                    )}
+
+                    {/* Preserved Spec Table (from technical guides) */}
+                    {section.table?.rows?.length > 0 && (
+                      <div className="mt-3 rounded-lg border border-line bg-white p-3">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-navy">
+                          Specification Table ({section.table.rows.length} rows preserved)
+                        </span>
+                        <div className="mt-1.5 overflow-x-auto text-[11px] text-steel">
+                          {section.table.head?.join(" · ")}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Preserved Internal Links (from technical guides) */}
+                    {Array.isArray(section.links) && section.links.length > 0 && (
+                      <div className="mt-3 rounded-lg border border-line bg-white p-3">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-navy">
+                          Related Product / Category Links ({section.links.length})
+                        </span>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {section.links.map((lnk, lIdx) => (
+                            <span key={lIdx} className="rounded bg-mist px-2 py-0.5 text-[11px] font-semibold text-ink">
+                              {lnk.label}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 ))}
+              </div>
+            </div>
+
+            {/* SEO Team Metadata & Google SERP Preview */}
+            <div className="rounded-2xl border border-line bg-white p-5 md:p-7 shadow-sm">
+              <div className="mb-4 border-b border-line pb-3">
+                <h2 className="text-base font-extrabold text-ink md:text-lg">
+                  SEO Metadata &amp; Search Preview
+                </h2>
+                <p className="text-xs text-steel">
+                  Optional overrides for the SEO team. Leave blank to auto-use the article headline and lead excerpt.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <div className="mb-1 flex items-center justify-between">
+                    <label className="text-xs font-bold text-steel">SEO Meta Title</label>
+                    <span className={`font-mono text-[11px] ${(form.seo?.metaTitle || form.title).length > 60 ? "font-bold text-amber-600" : "text-faint"}`}>
+                      {(form.seo?.metaTitle || "").length}/60 chars (auto adds brand if shorter)
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={form.seo?.metaTitle || ""}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        seo: { ...(prev.seo || {}), metaTitle: e.target.value },
+                      }))
+                    }
+                    placeholder={form.title || "e.g. VSB 12 Rear Marking Plates Guide Australia"}
+                    className="h-10 w-full rounded-lg border border-line px-3 text-xs font-semibold text-ink outline-none focus:border-gold"
+                  />
+                </div>
+
+                <div>
+                  <div className="mb-1 flex items-center justify-between">
+                    <label className="text-xs font-bold text-steel">SEO Meta Description</label>
+                    <span className={`font-mono text-[11px] ${
+                      (form.seo?.metaDescription || "").length > 155
+                        ? "font-bold text-red-600"
+                        : (form.seo?.metaDescription || "").length >= 120
+                        ? "font-bold text-green-700"
+                        : "text-faint"
+                    }`}>
+                      {(form.seo?.metaDescription || "").length}/155 chars (target 120–155)
+                    </span>
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={form.seo?.metaDescription || ""}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        seo: { ...(prev.seo || {}), metaDescription: e.target.value },
+                      }))
+                    }
+                    placeholder={form.excerpt || "120–155 character search snippet for Google results..."}
+                    className="w-full rounded-lg border border-line p-3 text-xs font-medium text-ink outline-none focus:border-gold"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-steel">Focus Keywords (comma-separated)</label>
+                  <input
+                    type="text"
+                    value={form.seo?.keywords || ""}
+                    onChange={(e) =>
+                      setForm((prev) => ({
+                        ...prev,
+                        seo: { ...(prev.seo || {}), keywords: e.target.value },
+                      }))
+                    }
+                    placeholder="e.g. truck parts Australia, VSB 12 rear marker plates, trailer hardware"
+                    className="h-10 w-full rounded-lg border border-line px-3 text-xs font-medium text-ink outline-none focus:border-gold"
+                  />
+                </div>
+
+                {/* Google SERP Preview */}
+                <div className="rounded-xl border border-line bg-mist/40 p-4">
+                  <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-faint">
+                    Google Search Preview
+                  </p>
+                  <p className="truncate text-[11px] text-green-800">
+                    https://www.aurextruckparts.com.au{form.type === "GUIDE" ? "/guides/" : "/blogs/"}{form.slug || "article-slug"}
+                  </p>
+                  <p className="mt-0.5 truncate text-base font-bold text-[#1a0dab]">
+                    {(form.seo?.metaTitle || form.title || "Article Title")} | Aurex
+                  </p>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-steel">
+                    {form.seo?.metaDescription || form.excerpt || "Your article summary will appear here in Google search results."}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -715,6 +874,20 @@ export default function BlogEditor() {
                     onChange={(e) => setForm((prev) => ({ ...prev, isPublished: e.target.checked }))}
                     className="h-5 w-5 rounded accent-gold cursor-pointer"
                   />
+                </div>
+
+                {/* Article Type */}
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-steel">Article Type &amp; Section</label>
+                  <select
+                    value={form.type || "ARTICLE"}
+                    onChange={(e) => setForm((prev) => ({ ...prev, type: e.target.value }))}
+                    className="h-9 w-full rounded-lg border border-line bg-white px-2.5 text-xs font-bold text-ink outline-none focus:border-gold"
+                  >
+                    <option value="ARTICLE">Weekly Blog (/blogs/...)</option>
+                    <option value="GUIDE">Technical Guide (/guides/...)</option>
+                    <option value="NEWS">Workshop News (/blogs/...)</option>
+                  </select>
                 </div>
 
                 {/* Read time */}
@@ -893,7 +1066,7 @@ export default function BlogEditor() {
         <div className="mx-auto max-w-4xl rounded-2xl border border-line bg-white p-6 md:p-10 shadow-sm">
           <div className="mb-4 flex items-center justify-between border-b border-line pb-4">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-steel">
-              Storefront Preview: /news/{form.slug || "slug"}
+              Storefront Preview: {form.type === "GUIDE" ? "/guides/" : "/blogs/"}{form.slug || "slug"}
             </span>
             <button
               type="button"

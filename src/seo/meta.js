@@ -375,6 +375,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       if (a) {
         title = branded(a.seo?.metaTitle || a.title);
         desc = a.seo?.metaDescription || a.excerpt || a.summary || desc;
+        if (a.seo?.keywords) keywords = a.seo.keywords;
         const rawImg = (typeof a.coverImage === "string" && a.coverImage) || a.coverImage?.url || (typeof a.img === "string" && a.img) || a.img?.url;
         if (rawImg) {
           image = rawImg.startsWith("http") ? rawImg : `${SITE}${rawImg.startsWith("/") ? "" : "/"}${rawImg}`;
@@ -421,22 +422,31 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         thin = true;
       }
     } else if (guideMatch?.[1]) {
-      const g = guideFor(safeDecode(guideMatch[1]));
+      const slug = safeDecode(guideMatch[1]);
+      const staticG = guideFor(slug);
+      const g = (blog?.type === "GUIDE" ? blog : null) || staticG;
       if (g) {
-        title = branded(g.metaTitle || g.title);
-        desc = g.description;
+        const gMetaTitle = g.seo?.metaTitle || g.metaTitle || g.title;
+        const gDesc = g.seo?.metaDescription || g.description || g.excerpt || g.summary;
+        if (g.seo?.keywords) keywords = g.seo.keywords;
+        title = branded(gMetaTitle);
+        desc = gDesc || desc;
+        const rawImg = (typeof g.coverImage === "string" && g.coverImage) || g.coverImage?.url || (typeof g.img === "string" && g.img) || g.img?.url;
+        if (rawImg) {
+          image = rawImg.startsWith("http") ? rawImg : `${SITE}${rawImg.startsWith("/") ? "" : "/"}${rawImg}`;
+        }
+        const gDate = g.updated || (g.updatedAt ? String(g.updatedAt).slice(0, 10) : g.publishedAt ? String(g.publishedAt).slice(0, 10) : undefined);
         trail = [["Home", "/"], ["Blogs", "/blogs"], [g.title, path]];
         article = {
           "@context": "https://schema.org",
           "@type": "Article",
           "headline": g.title,
-          "description": g.description,
-          "datePublished": g.updated,
-          "dateModified": g.updated,
+          "description": fitDescription(desc),
+          ...(gDate && { "datePublished": gDate, "dateModified": gDate }),
           "author": { "@type": "Organization", "name": BASE, "url": `${SITE}/` },
           "publisher": { "@id": `${SITE}/#store` },
           "mainEntityOfPage": SITE + path,
-          "image": [DEFAULT_IMAGE],
+          "image": [image],
         };
       } else {
         title = branded("Guides");

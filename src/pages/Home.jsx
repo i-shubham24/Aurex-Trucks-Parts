@@ -453,8 +453,9 @@ const TAG_LINKS = { "Tail Lifts": "/shop/tail-lifts", "Trailer Parts": "/shop/tr
 const articleHref = (n) => (n.slug ? `/blogs/${n.slug}` : TAG_LINKS[n.tag] || "/shop");
 
 function Blog() {
-  const { data: blogData, isLoading } = useBlogs({ limit: 4 });
-  const posts = blogData?.blogs && blogData.blogs.length > 0 ? blogData.blogs : NEWS.slice(0, 4);
+  const { data: blogData, isLoading } = useBlogs({ limit: 20 });
+  const nonGuidePosts = (blogData?.blogs || []).filter((b) => b.type !== "GUIDE");
+  const posts = nonGuidePosts.length > 0 ? nonGuidePosts.slice(0, 4) : NEWS.slice(0, 4);
   const [lead, ...rest] = posts;
 
   if (isLoading) {

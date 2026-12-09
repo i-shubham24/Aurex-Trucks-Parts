@@ -11,15 +11,18 @@ import { GuideCard } from "./Guides";
 export default function NewsIndex() {
   const [tab, setTab] = useState("all");
   const { data } = useBlogs({ limit: 100 });
-  const apiPosts = (data?.blogs || []).filter((b) => b.slug);
+  const apiAll = (data?.blogs || []).filter((b) => b.slug);
+  const apiPosts = apiAll.filter((b) => b.type !== "GUIDE");
+  const apiGuides = apiAll.filter((b) => b.type === "GUIDE");
   const posts = [...apiPosts, ...NEWS.filter((n) => !apiPosts.some((b) => b.slug === n.slug))];
+  const guides = apiGuides.length > 0 ? apiGuides : GUIDES;
 
   const showPosts = tab === "all" || tab === "articles";
   const showGuides = tab === "all" || tab === "guides";
 
   const tabs = [
-    { id: "all", label: `All (${GUIDES.length + posts.length})` },
-    { id: "guides", label: `Technical Guides (${GUIDES.length})` },
+    { id: "all", label: `All (${guides.length + posts.length})` },
+    { id: "guides", label: `Technical Guides (${guides.length})` },
     { id: "articles", label: `Weekly Blogs (${posts.length})` },
   ];
 
@@ -111,12 +114,12 @@ export default function NewsIndex() {
             <div className="mb-4 flex items-baseline justify-between gap-2">
               <h2 className="text-xl font-extrabold tracking-tight">Parts &amp; Compliance Guides</h2>
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-faint">
-                {GUIDES.length} guides
+                {guides.length} guides
               </span>
             </div>
           )}
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {GUIDES.map((g) => (
+            {guides.map((g) => (
               <li key={g.slug}>
                 <GuideCard g={g} size="lg" />
               </li>

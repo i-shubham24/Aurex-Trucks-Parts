@@ -174,9 +174,9 @@ function sitemapXml(entries) {
     + "\n</urlset>\n";
 }
 /* The API's sitemap.xml lists /policies and dynamic catalogue routes; single-policy pages, /blogs and guides live here too. */
-const guideSitemapEntries = (posts = []) => [
-  ["/blogs", GUIDES.map((g) => g.updated).sort().pop()],
-  ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated]),
+const guideSitemapEntries = (posts = [], guides = GUIDES) => [
+  ["/blogs", [...guides.map((g) => g.updated), ...posts.map((p) => p.updatedAt ? String(p.updatedAt).slice(0, 10) : "")].filter(Boolean).sort().pop() || null],
+  ...guides.filter((g) => g.slug).map((g) => [`/guides/${g.slug}`, g.updated || null]),
   ...posts
     .filter((p) => p.slug)
     .map((p) => [
@@ -282,9 +282,23 @@ export async function prerender(outDir) {
   if (process.env.VERCEL && (!products.length || !categories.length)) throw new Error("catalogue came back empty");
   const catBySlug = new Map(categories.map((c) => [c.slug, c]));
 
-  // The app shows a CMS post when there is one and falls back to the built-in NEWS copy.
-  const apiPosts = raw(blogsRes, "data.blogs", "blogs").filter((b) => b.slug && SAFE_SEGMENT.test(b.slug));
-  const posts = [...apiPosts, ...NEWS.filter((n) => !apiPosts.some((b) => b.slug === n.slug))];
+  // Split CMS content into articles (/blogs/:slug) and guides (/guides/:slug), keeping local fallbacks.
+  const apiAll = raw(blogsRes, "data.blogs", "blogs").filter((b) => b.slug && SAFE_SEGMENT.test(b.slug));
+  const apiBlogs = apiAll.filter((b) => b.type !== "GUIDE");
+  const apiGuides = apiAll.filter((b) => b.type === "GUIDE");
+  const posts = [...apiBlogs, ...NEWS.filter((n) => !apiBlogs.some((b) => b.slug === n.slug))];
+  const guides = apiGuides.length > 0
+    ? apiGuides.map((g) => {
+        const fallback = guideFor(g.slug);
+        return {
+          ...fallback,
+          ...g,
+          description: g.excerpt || g.summary || fallback?.description || "",
+          updated: g.updatedAt ? String(g.updatedAt).slice(0, 10) : g.publishedAt ? String(g.publishedAt).slice(0, 10) : fallback?.updated || "",
+          sources: Array.isArray(g.sources) && g.sources.length > 0 ? g.sources : fallback?.sources || [],
+        };
+      })
+    : GUIDES;
 
   let count = 0;
   for (const pathname of STATIC_PAGES) {
@@ -306,7 +320,7 @@ export async function prerender(outDir) {
       + `<h2>Latest Weekly Blogs &amp; Counter Notes</h2>`
       + `<ul>${posts.map((n) => `<li><a href="/blogs/${encodeURIComponent(n.slug)}">${esc(n.title)}</a>${n.excerpt ? `: ${esc(n.excerpt)}` : ""}</li>`).join("")}</ul>`
       + `<h2>Parts &amp; Compliance Guides</h2>`
-      + `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.title)}</a>: ${esc(g.description)}</li>`).join("")}</ul>`),
+      + `<ul>${guides.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.title)}</a>: ${esc(g.description)}</li>`).join("")}</ul>`),
   }));
   count++;
   for (const post of posts) {
@@ -319,8 +333,11 @@ export async function prerender(outDir) {
   }
 
   // Individual guides stay on their canonical /guides/:slug URLs even when the catalogue is skipped.
-  for (const g of GUIDES) {
-    await write(outDir, `/guides/${g.slug}`, pageHtml(template, `/guides/${g.slug}`, { body: frame(categories, guideBody(g)) }));
+  for (const g of guides) {
+    await write(outDir, `/guides/${g.slug}`, pageHtml(template, `/guides/${g.slug}`, {
+      blog: g,
+      body: frame(categories, guideBody(g)),
+    }));
     count++;
   }
 
@@ -398,12 +415,12 @@ export async function prerender(outDir) {
   const homeMain = `<h1>${esc(HOME_CONTENT.h1)}</h1><h2>${esc(HOME_CONTENT.heading)}</h2>`
     + HOME_CONTENT.paragraphs.map((p) => `<p>${esc(p.replace("{address}", COMPANY.address))}</p>`).join("")
     + linkList(HOME_CONTENT.links)
-    + `<h2>Guides</h2>${linkList(GUIDES.map((g) => [g.title, `/guides/${g.slug}`]))}`
+    + `<h2>Guides</h2>${linkList(guides.map((g) => [g.title, `/guides/${g.slug}`]))}`
     + `<h2>Straight Answers</h2><dl>${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a.split("$500").join(freeOver))}</dd>`).join("")}</dl>`;
   await writeFile(path.join(outDir, "index.html"), pageHtml(template, "/", { body: frame(categories, homeMain) }));
   count++;
   // The app shell also serves new products and app-only routes, so it gets site-wide content only.
   await writeFile(path.join(outDir, "app.html"), withSnapshot(template, frame(categories, "")));
-  await writeFile(path.join(outDir, "sitemap-pages.xml"), sitemapXml([...guideSitemapEntries(posts), ...typePages]));
+  await writeFile(path.join(outDir, "sitemap-pages.xml"), sitemapXml([...guideSitemapEntries(posts, guides), ...typePages]));
   return count;
 }

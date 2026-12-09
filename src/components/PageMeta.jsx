@@ -26,10 +26,10 @@ export default function PageMeta() {
   const metaProduct = productData?.product || null;
   const productMissing = Boolean(skuMatch) && productError?.status === 404;
 
-  const blogMatch = pathname.match(/^\/(?:blogs|news)\/([^/]+)/);
+  const blogMatch = pathname.match(/^\/(?:blogs|news|guides)\/([^/]+)/);
   const blogSlug = blogMatch ? safeDecode(blogMatch[1]) : null;
   const isKnownStaticBlog = Boolean(blogSlug && (guideFor(blogSlug) || NEWS.some((n) => n.slug === blogSlug)));
-  const { data: blogData, error: blogError } = useBlog(blogSlug && !guideFor(blogSlug) ? blogSlug : null);
+  const { data: blogData, error: blogError } = useBlog(blogSlug);
   const metaBlog = blogData?.blog || null;
   const blogMissing = Boolean(blogSlug && !isKnownStaticBlog && blogError?.status === 404);
 

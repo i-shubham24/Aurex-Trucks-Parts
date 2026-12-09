@@ -11,12 +11,13 @@ export default function Article() {
   const { slug } = useParams();
 
   const { data: blogData, isLoading: blogLoading } = useBlog(slug);
-  const { data: allBlogsData } = useBlogs({ limit: 6 });
+  const { data: allBlogsData } = useBlogs({ limit: 20 });
 
   // Fallback to static NEWS if API didn't return or while transitioning
   const post = blogData?.blog || NEWS.find((n) => n.slug === slug);
 
-  const others = (allBlogsData?.blogs || NEWS)
+  const nonGuideBlogs = (allBlogsData?.blogs || []).filter((b) => b.type !== "GUIDE");
+  const others = (nonGuideBlogs.length > 0 ? nonGuideBlogs : NEWS)
     .filter((n) => n.slug !== slug)
     .slice(0, 3);
 
