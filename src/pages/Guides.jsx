@@ -74,7 +74,7 @@ export default function Guide() {
     return (
       <main className="mx-auto max-w-3xl px-4 py-16 text-center">
         <h1 className="text-2xl font-extrabold">Guide not found</h1>
-        <Link to="/guides" className="mt-4 inline-block rounded bg-gold px-6 py-2.5 text-sm font-bold text-ink">All guides</Link>
+        <Link to="/blogs" className="mt-4 inline-block rounded bg-gold px-6 py-2.5 text-sm font-bold text-ink">All blogs &amp; guides</Link>
       </main>
     );
   }
@@ -87,7 +87,7 @@ export default function Guide() {
       <article className="mx-auto max-w-3xl px-4 pt-6">
         <p className="text-[12px] text-faint">
           <Link to="/" className="hover:text-navy hover:underline">Home</Link> /{" "}
-          <Link to="/guides" className="hover:text-navy hover:underline">Guides</Link> /{" "}
+          <Link to="/blogs" className="hover:text-navy hover:underline">Blogs</Link> /{" "}
           <span className="font-semibold text-ink">{guide.title}</span>
         </p>
         <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight md:text-[40px]">{guide.title}</h1>

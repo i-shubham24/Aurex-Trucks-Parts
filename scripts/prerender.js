@@ -60,8 +60,8 @@ function setTagContent(html, attr, key, value) {
   return html.replace(rx, (_, open, close) => `${open}${esc(value)}${close}`);
 }
 
-function pageHtml(template, pathname, { product = null, items = null, body, canonical = true }) {
-  const meta = getPageMeta(pathname, { product, items });
+function pageHtml(template, pathname, { product = null, blog = null, items = null, body, canonical = true }) {
+  const meta = getPageMeta(pathname, { product, blog, items });
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = setTagContent(html, "name", "description", meta.desc);
   if (meta.keywords) html = setTagContent(html, "name", "keywords", meta.keywords);
@@ -100,7 +100,7 @@ function frame(categories, main) {
   const cats = categories
     .map((c) => `<li><a href="/shop/${encodeURIComponent(c.slug)}">${esc(c.name)}</a></li>`)
     .join("");
-  return `<header><p><a href="/">${esc(COMPANY.name)}</a></p><nav aria-label="Main"><ul><li><a href="/shop">Shop all parts</a></li>${cats}<li><a href="/guides">Guides</a></li><li><a href="/tail-lift-enquiry">Tail lift enquiry</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav></header>`
+  return `<header><p><a href="/">${esc(COMPANY.name)}</a></p><nav aria-label="Main"><ul><li><a href="/shop">Shop all parts</a></li>${cats}<li><a href="/blogs">Blogs</a></li><li><a href="/tail-lift-enquiry">Tail lift enquiry</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></nav></header>`
     + (main ? `<main>${main}</main>` : "")
     + `<footer><p>${esc(COMPANY.name)} (${esc(COMPANY.legalName)}), ABN ${esc(COMPANY.abn)}</p>`
     + `<p>${esc(COMPANY.address)}</p>`
@@ -147,7 +147,7 @@ function guideBody(g) {
     if (b.links) return linkList(b.links.map((l) => [l.label, l.to]));
     return "";
   };
-  return crumbs([["Home", "/"], ["Guides", "/guides"], [g.title]])
+  return crumbs([["Home", "/"], ["Blogs", "/blogs"], [g.title]])
     + `<article><h1>${esc(g.title)}</h1><p>Updated ${esc(g.updated)} · Aurex trade counter, Campbellfield VIC</p>`
     + (GUIDE_COVER[g.slug] ? `<img src="${esc(GUIDE_COVER[g.slug].src)}" alt="${esc(GUIDE_COVER[g.slug].alt)}" width="1600" height="900" />` : "")
     + g.body.map(block).join("")
@@ -173,11 +173,16 @@ function sitemapXml(entries) {
     + entries.map(([p, lastmod]) => `  <url><loc>${esc(SITE + p)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`).join("\n")
     + "\n</urlset>\n";
 }
-/* The API's sitemap.xml lists /policies but not the single-policy pages or the news index, so they go here. */
-const guideSitemapEntries = () => [
-  ["/guides", GUIDES.map((g) => g.updated).sort().pop()],
+/* The API's sitemap.xml lists /policies and dynamic catalogue routes; single-policy pages, /blogs and guides live here too. */
+const guideSitemapEntries = (posts = []) => [
+  ["/blogs", GUIDES.map((g) => g.updated).sort().pop()],
   ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated]),
-  ["/news", null],
+  ...posts
+    .filter((p) => p.slug)
+    .map((p) => [
+      `/blogs/${p.slug}`,
+      p.updatedAt ? String(p.updatedAt).slice(0, 10) : p.publishedAt ? String(p.publishedAt).slice(0, 10) : null,
+    ]),
   ...["/shipping", "/returns", "/warranty", "/terms", "/privacy"].map((p) => [p, null]),
 ];
 
@@ -226,7 +231,8 @@ function llmsTxt() {
     "## Part types",
     ...Object.entries(SUB_CONTENT).map(([key, e]) => link(e.title, `/shop/${key}`)),
     "",
-    "## Guides",
+    "## Blogs & Guides",
+    link("Truck & Trailer Blogs & Guides", "/blogs"),
     ...GUIDES.map((g) => link(g.title, `/guides/${g.slug}`)),
     "",
     "## Help",
@@ -295,25 +301,24 @@ export async function prerender(outDir) {
     count++;
   }
 
-  await write(outDir, "/news", pageHtml(template, "/news", {
-    body: frame(categories, crumbs([["Home", "/"], ["Stock Notes"]]) + `<h1>Stock Notes: New Ranges &amp; Counter Updates</h1>`
-      + `<ul>${posts.map((n) => `<li><a href="/news/${encodeURIComponent(n.slug)}">${esc(n.title)}</a>${n.excerpt ? `: ${esc(n.excerpt)}` : ""}</li>`).join("")}</ul>`),
+  await write(outDir, "/blogs", pageHtml(template, "/blogs", {
+    body: frame(categories, crumbs([["Home", "/"], ["Blogs"]]) + `<h1>Truck &amp; Trailer Parts Blogs &amp; Guides</h1>`
+      + `<h2>Latest Weekly Blogs &amp; Counter Notes</h2>`
+      + `<ul>${posts.map((n) => `<li><a href="/blogs/${encodeURIComponent(n.slug)}">${esc(n.title)}</a>${n.excerpt ? `: ${esc(n.excerpt)}` : ""}</li>`).join("")}</ul>`
+      + `<h2>Parts &amp; Compliance Guides</h2>`
+      + `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.title)}</a>: ${esc(g.description)}</li>`).join("")}</ul>`),
   }));
   count++;
   for (const post of posts) {
-    const pathname = `/news/${post.slug}`;
+    const pathname = `/blogs/${post.slug}`;
     await write(outDir, pathname, pageHtml(template, pathname, {
+      blog: post,
       body: frame(categories, articleBody(post)),
     }));
     count++;
   }
 
-  // Guides are static content, so they're written even when the catalogue can't be read.
-  await write(outDir, "/guides", pageHtml(template, "/guides", {
-    body: frame(categories, crumbs([["Home", "/"], ["Guides"]]) + `<h1>Truck &amp; Trailer Parts Guides</h1>`
-      + `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.title)}</a>: ${esc(g.description)}</li>`).join("")}</ul>`),
-  }));
-  count++;
+  // Individual guides stay on their canonical /guides/:slug URLs even when the catalogue is skipped.
   for (const g of GUIDES) {
     await write(outDir, `/guides/${g.slug}`, pageHtml(template, `/guides/${g.slug}`, { body: frame(categories, guideBody(g)) }));
     count++;
@@ -399,6 +404,6 @@ export async function prerender(outDir) {
   count++;
   // The app shell also serves new products and app-only routes, so it gets site-wide content only.
   await writeFile(path.join(outDir, "app.html"), withSnapshot(template, frame(categories, "")));
-  await writeFile(path.join(outDir, "sitemap-pages.xml"), sitemapXml([...guideSitemapEntries(), ...typePages]));
+  await writeFile(path.join(outDir, "sitemap-pages.xml"), sitemapXml([...guideSitemapEntries(posts), ...typePages]));
   return count;
 }

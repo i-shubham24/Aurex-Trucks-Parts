@@ -317,6 +317,19 @@ export default function Header() {
             </div>
 
             <div className="flex items-center">
+              <Link
+                to="/blogs"
+                className={navCls(
+                  at("/blogs") ||
+                    loc.pathname.startsWith("/blogs/") ||
+                    loc.pathname.startsWith("/guides") ||
+                    loc.pathname.startsWith("/news")
+                )}
+              >
+                Blogs
+              </Link>
+            </div>
+            <div className="flex items-center">
               <Link to="/about" className={navCls(at("/about"))}>About</Link>
             </div>
             <div className="flex items-center">
@@ -451,6 +464,7 @@ export default function Header() {
               </Link>
             ))}
 
+            <Link to="/blogs" className="flex items-center justify-between border-b border-line py-3 text-[15px] font-bold">Blogs</Link>
             <Link to="/about" className="flex items-center justify-between border-b border-line py-3 text-[15px] font-bold">About</Link>
             <Link to="/contact" className="flex items-center justify-between border-b border-line py-3 text-[15px] font-bold">Contact</Link>
 

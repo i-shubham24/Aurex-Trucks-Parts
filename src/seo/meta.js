@@ -79,6 +79,7 @@ const ROUTE_KEYWORDS = [
   [/^\/shop/, "truck parts online, trailer parts online, truck and trailer parts australia, buy truck parts online australia, Shop Heavy Vehicle Spares, truck and trailer parts online, commercial truck parts, truck parts supplier, fleet truck parts supplier"],
   [/^\/tail-lift-enquiry$/, "Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift quote, truck parts trade counter, truck parts campbellfield"],
   [/^\/(about|contact)$/, "Aurex Truck Parts Australia, truck parts trade counter, truck parts campbellfield, truck parts melbourne, truck parts victoria, truck parts supplier, truck parts same day dispatch, fleet truck parts supplier"],
+  [/^\/(blogs|guides)/, "truck parts blog Australia, trailer hardware guides, VSB 12 rear marking plates, ADR 84 side guards, cargo restraint track guide, tail lift buying guide, Aurex Truck Parts"],
 ];
 
 const META = [
@@ -107,14 +108,13 @@ const META = [
   [/^\/warranty$/, [branded("Warranty Policy"), "12-month commercial replacement warranty on Aurex truck and trailer body hardware, locks, hinges, and accessories."]],
   [/^\/terms$/, [branded("Terms & Conditions of Sale"), "Official terms and conditions for commercial vehicle parts sales, orders, quotations, and warranties with Aurex Truck Parts Australia."]],
   [/^\/privacy$/, [branded("Privacy Policy"), "How Aurex Truck Parts collects, handles, and protects customer, account, and quotation data under Australian privacy law."]],
-  [/^\/news$/, [branded("Stock Notes & Range Updates"), "New truck and trailer parts on the shelf at the Aurex Campbellfield VIC counter, range updates and practical fitting notes from our trade team."]],
-  [/^\/guides$/, [branded("Truck & Trailer Parts Guides"), "Plain-English guides to VSB 12 marker plates, ADR 84/00 side guards, cargo tracks, door & tipper hardware, toolboxes and tail lifts."]],
+  [/^\/blogs$/, [branded("Truck & Trailer Blogs & Guides"), "Weekly fleet and workshop blogs plus buying guides on VSB 12 signage, ADR 84/00 side guards, cargo tracks, trailer hardware and tail lifts."]],
 ];
 
 /* Routes the app actually serves (see App.jsx); anything else renders the 404 page. */
 const KNOWN_ROUTES = [
   /^\/$/, /^\/about$/, /^\/contact$/, /^\/tail-lift-enquiry$/, /^\/enquiry\/tail-lift$/,
-  /^\/shop(\/[^/]+){0,2}$/, /^\/guides(\/[^/]+)?$/, /^\/policies$/, /^\/(shipping|returns|warranty|terms|privacy)$/, /^\/product\/[^/]+$/, /^\/p\/[^/]+$/, /^\/news(\/[^/]+)?$/,
+  /^\/shop(\/[^/]+){0,2}$/, /^\/blogs(\/[^/]+)?$/, /^\/guides(\/[^/]+)?$/, /^\/policies$/, /^\/(shipping|returns|warranty|terms|privacy)$/, /^\/product\/[^/]+$/, /^\/p\/[^/]+$/, /^\/news(\/[^/]+)?$/,
   /^\/checkout$/, /^\/order-success\/[^/]+$/, /^\/thank-you$/, /^\/orders$/, /^\/profile$/, /^\/track$/,
   /^\/login$/, /^\/signup$/, /^\/forgot-password$/, /^\/reset-password$/,
 ];
@@ -232,7 +232,7 @@ export const SCHEMA_IDS = [
  * loads); `productMissing` means the API said that SKU doesn't exist. `items` is an array of products for
  * category/shelf ItemList schema. `schemas` lists the JSON-LD blocks as { id, data }.
  */
-export function getPageMeta(pathname, { product = null, productMissing = false, items = null } = {}) {
+export function getPageMeta(pathname, { product = null, productMissing = false, blog = null, blogMissing = false, items = null } = {}) {
   let title = branded("Shop Truck Parts");
   let desc = "Aurex Truck Parts Australia: tail lifts, trailer parts and truck accessories, stocked at our Campbellfield VIC trade counter and shipped Australia-wide.";
   let image = DEFAULT_IMAGE;
@@ -366,31 +366,35 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       desc = "Specifications, fitment, freight and pricing for this Aurex Truck Parts line, stocked in Campbellfield VIC and shipped Australia-wide.";
     }
   } else {
-    /* News articles get their real headline + excerpt. */
-    const nm = pathname.match(/^\/news\/([^/]+)/);
-    if (nm) {
-      const a = NEWS.find((x) => x.slug === safeDecode(nm[1]));
+    /* Blog posts (/blogs/:slug or legacy /news/:slug) get their real headline + excerpt + BlogPosting schema. */
+    const bm = path.match(/^\/(?:blogs|news)\/([^/]+)/);
+    if (bm) {
+      const slug = safeDecode(bm[1]);
+      const a = blog || NEWS.find((x) => x.slug === slug);
+      canonicalPath = `/blogs/${a?.slug || slug}`;
       if (a) {
-        title = branded(a.title);
-        desc = a.excerpt || desc;
-        if (a.img) {
-          image = a.img.startsWith("http") ? a.img : `${SITE}${a.img}`;
+        title = branded(a.seo?.metaTitle || a.title);
+        desc = a.seo?.metaDescription || a.excerpt || a.summary || desc;
+        const rawImg = (typeof a.coverImage === "string" && a.coverImage) || a.coverImage?.url || (typeof a.img === "string" && a.img) || a.img?.url;
+        if (rawImg) {
+          image = rawImg.startsWith("http") ? rawImg : `${SITE}${rawImg.startsWith("/") ? "" : "/"}${rawImg}`;
         }
-        trail = [["Home", "/"], ["Stock Notes", "/news"], [a.title, path]];
-        const published = isoDate(a.date);
+        trail = [["Home", "/"], ["Blogs", "/blogs"], [a.title, canonicalPath]];
+        const published = a.publishedAt ? String(a.publishedAt).slice(0, 10) : isoDate(a.date);
+        const modified = a.updatedAt ? String(a.updatedAt).slice(0, 10) : published;
         article = {
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           "headline": a.title,
-          "description": a.excerpt,
-          ...(published && { "datePublished": published, "dateModified": published }),
+          "description": fitDescription(desc),
+          ...(published && { "datePublished": published, "dateModified": modified || published }),
           "author": { "@type": "Organization", "name": BASE, "url": `${SITE}/` },
           "publisher": { "@id": `${SITE}/#store` },
-          "mainEntityOfPage": SITE + path,
+          "mainEntityOfPage": SITE + canonicalPath,
           "image": [image],
         };
       } else {
-        title = branded("Stock Notes");
+        title = branded("Blogs");
       }
     } else if (shopMatch?.[2]) {
       /* Sub-category pages (/shop/:category/:type) have their own copy; types without it stay out of the index. */
@@ -421,7 +425,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       if (g) {
         title = branded(g.metaTitle || g.title);
         desc = g.description;
-        trail = [["Home", "/"], ["Guides", "/guides"], [g.title, path]];
+        trail = [["Home", "/"], ["Blogs", "/blogs"], [g.title, path]];
         article = {
           "@context": "https://schema.org",
           "@type": "Article",
@@ -459,8 +463,8 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
             };
           }
         }
-      } else if (guideMatch) {
-        trail = [["Home", "/"], ["Guides", "/guides"]];
+      } else if (path === "/blogs" || guideMatch) {
+        trail = [["Home", "/"], ["Blogs", "/blogs"]];
       }
     }
   }
@@ -511,7 +515,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
     };
   }
 
-  const notFound = productMissing || !KNOWN_ROUTES.some((rx) => rx.test(path));
+  const notFound = productMissing || blogMissing || !KNOWN_ROUTES.some((rx) => rx.test(path));
   const robots = notFound || NOINDEX.test(path) ? "noindex, nofollow" : thin ? "noindex, follow" : "index, follow";
 
   const schemas = [

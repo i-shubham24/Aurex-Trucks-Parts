@@ -442,7 +442,7 @@ export default function BlogEditor() {
 
           {form.slug && (
             <Link
-              to={`/news/${form.slug}`}
+              to={`/blogs/${form.slug}`}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden lg:flex items-center gap-1 rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-bold text-navy transition hover:border-navy"
@@ -528,7 +528,7 @@ export default function BlogEditor() {
                     }`}
                 >
                   <span className="flex items-center border-r border-line bg-mist px-3.5 font-mono text-xs font-bold text-steel select-none shrink-0">
-                    /news/
+                    /blogs/
                   </span>
                   <input
                     type="text"
@@ -545,7 +545,7 @@ export default function BlogEditor() {
                   </p>
                 ) : (
                   <p className="mt-1.5 font-mono text-[11px] text-faint">
-                    Live route: https://www.aurextruckparts.com.au/news/{form.slug || "article-slug"}
+                    Live route: https://www.aurextruckparts.com.au/blogs/{form.slug || "article-slug"}
                   </p>
                 )}
               </div>

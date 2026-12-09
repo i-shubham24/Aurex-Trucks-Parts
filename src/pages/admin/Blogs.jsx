@@ -283,9 +283,9 @@ export default function Blogs() {
                           {b.excerpt || b.summary || "No summary provided"}
                         </div>
                         <div className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-faint">
-                          <span>/news/{b.slug}</span>
+                          <span>/blogs/{b.slug}</span>
                           <Link
-                            to={`/news/${b.slug}`}
+                            to={`/blogs/${b.slug}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center text-gold hover:underline"

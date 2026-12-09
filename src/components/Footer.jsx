@@ -96,7 +96,7 @@ export default function Footer() {
               <li><Link to="/about" className="inline-block py-1 transition-colors hover:text-navy hover:underline">About Us</Link></li>
               <li><Link to={{ pathname: "/", hash: "#reviews" }} className="inline-block py-1 transition-colors hover:text-navy hover:underline">Reviews</Link></li>
               <li><Link to={{ pathname: "/", hash: "#faq" }} className="inline-block py-1 transition-colors hover:text-navy hover:underline">FAQ</Link></li>
-              <li><Link to="/guides" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Guides</Link></li>
+              <li><Link to="/blogs" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Blogs</Link></li>
               <li><Link to="/contact" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Contact</Link></li>
               <li><Link to="/shipping" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Shipping &amp; Returns</Link></li>
               <li><Link to="/terms" className="inline-block py-1 transition-colors hover:text-navy hover:underline">Terms &amp; Conditions</Link></li>

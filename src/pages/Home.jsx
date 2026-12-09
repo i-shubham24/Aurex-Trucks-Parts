@@ -450,7 +450,7 @@ function CounterBand() {
 
 const TAG_LINKS = { "Tail Lifts": "/shop/tail-lifts", "Trailer Parts": "/shop/trailer-parts", "Accessories": "/shop/accessories", "Tool Boxes": "/shop/accessories" };
 
-const articleHref = (n) => (n.slug ? `/news/${n.slug}` : TAG_LINKS[n.tag] || "/shop");
+const articleHref = (n) => (n.slug ? `/blogs/${n.slug}` : TAG_LINKS[n.tag] || "/shop");
 
 function Blog() {
   const { data: blogData, isLoading } = useBlogs({ limit: 4 });
@@ -481,7 +481,12 @@ function Blog() {
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-faint">From the counter</p>
           <h2 className="mt-1 text-2xl font-extrabold tracking-tight md:text-[28px]">Stock Notes & Workshop News</h2>
         </div>
-        <span className="font-mono text-[11px] font-bold text-faint">N01 / N{String(posts.length).padStart(2, "0")}</span>
+        <div className="flex items-center gap-4">
+          <Link to="/blogs" className="text-[13px] font-bold text-navy underline underline-offset-4 hover:text-gold">
+            All blogs &amp; guides →
+          </Link>
+          <span className="font-mono text-[11px] font-bold text-faint">N01 / N{String(posts.length).padStart(2, "0")}</span>
+        </div>
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Link to={articleHref(lead)} className="card-zoom group grid border-2 border-ink bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,32,73,0.18)]">

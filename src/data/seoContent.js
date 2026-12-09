@@ -48,7 +48,7 @@ export const HOME_CONTENT = {
     ["FRP honeycomb panels", "/shop/accessories/frp-honeycomb-panels", "ATP-ACC-06"],
     ["Tail lifts", "/shop/tail-lifts", "ATP-TL-02"],
     ["Rear marking plates", "/shop/trailer-parts/safety-signage-marker-plates", "ATP-TP-109"],
-    ["Guides", "/guides"],
+    ["Blogs", "/blogs"],
   ],
 };
 

@@ -3,6 +3,8 @@
 # Search engines and everything not named below
 User-agent: *
 Allow: /
+Allow: /blogs
+Allow: /guides
 Disallow: /admin/
 Disallow: /admin
 Disallow: /checkout

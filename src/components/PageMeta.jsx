@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useProduct } from "../hooks/api/useProducts";
+import { useBlog } from "../hooks/api/useBlogs";
+import { guideFor } from "../data/guides.js";
+import { NEWS } from "../data/content.js";
 import { getPageMeta, safeDecode, SCHEMA_IDS } from "../seo/meta.js";
 
 function setMetaTag(selector, attr, value) {
@@ -23,10 +26,17 @@ export default function PageMeta() {
   const metaProduct = productData?.product || null;
   const productMissing = Boolean(skuMatch) && productError?.status === 404;
 
+  const blogMatch = pathname.match(/^\/(?:blogs|news)\/([^/]+)/);
+  const blogSlug = blogMatch ? safeDecode(blogMatch[1]) : null;
+  const isKnownStaticBlog = Boolean(blogSlug && (guideFor(blogSlug) || NEWS.some((n) => n.slug === blogSlug)));
+  const { data: blogData, error: blogError } = useBlog(blogSlug && !guideFor(blogSlug) ? blogSlug : null);
+  const metaBlog = blogData?.blog || null;
+  const blogMissing = Boolean(blogSlug && !isKnownStaticBlog && blogError?.status === 404);
+
   useEffect(() => {
     /* Same values the build-time prerender wrote into this page's raw HTML (see src/seo/meta.js). */
     const { title, desc, keywords, image: pageImage, robots, canonical: canonicalUrl, schemas } =
-      getPageMeta(pathname, { product: metaProduct, productMissing });
+      getPageMeta(pathname, { product: metaProduct, productMissing, blog: metaBlog, blogMissing });
 
     // Title, Description & Keywords
     document.title = title;
@@ -69,7 +79,7 @@ export default function PageMeta() {
         scriptTag.remove();
       }
     }
-  }, [pathname, metaProduct, productMissing]);
+  }, [pathname, metaProduct, productMissing, metaBlog, blogMissing]);
 
   return null;
 }

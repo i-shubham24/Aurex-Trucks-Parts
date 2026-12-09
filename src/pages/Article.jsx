@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { blogImage } from "../data/images";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -6,7 +5,6 @@ import { NEWS } from "../data/content";
 import { GUIDES } from "../data/guides";
 import SafeImage from "../components/SafeImage";
 import { useBlog, useBlogs } from "../hooks/api/useBlogs";
-import { SITE } from "../seo/meta.js";
 import { GuideCard } from "./Guides";
 
 export default function Article() {
@@ -21,28 +19,6 @@ export default function Article() {
   const others = (allBlogsData?.blogs || NEWS)
     .filter((n) => n.slug !== slug)
     .slice(0, 3);
-
-  /* Per-article BlogPosting schema for rich results. */
-  useEffect(() => {
-    // Built-in stories get their schema from src/seo/meta.js (and the prerendered HTML); this covers CMS posts.
-    if (!post || NEWS.some((n) => n.slug === slug)) return;
-    const el = document.createElement("script");
-    el.type = "application/ld+json";
-    el.id = "article-ld";
-    el.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: post.excerpt,
-      image: new URL(blogImage(post), SITE).href, // schema needs an absolute URL; covers are site-relative
-      datePublished: post.publishedAt || post.date,
-      author: { "@type": "Organization", name: "Aurex Truck Parts Australia" },
-    });
-    document.head.appendChild(el);
-    return () => {
-      document.getElementById("article-ld")?.remove();
-    };
-  }, [post]);
 
   if (blogLoading) {
     return (
@@ -73,7 +49,7 @@ export default function Article() {
     <main>
       <article className="mx-auto max-w-3xl px-4 pt-6">
         <p className="text-[12px] text-faint">
-          <Link to="/" className="hover:text-navy hover:underline">Home</Link> / <Link to="/news" className="hover:text-navy hover:underline">Stock Notes</Link>
+          <Link to="/" className="hover:text-navy hover:underline">Home</Link> / <Link to="/blogs" className="hover:text-navy hover:underline">Blogs</Link>
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{post.tag}</span>
@@ -127,7 +103,7 @@ export default function Article() {
             return (
               <Link
                 key={n.slug || n.id}
-                to={`/news/${n.slug}`}
+                to={`/blogs/${n.slug}`}
                 className="card-zoom group overflow-hidden rounded-md border border-line bg-white transition-all hover:-translate-y-1 hover:border-gold"
               >
                 {cardImg && (
@@ -155,10 +131,10 @@ export default function Article() {
           {GUIDES.map((g) => <li key={g.slug}><GuideCard g={g} /></li>)}
         </ul>
         <Link
-          to="/"
+          to="/blogs"
           className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:underline"
         >
-          <ArrowLeft size={15} /> Back to home
+          <ArrowLeft size={15} /> All blogs &amp; guides
         </Link>
       </section>
     </main>

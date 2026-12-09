@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useRef } from "react";
-import { BrowserRouter, Routes, Route, useLocation, Navigate, useSearchParams } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { guideFor } from "./data/guides";
 import { NotificationProvider } from "./store/notification";
 import NotificationCenter from "./components/NotificationCenter";
 import { CartProvider } from "./store/cart";
@@ -28,7 +29,6 @@ const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Article = lazy(() => import("./pages/Article"));
 const NewsIndex = lazy(() => import("./pages/NewsIndex"));
 const Guide = lazy(() => import("./pages/Guides"));
-const GuidesIndex = lazy(() => import("./pages/Guides").then((m) => ({ default: m.GuidesIndex })));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const OrderSuccess = lazy(() => import("./pages/OrderSuccess"));
 const Orders = lazy(() => import("./pages/Account"));
@@ -116,6 +116,19 @@ function AuthRedirect({ mode = "login" }) {
   return <Navigate to={redirect} replace />;
 }
 
+function NewsRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={slug ? `/blogs/${slug}` : "/blogs"} replace />;
+}
+
+function BlogSlugView() {
+  const { slug } = useParams();
+  if (guideFor(slug)) {
+    return <Navigate to={`/guides/${slug}`} replace />;
+  }
+  return <Article />;
+}
+
 /* Delivered-order emails sent before the fix link to /account?tab=orders&rate=<order>; the orders page is /orders. */
 function AccountRedirect() {
   const [searchParams] = useSearchParams();
@@ -195,8 +208,10 @@ function Shell() {
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/:slug" element={<CategoryByParam />} />
         <Route path="/shop/:slug/:sub" element={<CategoryByParam />} />
-        <Route path="/guides" element={<GuidesIndex />} />
+        <Route path="/guides" element={<Navigate to="/blogs" replace />} />
         <Route path="/guides/:slug" element={<Guide />} />
+        <Route path="/blogs" element={<NewsIndex />} />
+        <Route path="/blogs/:slug" element={<BlogSlugView />} />
         <Route path="/policies" element={<Policies />} />
         <Route path="/shipping" element={<Policies initial="shipping" />} />
         <Route path="/returns" element={<Policies initial="returns" />} />
@@ -205,8 +220,8 @@ function Shell() {
         <Route path="/privacy" element={<Policies initial="privacy" />} />
         <Route path="/p/:sku" element={<ProductDetail />} />
         <Route path="/product/:slug" element={<ProductDetail />} />
-        <Route path="/news" element={<NewsIndex />} />
-        <Route path="/news/:slug" element={<Article />} />
+        <Route path="/news" element={<Navigate to="/blogs" replace />} />
+        <Route path="/news/:slug" element={<NewsRedirect />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/order-success/:id" element={<OrderSuccess />} />
         <Route path="/thank-you" element={<ThankYou />} />
