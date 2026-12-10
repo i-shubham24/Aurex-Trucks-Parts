@@ -155,10 +155,10 @@ export default function ThankYou() {
               <div className="rounded-xl border border-line bg-white p-4 shadow-sm">
                 <div className="flex items-center gap-2">
                   <span className="grid h-6 w-6 place-items-center rounded-md bg-navy text-xs font-black text-white">3</span>
-                  <span className="text-xs font-extrabold text-ink">Fast Dispatch</span>
+                  <span className="text-xs font-extrabold text-ink">Dispatch Updates</span>
                 </div>
                 <p className="mt-2 text-xs text-steel">
-                  Orders confirmed by 2pm dispatch same-day from Campbellfield VIC to workshops across Australia.
+                  We pack and book your freight from Campbellfield VIC on business days, and your tracking details appear on the order tracking page once it ships.
                 </p>
               </div>
             </div>

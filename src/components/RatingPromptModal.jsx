@@ -131,7 +131,7 @@ export default function RatingPromptModal() {
       notify?.({
         type: 'success',
         title: 'Rating Submitted!',
-        message: 'Thank you! Your genuine review helps workshops and fleet managers.',
+        message: 'Thank you! Your review will appear once our team approves it.',
       });
 
       // After brief celebration, advance to next item in queue or close if done
@@ -218,7 +218,7 @@ export default function RatingPromptModal() {
             </div>
             <h4 className="text-xl font-extrabold text-ink">Thank You for Your Rating!</h4>
             <p className="mt-1 text-sm text-steel max-w-sm">
-              Your genuine rating for <span className="font-semibold text-ink">{activeItem.name}</span> has been posted and helps transport workshops across Australia.
+              Your rating for <span className="font-semibold text-ink">{activeItem.name}</span> has been sent to our team and will appear on the product once it is approved.
             </p>
             {queue.length > 1 && (
               <p className="mt-3 text-xs font-bold text-navy flex items-center gap-1">

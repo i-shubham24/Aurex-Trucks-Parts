@@ -9,7 +9,7 @@ export const NEWS = [
       { h: "Picking the right capacity", p: "Match the lift to body type, pallet weight and lift height, not just the badge on the door. Most general-freight rigids suit a 2T lift. Heavy pallet, beverage or building-supply work calls for 3T steel. Vans and light rigids are best served by 1.5T aluminium, which saves tare weight for payload." },
       { h: "Voltage, platform and controls", p: "All Aurex lifts run 12V or 24V electro-hydraulics to suit the truck's system. Platform widths follow the W2450 standard with heights from 2200 to 2600mm. Foot controllers come standard, with hand controllers and wireless options on request." },
       { h: "VIN-matched before dispatch", p: "Send your VIN, body measurements and a photo of the rear frame. Our counter confirms voltage, platform size and bracket geometry before a lift leaves Campbellfield, and every consignment carries its fitting checklist." },
-      { list: ["Free VIN and fitment check on every tail lift order", "Same-day dispatch on stocked lines ordered by 2pm", "Fitting support from the counter during business hours", "Warranty support with parts ex VIC stock"] },
+      { list: ["Free VIN and fitment check on every tail lift order", "Live courier freight rates at checkout", "Fitting support from the counter during business hours", "Warranty support with parts ex VIC stock"] },
     ],
   },
   {
@@ -19,7 +19,7 @@ export const NEWS = [
       { p: "The toolbox and door hardware shelves have been refreshed: steel toolboxes in the popular 1200mm footprint, stainless paddle latches, cam locks with dust covers, and complete door locking gear sets with keepers. Order the box, latch and lock together and they arrive on one invoice, keyed and checked as a set." },
       { h: "Measure once: box, latch and aperture", p: "Most returns in this category come down to aperture size. Measure the cut-out, not the old latch face, and note the grip range (panel thickness). For toolboxes, confirm clear opening as well as overall dimensions, because gas struts and trays eat into usable space." },
       { h: "Left and right, from the driver's seat", p: "Door gear hands are always quoted from the driver's seat. A photo of the fitting with a tape measure in frame gets you an exact match, usually within 4 business hours." },
-      { list: ["Matched latch, lock and keeper sets on one invoice", "Stainless options for marine and washdown bodies", "Bulk fleet pricing over 5 units", "Free road freight over the threshold, Australia-wide"] },
+      { list: ["Matched latch, lock and keeper sets on one invoice", "Stainless options for marine and washdown bodies", "Bulk fleet pricing over 5 units", "Live road and express freight quotes at checkout, Australia-wide"] },
     ],
   },
   {
@@ -40,7 +40,7 @@ export const NEWS = [
       { p: "Fresh stock has landed across stainless hinges, paddle latches, keepers and associated fasteners. If your doors live outdoors, near the coast or through washdown bays, stainless hardware pays for itself in avoided call-outs and seized fittings." },
       { h: "Where stainless matters most", p: "Hinges and latches on rear doors, side doors, toolbox lids and tail lift platforms cop the worst of road spray and wash chemicals. Zinc hardware survives general freight duty; stainless is the call for livestock, marine-adjacent, food-grade washdown and coastal fleets." },
       { h: "Hinge sizing checklist", p: "Match leaf length and width, knuckle diameter, pin diameter and hole pattern, not just overall length. Strap, butt and weld-on patterns all sit in the range, and our counter will cross your old hinge from a photo with a ruler in frame." },
-      { list: ["Stainless, zinc and weld-on patterns stocked", "Photo-with-ruler matching from the counter", "Keeper and striker sets matched to the latch", "Same-day dispatch ordered by 2pm"] },
+      { list: ["Stainless, zinc and weld-on patterns stocked", "Photo-with-ruler matching from the counter", "Keeper and striker sets matched to the latch", "Shipped Australia-wide from Campbellfield VIC"] },
     ],
   },
 ];

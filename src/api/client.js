@@ -145,6 +145,12 @@ apiClient.interceptors.request.use(
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    const method = String(config.method || 'get').toUpperCase();
+    if (method !== 'GET' && method !== 'HEAD' && !config.headers['X-Request-Id']) {
+      try {
+        config.headers['X-Request-Id'] = crypto.randomUUID ? crypto.randomUUID() : `req_${Date.now().toString(36)}`;
+      } catch {}
+    }
     if (config.url && (config.url.includes('/cart') || config.url.includes('/checkout'))) {
       const sessionId = getCartSessionId();
       if (sessionId) {

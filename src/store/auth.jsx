@@ -225,6 +225,8 @@ function ApiAuthProvider({ children }) {
         promoCode: order.promoCode || null,
         shipping: order.shipping,
         shippingFee: order.shippingFee,
+        transdirectBookingId: order.transdirectBookingId || undefined,
+        transdirectCourier: order.transdirectCourier || undefined,
         total: order.total,
         subtotal: order.subtotal,
         discount: order.discount,
@@ -233,7 +235,8 @@ function ApiAuthProvider({ children }) {
         isGuest: isGuestOrder,
         guestEmail,
       };
-      const res = await api.post("/orders", payload);
+      const headers = order.idempotencyKey ? { "Idempotency-Key": order.idempotencyKey } : {};
+      const res = await api.post("/orders", payload, { headers });
       const created = res.order || res.data?.order || res.data;
       const norm = normaliseOrder(created);
       setOrders((o) => [norm, ...o]);

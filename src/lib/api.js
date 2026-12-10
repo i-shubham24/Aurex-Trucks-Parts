@@ -23,8 +23,19 @@ export function setToken(t, r) {
 }
 export const getToken = () => getAuthToken();
 
-async function request(path, { method = "GET", body, auth = true, _retry = false } = {}) {
-  const headers = { "Content-Type": "application/json" };
+const makeRequestId = () => {
+  try {
+    if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+  } catch {}
+  return `req_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 9)}`;
+};
+
+async function request(path, { method = "GET", body, headers: extraHeaders = {}, auth = true, _retry = false } = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(method !== "GET" && method !== "HEAD" ? { "X-Request-Id": makeRequestId() } : {}),
+    ...extraHeaders,
+  };
   const currentToken = getAuthToken();
   if (auth && currentToken) headers.Authorization = `Bearer ${currentToken}`;
 
@@ -37,7 +48,7 @@ async function request(path, { method = "GET", body, auth = true, _retry = false
 
   // One silent refresh + retry on an expired access token.
   if (res.status === 401 && auth && !_retry) {
-    if (await tryRefresh()) return request(path, { method, body, auth, _retry: true });
+    if (await tryRefresh()) return request(path, { method, body, headers: extraHeaders, auth, _retry: true });
   }
 
   const data = await res.json().catch(() => ({}));

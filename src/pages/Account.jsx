@@ -290,6 +290,7 @@ function OrderCard({ order, onReorder }) {
                 title="Click to view or edit your rating"
               >
                 <CheckCircle2 size={15} className="text-emerald-600" /> {existingReview.rating}★ Rated
+                {existingReview.isApproved === false && <span className="font-semibold text-amber-700">(awaiting approval)</span>}
               </button>
             )
           ) : (

@@ -50,7 +50,7 @@ export default function About() {
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">How we work</p>
         <h2 className="mt-1 text-2xl font-extrabold tracking-tight md:text-[28px]">Three Steps, Zero Guesswork</h2>
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {[["01", "Send specs", "VIN, photos and measurements through the counter, phone or email."], ["02", "We match it", "Profile, hand, finish and OEM cross checked before a price leaves."], ["03", "Freighted fast", "Daily tracked runs ex Campbellfield. Flat $18 road freight nationwide."]].map(([n, t, d]) => (
+          {[["01", "Send specs", "VIN, photos and measurements through the counter, phone or email."], ["02", "We match it", "Profile, hand, finish and OEM cross checked before a price leaves."], ["03", "We ship it", "Tracked courier freight ex Campbellfield, priced live at checkout."]].map(([n, t, d]) => (
             <div key={n} className="group rounded-md border border-line bg-white p-6 transition-colors hover:border-gold">
               <p className="font-mono text-sm font-bold text-gold">{n}</p>
               <p className="mt-2 text-lg font-extrabold">{t}</p>
@@ -67,7 +67,7 @@ export default function About() {
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-primary">Why workshops stay</p>
           <ul className="mt-3 space-y-3">
-            {[[BadgeCheck, "Source once", "Every line approved against supplier drawings. No filler brands."], [ClipboardCheck, "Match twice", "OEM crosses plus VIN checks before dispatch."], [Truck, "Freight fast", "Order by 2pm for same day dispatch."]].map(([Icon, t, d]) => (
+            {[[BadgeCheck, "Source once", "Every line approved against supplier drawings. No filler brands."], [ClipboardCheck, "Match twice", "OEM crosses plus VIN checks before dispatch."], [Truck, "Freight quoted live", "Courier rates by weight, size and postcode at checkout."]].map(([Icon, t, d]) => (
               <li key={t} className="flex gap-3 rounded-md border border-line bg-white p-4 transition-colors hover:border-gold">
                 <Icon size={20} className="mt-0.5 shrink-0 text-primary" />
                 <span><span className="block text-[15px] font-bold">{t}</span><span className="mt-0.5 block text-sm text-steel">{d}</span></span>
@@ -103,7 +103,7 @@ export default function About() {
               <span className="inline-block rounded-full bg-gold/20 px-2.5 py-0.5 text-[11px] font-bold text-ink">Melbourne Trade Counter &amp; Click &amp; Collect</span>
               <h3 className="mt-1 text-lg font-extrabold text-ink">Campbellfield Warehouse &amp; Trade Counter</h3>
               <p className="mt-1 text-xs text-steel">77 Capital Link Drive, Campbellfield VIC 3061 (Melbourne Northern Transport Corridor)</p>
-              <p className="mt-1 text-xs font-semibold text-primary">Open Monday – Friday: 9:00 AM – 5:00 PM AEST | Free 4-Hour Urgent Click &amp; Collect</p>
+              <p className="mt-1 text-xs font-semibold text-primary">Open Monday – Friday: 9:00 AM – 5:00 PM AEST | Free Click &amp; Collect</p>
             </div>
             <div className="flex flex-col lg:flex-row shrink-0 gap-2.5 w-full lg:w-auto">
               <a

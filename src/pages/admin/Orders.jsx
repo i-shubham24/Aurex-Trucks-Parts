@@ -1,10 +1,17 @@
 import { useState, useEffect, useMemo } from "react";
-import { Search, RefreshCw, Loader2, CheckCircle2, Clock, Truck, XCircle, Printer, ExternalLink, AlertCircle } from "lucide-react";
+import { Search, RefreshCw, Loader2, CheckCircle2, Clock, Truck, XCircle, Printer, ExternalLink, AlertCircle, FileDown, Package } from "lucide-react";
 import { formatAUD } from "../../data/products";
 import { ORDER_STATUSES } from "../../utils/orders";
 import { downloadInvoice } from "../../utils/invoice";
 import { AdminTitle, Empty, Modal } from "./AdminLayout";
-import { getAdminOrdersApi, updateAdminOrderStatusApi } from "../../api/endpoints/admin.api";
+import {
+  getAdminOrdersApi,
+  updateAdminOrderStatusApi,
+  getOrderTransdirectQuotesApi,
+  bookOrderTransdirectApi,
+  refreshOrderTransdirectApi,
+  downloadOrderTransdirectLabelApi,
+} from "../../api/endpoints/admin.api";
 import { useNotification } from "../../store/notification";
 
 const STATUS_FILTERS = [
@@ -52,6 +59,17 @@ export default function Orders() {
   const [carrier, setCarrier] = useState("");
   const [trackingNumber, setTrackingNumber] = useState("");
   const [note, setNote] = useState("");
+  const [tdQuotes, setTdQuotes] = useState([]);
+  const [tdBookingId, setTdBookingId] = useState("");
+  const [tdSelectedCourier, setTdSelectedCourier] = useState("");
+  const [tdPickupDate, setTdPickupDate] = useState("");
+  const [tdTailgate, setTdTailgate] = useState(false);
+  const [tdTotalWeight, setTdTotalWeight] = useState(0);
+  const [tdLoadingQuotes, setTdLoadingQuotes] = useState(false);
+  const [tdBooking, setTdBooking] = useState(false);
+  const [tdRefreshing, setTdRefreshing] = useState(false);
+  const [tdDownloadingLabel, setTdDownloadingLabel] = useState("");
+  const [tdError, setTdError] = useState("");
 
   const loadOrders = async () => {
     setLoading(true);
@@ -105,6 +123,120 @@ export default function Orders() {
     setCarrier(carrierOf(order));
     setTrackingNumber(trackingOf(order));
     setNote("");
+    setTdQuotes([]);
+    setTdBookingId(order.transdirectBookingId || order.shipping?.transdirectBookingId || "");
+    setTdSelectedCourier(order.transdirectCourier || order.shipping?.transdirectCourier || "");
+    setTdPickupDate(order.transdirectPickupDate || order.shipping?.transdirectPickupDate || "");
+    // null = let the server apply the checkout rule (heavy/long freight without a forklift needs a tail-lift).
+    setTdTailgate(null);
+    setTdTotalWeight(order.pricing?.totalWeightKg || 0);
+    setTdError("");
+  };
+
+  const handleFetchTransdirectQuotes = async () => {
+    if (!selectedOrder) return;
+    const orderRef = selectedOrder.id || selectedOrder.ref || selectedOrder.orderNumber;
+    setTdLoadingQuotes(true);
+    setTdError("");
+    try {
+      const res = await getOrderTransdirectQuotesApi(orderRef, tdTailgate === null ? {} : { tailgateDelivery: tdTailgate });
+      setTdQuotes(res.quotes || []);
+      setTdBookingId(String(res.bookingId || ""));
+      setTdTotalWeight(res.totalWeightKg || 0);
+      setTdTailgate(Boolean(res.tailgateDelivery));
+      if (res.quotes?.length) {
+        // Pre-select the courier the customer paid for at checkout, if it is still quoting.
+        const paidCourier = selectedOrder.transdirectCourier || selectedOrder.shipping?.transdirectCourier || "";
+        const first = res.quotes.find((q) => q.courier === paidCourier) || res.quotes.find((q) => q.courier !== "demo") || res.quotes[0];
+        setTdSelectedCourier(first.courier);
+        setTdPickupDate(first.pickupDates?.[0] || "");
+      } else {
+        setTdError("No couriers returned for this destination/package dimensions.");
+      }
+      if (res.order) {
+        setOrders((prev) => prev.map((o) => ((o.id || o.ref) === orderRef ? { ...o, ...res.order } : o)));
+        setSelectedOrder((prev) => (prev ? { ...prev, ...res.order } : null));
+      }
+    } catch (err) {
+      setTdError(err.message || "Could not fetch Transdirect quotes.");
+    } finally {
+      setTdLoadingQuotes(false);
+    }
+  };
+
+  const handleBookTransdirect = async () => {
+    if (!selectedOrder || !tdBookingId || !tdSelectedCourier) return;
+    const picked = tdQuotes.find((q) => q.courier === tdSelectedCourier);
+    const orderRef = selectedOrder.id || selectedOrder.ref || selectedOrder.orderNumber;
+    if (
+      !window.confirm(
+        `Confirm Transdirect booking #${tdBookingId} with ${picked?.service || tdSelectedCourier}${picked ? ` (${formatAUD(picked.total)})` : ""}?`
+      )
+    ) {
+      return;
+    }
+    setTdBooking(true);
+    setTdError("");
+    try {
+      const updated = await bookOrderTransdirectApi(orderRef, {
+        bookingId: tdBookingId,
+        courier: tdSelectedCourier,
+        pickupDate: tdPickupDate || undefined,
+        service: picked?.service,
+        quotedTotal: picked?.total,
+      });
+      setOrders((prev) => prev.map((o) => ((o.id || o.ref) === orderRef ? { ...o, ...updated } : o)));
+      setSelectedOrder((prev) => (prev ? { ...prev, ...updated } : null));
+      setCarrier(carrierOf(updated));
+      setTrackingNumber(trackingOf(updated));
+      setTargetStatus(manageStatusOf(updated));
+      notify.success({
+        title: "Transdirect Courier Booked",
+        message: `Booked ${carrierOf(updated)} (${trackingOf(updated) || `Booking #${tdBookingId}`}).`,
+      });
+    } catch (err) {
+      setTdError(err.message || "Failed to confirm Transdirect booking.");
+    } finally {
+      setTdBooking(false);
+    }
+  };
+
+  const handleDownloadLabel = async (format) => {
+    if (!selectedOrder) return;
+    const orderRef = selectedOrder.id || selectedOrder.ref || selectedOrder.orderNumber;
+    setTdDownloadingLabel(format);
+    setTdError("");
+    try {
+      await downloadOrderTransdirectLabelApi(orderRef, format);
+    } catch (err) {
+      setTdError(err.message || "Label is not ready yet. Please try again in a few seconds.");
+    } finally {
+      setTdDownloadingLabel("");
+    }
+  };
+
+  const handleRefreshTransdirect = async () => {
+    if (!selectedOrder) return;
+    const orderRef = selectedOrder.id || selectedOrder.ref || selectedOrder.orderNumber;
+    setTdRefreshing(true);
+    setTdError("");
+    try {
+      const updated = await refreshOrderTransdirectApi(orderRef);
+      setOrders((prev) => prev.map((o) => ((o.id || o.ref) === orderRef ? { ...o, ...updated } : o)));
+      setSelectedOrder((prev) => (prev ? { ...prev, ...updated } : null));
+      if (trackingOf(updated)) setTrackingNumber(trackingOf(updated));
+      if (updated.transdirectPickupDate) setTdPickupDate(updated.transdirectPickupDate);
+      notify.success({
+        title: "Transdirect Status Updated",
+        message: updated.transdirectStatus
+          ? `Booking status: ${String(updated.transdirectStatus).replace(/_/g, " ")}.`
+          : "Booking details refreshed.",
+      });
+    } catch (err) {
+      setTdError(err.message || "Could not refresh Transdirect booking status.");
+    } finally {
+      setTdRefreshing(false);
+    }
   };
 
   const handleUpdateStatus = async () => {
@@ -439,6 +571,184 @@ export default function Orders() {
               ))}
             </div>
           </div>
+
+          {/* Transdirect Freight Dispatch & Label Panel (delivery orders only) */}
+          {!/click|collect|pickup/i.test(shippingLabelOf(selectedOrder)) && (
+            <div className="mt-4 rounded-xl border border-line-dark bg-mist/40 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="flex items-center gap-1.5 font-extrabold text-sm text-navy">
+                    <Package size={15} className="text-gold" />
+                    <span>Transdirect Courier Dispatch</span>
+                  </p>
+                  <p className="text-[11px] text-steel mt-0.5">
+                    Quote couriers from Campbellfield VIC using product dimensions &amp; book consignment labels.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="flex items-center gap-1.5 text-[11px] font-bold text-steel cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(tdTailgate)}
+                      onChange={(e) => setTdTailgate(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded accent-navy"
+                    />
+                    <span>Tail-lift delivery{tdTailgate === null ? " (auto)" : ""}</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleFetchTransdirectQuotes}
+                    disabled={tdLoadingQuotes || Boolean(selectedOrder.transdirectBookedAt || selectedOrder.shipping?.transdirectBookedAt)}
+                    className="flex items-center gap-1.5 rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white hover:bg-ink transition disabled:opacity-50"
+                  >
+                    {tdLoadingQuotes ? <Loader2 size={13} className="animate-spin" /> : <Truck size={13} />}
+                    <span>{tdQuotes.length ? "Refresh Quotes" : "Get Transdirect Quotes"}</span>
+                  </button>
+                </div>
+              </div>
+
+              <p className="mt-2 text-[11px] text-steel">
+                Customer paid{" "}
+                <span className="font-extrabold text-ink">
+                  {Number(selectedOrder.shippingFee) > 0 ? formatAUD(selectedOrder.shippingFee) : "FREE"}
+                </span>{" "}
+                for {shippingLabelOf(selectedOrder)}
+                {selectedOrder.transdirectCourier
+                  ? ` (${selectedOrder.transdirectBookedAt ? "booked" : "quoted at checkout"}: ${selectedOrder.transdirectCourier.replace(/_/g, " ")})`
+                  : ""}
+                {" · "}
+                {selectedOrder.address?.hasForkliftOnSite ? "Forklift/dock on site" : "No forklift on site"}
+              </p>
+              {!/paid|authori[sz]ed/i.test(selectedOrder.paymentStatus || "") && (
+                <p className="mt-2 flex items-center gap-1.5 rounded-lg border border-yellow-200 bg-yellow-50 px-2.5 py-1.5 text-[11px] font-bold text-yellow-800">
+                  <AlertCircle size={13} className="shrink-0" />
+                  <span>Payment is {String(selectedOrder.paymentStatus || "pending").toLowerCase()}: check funds have cleared before booking a courier.</span>
+                </p>
+              )}
+
+              {(selectedOrder.transdirectBookedAt || selectedOrder.shipping?.transdirectBookedAt) && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-xs">
+                  <div>
+                    <p className="font-extrabold text-emerald-900">
+                      Confirmed Booking #{selectedOrder.transdirectBookingId || selectedOrder.shipping?.transdirectBookingId} ·{" "}
+                      {selectedOrder.transdirectService || carrierOf(selectedOrder)}
+                    </p>
+                    <p className="font-mono text-[11px] text-emerald-800">
+                      Connote: {selectedOrder.consignmentId || trackingOf(selectedOrder)}
+                      {selectedOrder.transdirectPickupDate ? ` · Pickup: ${selectedOrder.transdirectPickupDate}` : ""}
+                    </p>
+                    {/pending/i.test(selectedOrder.transdirectStatus || "") && (
+                      <p className="mt-1 text-[11px] font-bold text-yellow-800">
+                        Transdirect status: {String(selectedOrder.transdirectStatus).replace(/_/g, " ")}. Labels become available once Transdirect approves the booking.
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={tdRefreshing}
+                      onClick={handleRefreshTransdirect}
+                      className="inline-flex items-center gap-1 rounded-md border border-emerald-700 bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-700 hover:text-white transition disabled:opacity-50"
+                    >
+                      {tdRefreshing ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
+                      <span>Refresh Status</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={Boolean(tdDownloadingLabel) || /pending/i.test(selectedOrder.transdirectStatus || "")}
+                      onClick={() => handleDownloadLabel("a4")}
+                      className="inline-flex items-center gap-1 rounded-md border border-emerald-700 bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-700 hover:text-white transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {tdDownloadingLabel === "a4" ? <Loader2 size={12} className="animate-spin" /> : <FileDown size={12} />}
+                      <span>A4 Label PDF</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={Boolean(tdDownloadingLabel) || /pending/i.test(selectedOrder.transdirectStatus || "")}
+                      onClick={() => handleDownloadLabel("a6")}
+                      className="inline-flex items-center gap-1 rounded-md border border-emerald-700 bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-700 hover:text-white transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {tdDownloadingLabel === "a6" ? <Loader2 size={12} className="animate-spin" /> : <FileDown size={12} />}
+                      <span>A6 Thermal</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {tdError && (
+                <div className="mt-3 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs font-semibold text-red-700">
+                  <AlertCircle size={14} className="shrink-0" />
+                  <span>{tdError}</span>
+                </div>
+              )}
+
+              {tdQuotes.length > 0 && (
+                <div className="mt-3 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-steel">
+                    <span>
+                      Draft Booking #{tdBookingId} · Est. Weight: {tdTotalWeight} kg
+                    </span>
+                    <span>{tdQuotes.length} couriers returned</span>
+                  </div>
+                  <div className="max-h-48 space-y-1.5 overflow-y-auto pr-1">
+                    {tdQuotes.map((q) => {
+                      const active = tdSelectedCourier === q.courier;
+                      return (
+                        <label
+                          key={q.courier}
+                          onClick={() => {
+                            setTdSelectedCourier(q.courier);
+                            if (q.pickupDates?.length) setTdPickupDate(q.pickupDates[0]);
+                          }}
+                          className={`flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 text-xs transition ${
+                            active ? "border-navy bg-white ring-1 ring-navy" : "border-line bg-white/80 hover:border-line-dark"
+                          }`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <input
+                              type="radio"
+                              name="tdCourier"
+                              checked={active}
+                              onChange={() => setTdSelectedCourier(q.courier)}
+                              className="accent-navy"
+                            />
+                            <div>
+                              <span className="font-extrabold text-ink uppercase">{q.courier.replace(/_/g, " ")}</span>
+                              <span className="ml-2 text-[11px] text-steel">{q.service} · {q.transitTime}</span>
+                            </div>
+                          </div>
+                          <span className="tabular font-extrabold text-navy">{formatAUD(q.total)}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] font-bold text-steel">Pickup Date:</span>
+                      <select
+                        value={tdPickupDate}
+                        onChange={(e) => setTdPickupDate(e.target.value)}
+                        className="h-8 rounded border border-line-dark bg-white px-2 text-xs"
+                      >
+                        {(tdQuotes.find((q) => q.courier === tdSelectedCourier)?.pickupDates || []).map((d) => (
+                          <option key={d} value={d}>{d}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={tdBooking || !tdSelectedCourier}
+                      onClick={handleBookTransdirect}
+                      className="flex items-center gap-1.5 rounded-lg bg-gold px-4 py-1.5 text-xs font-extrabold text-ink hover:bg-navy hover:text-white transition disabled:opacity-50"
+                    >
+                      {tdBooking && <Loader2 size={13} className="animate-spin" />}
+                      <span>Book Selected Courier</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Fulfilment Status Update Form */}
           <div className="mt-6 rounded-xl border border-line bg-white p-4">

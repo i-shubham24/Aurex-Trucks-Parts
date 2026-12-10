@@ -52,7 +52,9 @@ export function normalizeProduct(p) {
     publicationStatus: p.status === 'DRAFT' ? 'DRAFT' : 'PUBLISHED',
     isVisible: p.isVisible !== undefined ? Boolean(p.isVisible) : (p.status !== 'DRAFT' && p.status !== 'ARCHIVED'),
     isPublished: p.isPublished !== undefined ? Boolean(p.isPublished) : (p.status !== 'DRAFT' && p.status !== 'ARCHIVED'),
-    lead: p.lead || (p.leadTimeDays ? `${p.leadTimeDays} days` : 'Ships in 24 hrs'),
+    lead: p.leadTimeDays
+      ? `${p.leadTimeDays} days`
+      : /^ships in 24 ?hrs?$/i.test(String(p.lead || '').trim()) ? '' : (p.lead || ''),
     desc: p.description || p.desc || p.name || '',
     description: p.description || p.desc || p.name || '',
     shortDescription: p.shortDescription || p.desc || '',
@@ -60,6 +62,13 @@ export function normalizeProduct(p) {
     images: Array.isArray(p.images) && p.images.length > 0 ? p.images : (imageUrl ? [{ url: imageUrl, publicId: sku }] : []),
     imageUrl,
     inventory: p.inventory || { stock: 15 },
+    dimensions: {
+      lengthCm: Number(p.dimensions?.lengthCm) || 0,
+      widthCm: Number(p.dimensions?.widthCm) || 0,
+      heightCm: Number(p.dimensions?.heightCm) || 0,
+      weightKg: Number(p.dimensions?.weightKg) || 1.0,
+    },
+    shippingClass: p.shippingClass || 'PARCEL',
     isFeatured: Boolean(p.isFeatured),
     isBestSeller: Boolean(p.isBestSeller),
     seo: p.seo || null,

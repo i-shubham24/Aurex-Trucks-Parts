@@ -259,7 +259,7 @@ export const GUIDES = [
         "Measure wheelbase gaps cleanly past fuel tanks, exhaust mufflers, batteries and landing legs",
         "Keep ground clearance and vertical rail spacing aligned with your bodybuilder drawing",
       ] },
-      { note: "Need spares after a yard scrape? Aluminium profile rail, brackets, 90-degree connectors and end caps are stocked separately for same-day dispatch before 2pm." },
+      { note: "Need spares after a yard scrape? Aluminium profile rail, brackets, 90-degree connectors and end caps are stocked separately at our Campbellfield VIC warehouse." },
       { links: [
         { label: "Shop all side guard systems & brackets", to: "/shop/trailer-parts/side-guards" },
         { label: "3500mm Side Guard Kit (Pair)", to: "/product/side-guard-lateral-protection-system-3500mm-pair" },

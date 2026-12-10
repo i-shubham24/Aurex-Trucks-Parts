@@ -137,6 +137,23 @@ export default function Track() {
                 </p>
               )}
               <Timeline order={order} />
+              {Array.isArray(order.liveTracking?.events) && order.liveTracking.events.length > 0 && (
+                <div className="mb-4 rounded-xl border border-line bg-mist/40 p-3.5">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-navy">
+                    Courier Scan Events {order.liveTracking.headline ? `· ${order.liveTracking.headline}` : ""}
+                  </p>
+                  <ul className="mt-2 space-y-1.5 text-xs text-steel">
+                    {order.liveTracking.events.slice(0, 6).map((ev, i) => (
+                      <li key={i} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line/60 pb-1 last:border-0 last:pb-0">
+                        <span className="font-semibold text-ink">{ev.description || ev.status || ev.summary || "Scan update"}</span>
+                        <span className="font-mono text-[11px] text-faint">
+                          {ev.location ? `${ev.location} · ` : ""}{ev.dateText || ev.occurredAt || ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               {lines.length > 0 && (
                 <div className="rounded-xl border border-line">
                   {lines.map((l) => (

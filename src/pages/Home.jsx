@@ -362,7 +362,7 @@ function TrailerBlock() {
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight md:text-[28px]">Commercial Trailer Parts & Hardware</h2>
           <p className="mt-1 max-w-xl text-[13px] text-steel">
-            Heavy-duty hinges, locks, door seals, rollers, and fasteners in stock VIC. Order online by 2pm for same-day dispatch ex Campbellfield.
+            Heavy-duty hinges, locks, door seals, rollers, and fasteners in stock VIC. Shipped Australia-wide from Campbellfield.
           </p>
         </div>
         <Link
@@ -402,7 +402,7 @@ function CounterBand() {
               {totalLines}+ Commercial Lines in Stock. Pick Up Today.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-steel">
-              Our Campbellfield hub holds complete inventory for heavy transport fleets, commercial bodybuilders, and repair workshops. Walk in for trade counter collection or organise same-day dispatch.
+              Our Campbellfield hub holds complete inventory for heavy transport fleets, commercial bodybuilders, and repair workshops. Walk in for trade counter collection or order online for courier delivery.
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -412,9 +412,9 @@ function CounterBand() {
                 <p className="text-xs text-steel">Closed weekends</p>
               </div>
               <div className="rounded-md border border-line bg-white p-3.5 shadow-xs">
-                <p className="font-mono text-xs font-bold uppercase text-primary">Daily Dispatch</p>
-                <p className="mt-1 text-sm font-bold text-ink">Express Freight Aus-Wide</p>
-                <p className="text-xs text-steel">Same-day dispatch for orders by 2pm</p>
+                <p className="font-mono text-xs font-bold uppercase text-primary">Freight</p>
+                <p className="mt-1 text-sm font-bold text-ink">Courier Delivery Aus-Wide</p>
+                <p className="text-xs text-steel">Live rates at checkout</p>
               </div>
             </div>
 
@@ -545,7 +545,7 @@ function Blog() {
 function Trust() {
   const { settings } = useSite();
   const items = [
-    [Truck, "Daily Freight Australia Wide", "Order by 2pm for same-day dispatch. Flat road freight across Australia."],
+    [Truck, "Freight Australia Wide", "Live courier rates by weight, size and postcode at checkout."],
     [ClipboardCheck, "Quotes in 4 Business Hours", "Send VIN or photos for an exact price."],
     [BadgeCheck, "VIN Matched Catalogue", "Every line crossed to make, model and OEM."],
     [Headset, "Talk to a Specialist", "Real advice from the counter, no scripts."],
@@ -677,15 +677,15 @@ function HomeIntro() {
           <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3 text-[12px] font-bold text-ink">
             <li className="rounded border border-line bg-white px-3 py-2">
               <span className="block font-mono text-[10px] uppercase tracking-wider text-navy">Nationwide Road Freight</span>
-              Flat $18 across Australia
+              Live courier rates at checkout
             </li>
             <li className="rounded border border-line bg-white px-3 py-2">
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-navy">Same-Day Dispatch</span>
-              Orders placed before 2 pm AEST
+              <span className="block font-mono text-[10px] uppercase tracking-wider text-navy">Click &amp; Collect</span>
+              Free from Campbellfield VIC
             </li>
             <li className="rounded border border-line bg-white px-3 py-2">
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-navy">Interstate Express</span>
-              Syd / Bne / Adl 1-2d · Per 2-5d
+              <span className="block font-mono text-[10px] uppercase tracking-wider text-navy">Delivery Estimate</span>
+              Shown before you pay
             </li>
           </ul>
           <div className="mt-6 flex flex-wrap gap-3">

@@ -63,7 +63,12 @@ const blankForm = {
   oem: "",
   status: "In stock VIC",
   stock: "15",
-  lead: "Ships in 24 hrs",
+  lead: "",
+  weightKg: "1",
+  lengthCm: "",
+  widthCm: "",
+  heightCm: "",
+  shippingClass: "PARCEL",
   badge: "",
   isFeatured: false,
   isBestSeller: false,
@@ -239,7 +244,12 @@ export default function Products() {
       oem: p.oem || "",
       status: p.status || "In stock VIC",
       stock,
-      lead: p.lead || "Ships in 24 hrs",
+      lead: p.lead || "",
+      weightKg: p.dimensions?.weightKg != null ? String(p.dimensions.weightKg) : "1",
+      lengthCm: p.dimensions?.lengthCm ? String(p.dimensions.lengthCm) : "",
+      widthCm: p.dimensions?.widthCm ? String(p.dimensions.widthCm) : "",
+      heightCm: p.dimensions?.heightCm ? String(p.dimensions.heightCm) : "",
+      shippingClass: p.shippingClass || "PARCEL",
       badge: p.badge || "",
       isFeatured: Boolean(p.isFeatured),
       isBestSeller: Boolean(p.isBestSeller),
@@ -376,6 +386,14 @@ export default function Products() {
       oem: form.oem.trim(),
       status: form.status,
       lead: form.lead.trim(),
+      dimensions: {
+        // Blank or non-positive weight is left out so the server keeps the saved weight.
+        weightKg: String(form.weightKg).trim() !== "" && Number(form.weightKg) > 0 ? Number(form.weightKg) : undefined,
+        lengthCm: Number(form.lengthCm) >= 0 ? Number(form.lengthCm) : 0,
+        widthCm: Number(form.widthCm) >= 0 ? Number(form.widthCm) : 0,
+        heightCm: Number(form.heightCm) >= 0 ? Number(form.heightCm) : 0,
+      },
+      shippingClass: form.shippingClass || "PARCEL",
       badge: form.badge.trim(),
       isFeatured: Boolean(form.isFeatured),
       isBestSeller: Boolean(form.isBestSeller),
@@ -1125,13 +1143,86 @@ export default function Products() {
                       <input
                         value={form.lead}
                         onChange={(e) => setForm({ ...form, lead: e.target.value })}
-                        placeholder="e.g. Ships in 24 hrs"
+                        placeholder="Only if not stocked, e.g. 3 to 4 weeks"
                         className={inputClass}
                       />
                       <span className="text-[10px] text-faint mt-1 block">
                         Shows under price: "Order by 2pm for same day dispatch".
                       </span>
                     </label>
+                  </div>
+
+                  {/* Freight Dimensions & Weight for Transdirect Quotes */}
+                  <div className="mt-4 border-t border-line pt-4">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-navy">
+                        Freight Dimensions &amp; Weight (Transdirect)
+                      </span>
+                      <span className="text-[11px] font-mono text-faint">cm / kg</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+                      <label className="block">
+                        <span className="mb-1 block text-[11px] font-bold text-steel">Weight (kg)</span>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          value={form.weightKg}
+                          onChange={(e) => setForm({ ...form, weightKg: e.target.value })}
+                          placeholder="1.0"
+                          className={inputClass}
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1 block text-[11px] font-bold text-steel">Length (cm)</span>
+                        <input
+                          type="number"
+                          step="0.1"
+                          min="0"
+                          value={form.lengthCm}
+                          onChange={(e) => setForm({ ...form, lengthCm: e.target.value })}
+                          placeholder="30"
+                          className={inputClass}
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1 block text-[11px] font-bold text-steel">Width (cm)</span>
+                        <input
+                          type="number"
+                          step="0.1"
+                          min="0"
+                          value={form.widthCm}
+                          onChange={(e) => setForm({ ...form, widthCm: e.target.value })}
+                          placeholder="20"
+                          className={inputClass}
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="mb-1 block text-[11px] font-bold text-steel">Height (cm)</span>
+                        <input
+                          type="number"
+                          step="0.1"
+                          min="0"
+                          value={form.heightCm}
+                          onChange={(e) => setForm({ ...form, heightCm: e.target.value })}
+                          placeholder="10"
+                          className={inputClass}
+                        />
+                      </label>
+                      <label className="block col-span-2 sm:col-span-1">
+                        <span className="mb-1 block text-[11px] font-bold text-steel">Freight Class</span>
+                        <select
+                          value={form.shippingClass}
+                          onChange={(e) => setForm({ ...form, shippingClass: e.target.value })}
+                          className={inputClass}
+                        >
+                          <option value="PARCEL">Parcel / Carton</option>
+                          <option value="OVERSIZED_BULKY">Oversized / Long</option>
+                          <option value="PALLET_HEAVY">Pallet / Heavy</option>
+                          <option value="DANGEROUS_GOODS">Dangerous Goods</option>
+                        </select>
+                      </label>
+                    </div>
                   </div>
                 </div>
               </div>

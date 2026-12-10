@@ -20,21 +20,21 @@ function buildPolicies({ company, settings }) {
       intro: `Every order is picked and packed at our Campbellfield warehouse and trade counter (${address}).`,
       body: [
         ["Dispatch", [
-          "Orders placed before 2:00 pm (Melbourne time) on a business day are dispatched the same day, provided payment has been received. Orders placed later, or on a weekend or public holiday, go out the next business day.",
+          "We pack and book freight for paid orders on business days (Monday to Friday, excluding public holidays). Items with a longer lead time show it on the product page.",
           "Bank transfer orders are released for packing once the transfer shows in our account, so the dispatch day runs from when your payment lands, not from when the order was placed.",
         ]],
         ["Freight options and cost", [
-          `Standard road freight is ${standard} flat rate per order across Australia.`,
-          `Express freight is a flat ${express} per order.`,
+          "Freight is quoted live at checkout by item weight, dimensions, destination postcode and selected courier service (Standard Road Freight or Express Priority Freight).",
+          `For small parcels up to 40 kg, checkout falls back to a flat ${standard} standard or ${express} express rate only if live carrier quotes are temporarily unavailable. Heavy, oversized or palletised freight requires a live courier quote, Click and Collect, or a custom freight quote from our team.`,
           "Click and Collect from Campbellfield is free.",
           "All freight prices include GST and are shown in the order summary before you place the order. The amount on your tax invoice is the amount calculated by our system at that point.",
         ]],
         ["Delivery times", [
-          "Typical transit times once dispatched: Melbourne metro 1 business day; Sydney, Brisbane and Adelaide 1 to 2 business days; Perth, Tasmania, the Northern Territory and regional areas 2 to 5 business days.",
+          "The estimated transit time shown at checkout comes from the courier's live quote for your postcode and order size.",
           "These are carrier estimates, not guarantees. Remote postcodes, weather and carrier delays can add time. If a delivery is running late, call us with your order ID and we will chase the carrier.",
         ]],
         ["Click and Collect", [
-          `Orders are normally ready within 4 business hours. Counter hours are ${hours}.`,
+          `Collect from our Campbellfield counter during business hours (${hours}).`,
           "Bring your order ID and photo ID. If someone else is collecting for you, give them the order ID and tell us their name beforehand. Orders paid for at the counter are paid in full before the goods leave.",
         ]],
         ["Tail lifts and other quoted lines", [

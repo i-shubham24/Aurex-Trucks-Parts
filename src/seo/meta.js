@@ -69,7 +69,7 @@ function fitDescription(text) {
 }
 
 const DEFAULT_KEYWORDS =
-  "Truck & Trailer Parts Australia, Tail Lift Parts & Accessories, Shop Heavy Vehicle Spares, Australian Truck & Trailer Parts, Trailer Parts & Accessories Online Australia, buy online trailer parts in australia, Trailer Spare parts Australia, Trailer parts Melbourne, truck and trailer parts online, commercial truck parts, truck parts campbellfield, truck parts same day dispatch";
+  "Truck & Trailer Parts Australia, Tail Lift Parts & Accessories, Shop Heavy Vehicle Spares, Australian Truck & Trailer Parts, Trailer Parts & Accessories Online Australia, buy online trailer parts in australia, Trailer Spare parts Australia, Trailer parts Melbourne, truck and trailer parts online, commercial truck parts, truck parts campbellfield";
 
 const ROUTE_KEYWORDS = [
   [/^\/$/, DEFAULT_KEYWORDS],
@@ -78,7 +78,7 @@ const ROUTE_KEYWORDS = [
   [/^\/shop\/accessories/, "truck accessories australia, trailer accessories australia, Australian Truck & Trailer Parts, heavy vehicle spare parts, commercial truck parts, truck body parts, FRP honeycomb panels, XPS insulated panels, truck toolboxes, truck parts melbourne, truck parts victoria"],
   [/^\/shop/, "truck parts online, trailer parts online, truck and trailer parts australia, buy truck parts online australia, Shop Heavy Vehicle Spares, truck and trailer parts online, commercial truck parts, truck parts supplier, fleet truck parts supplier"],
   [/^\/tail-lift-enquiry$/, "Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift quote, truck parts trade counter, truck parts campbellfield"],
-  [/^\/(about|contact)$/, "Aurex Truck Parts Australia, truck parts trade counter, truck parts campbellfield, truck parts melbourne, truck parts victoria, truck parts supplier, truck parts same day dispatch, fleet truck parts supplier"],
+  [/^\/(about|contact)$/, "Aurex Truck Parts Australia, truck parts trade counter, truck parts campbellfield, truck parts melbourne, truck parts victoria, truck parts supplier, fleet truck parts supplier"],
   [/^\/(blogs|guides)/, "truck parts blog Australia, trailer hardware guides, VSB 12 rear marking plates, ADR 84 side guards, cargo restraint track guide, tail lift buying guide, Aurex Truck Parts"],
 ];
 
@@ -103,7 +103,7 @@ const META = [
   [/^\/order-success(\/|$)/, [branded("Order Confirmed"), "Thank you for your order with Aurex Truck Parts Australia. Your commercial truck parts are being prepared for dispatch from Campbellfield VIC."]],
   [/^\/thank-you$/, [branded("Thank You"), "Thank you for contacting Aurex Truck Parts Australia. Your quotation enquiry has been received and our Campbellfield team will be in touch shortly."]],
   [/^\/policies$/, [branded("Shipping, Returns & Policies"), "Plain-English policies for Aurex Truck Parts orders in Australia: shipping and freight, returns, warranty claims, terms of sale and privacy."]],
-  [/^\/shipping$/, [branded("Shipping & Delivery Policy"), "Fast same-day dispatch from Campbellfield VIC across Australia. Flat $18 standard road freight, express courier, and 4-hour click & collect available."]],
+  [/^\/shipping$/, [branded("Shipping & Delivery Policy"), "Shipping from Campbellfield VIC across Australia. Live courier freight rates at checkout, express options where available, and free click & collect."]],
   [/^\/returns$/, [branded("Returns & Refund Policy"), "30-day unused returns on commercial truck and trailer parts. Fast processing, replacements, and account credits from Aurex Campbellfield."]],
   [/^\/warranty$/, [branded("Warranty Policy"), "12-month commercial replacement warranty on Aurex truck and trailer body hardware, locks, hinges, and accessories."]],
   [/^\/terms$/, [branded("Terms & Conditions of Sale"), "Official terms and conditions for commercial vehicle parts sales, orders, quotations, and warranties with Aurex Truck Parts Australia."]],
@@ -195,7 +195,7 @@ function productDescription(p) {
       ? ["In stock in Campbellfield VIC, shipped Australia-wide.", "In stock, shipped Australia-wide.", "Shipped Australia-wide."]
       : ["Supplied from Campbellfield VIC, shipped Australia-wide.", "Shipped Australia-wide."] },
     { order: 1, options: [aboutSentence(p)] },
-    { order: 5, options: [p.price == null ? "Quotes within 4 business hours." : inStock ? "Order by 2pm for same-day dispatch." : ""] },
+    { order: 5, options: [p.price == null ? "Quotes within 4 business hours." : inStock ? "Shipped Australia-wide from Campbellfield VIC." : ""] },
   ];
   const picked = [];
   let length = -1;
@@ -536,6 +536,12 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
     faqSchema && { id: "faq-jsonld", data: faqSchema },
     itemListSchema && { id: "itemlist-jsonld", data: itemListSchema },
   ].filter(Boolean);
+
+  // Stored SEO keywords can still carry the retired "same day dispatch" promise; never publish it.
+  keywords = String(keywords || "")
+    .split(",")
+    .filter((k) => !/same[- ]day/i.test(k))
+    .join(",");
 
   return { title, desc: fitDescription(desc), keywords, image, robots, canonical: SITE + canonicalPath, schemas };
 }

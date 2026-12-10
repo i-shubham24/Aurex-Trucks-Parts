@@ -16,7 +16,7 @@ export const tradeDiscountFor = (user) =>
     ? Number(user.tradeDiscountPercent) || 0
     : 0;
 
-export function calculateOrderTotals({ lines = [], shippingMethod = "", tradeDiscountPercent = 0, settings = {}, coupon = null }) {
+export function calculateOrderTotals({ lines = [], shippingMethod = "", tradeDiscountPercent = 0, settings = {}, coupon = null, customShippingFee = null }) {
   let subtotal = 0;
   let totalCoreDeposit = 0;
   for (const l of lines) {
@@ -53,8 +53,14 @@ export function calculateOrderTotals({ lines = [], shippingMethod = "", tradeDis
   const standardFee = Number(settings.standardFee) || 18;
   const expressFee = Number(settings.expressFee) || 39;
   const method = String(shippingMethod || "").toLowerCase();
+  const hasCustomFee =
+    customShippingFee !== null &&
+    customShippingFee !== undefined &&
+    Number.isFinite(Number(customShippingFee)) &&
+    Number(customShippingFee) >= 0;
   let shippingFee;
   if (method.includes("click") || method.includes("collect") || method.includes("pickup")) shippingFee = 0;
+  else if (hasCustomFee) shippingFee = Number(customShippingFee);
   else if (method.includes("express")) shippingFee = expressFee;
   else shippingFee = standardFee;
   shippingFee = round2(shippingFee);

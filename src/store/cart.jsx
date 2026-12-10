@@ -145,9 +145,14 @@ export function CartProvider({ children }) {
     // Local state update
     setLines((prev) => {
       const found = prev.find((l) => l.sku === sku);
+      const weightKg = Number(product.dimensions?.weightKg ?? product.weightKg) || 1;
+      const lengthCm = Number(product.dimensions?.lengthCm ?? product.lengthCm) || 0;
+      const shippingClass = product.shippingClass || undefined;
       if (found) {
         return prev.map((l) =>
-          l.sku === sku ? { ...l, qty: Math.min(99, l.qty + qty) } : l
+          l.sku === sku
+            ? { ...l, qty: Math.min(99, l.qty + qty), weightKg: l.weightKg ?? weightKg, lengthCm: l.lengthCm ?? lengthCm, shippingClass: l.shippingClass ?? shippingClass }
+            : l
         );
       }
       return [
@@ -160,6 +165,9 @@ export function CartProvider({ children }) {
           name: product.name || sku,
           price: typeof product.price === "number" ? product.price : (product.pricing?.sellingPrice || 0),
           qty,
+          weightKg,
+          lengthCm,
+          shippingClass,
           image:
             product.imageUrl ||
             product.image ||

@@ -517,7 +517,7 @@ export default function ProductDetail() {
           )}
 
           <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line text-center text-[12px] font-semibold">
-            {[["ADR Checked", "Fitment Matched"], ["Fast Dispatch", "Ex Campbellfield"], ["Fleet Warranty", "12 Mo Commercial"]].map(([t, d]) => (
+            {[["ADR Checked", "Fitment Matched"], ["Ships Aus-Wide", "Ex Campbellfield"], ["Fleet Warranty", "12 Mo Commercial"]].map(([t, d]) => (
               <div key={t} className="bg-white px-2 py-2.5">
                 <p className="font-bold text-ink">{t}</p>
                 <p className="mt-0.5 text-[11px] text-steel">{d}</p>
@@ -704,9 +704,9 @@ export default function ProductDetail() {
                 <div>
                   <p className="tabular text-5xl font-extrabold text-primary">{formatAUD(p.price)}</p>
                 </div>
-                <p className="text-right font-mono text-[11px] leading-4 text-faint">{(p.status || "In stock VIC").toUpperCase()}<br />{(p.lead || "Ships in 24 hrs").toUpperCase()}</p>
+                <p className="text-right font-mono text-[11px] leading-4 text-faint">{(p.status || "In stock VIC").toUpperCase()}{p.lead ? <><br />{p.lead.toUpperCase()}</> : null}</p>
               </div>
-              <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-steel"><Truck size={14} className="text-green-600" /> Order by 2pm, dispatched today ex Campbellfield.</p>
+              <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-steel"><Truck size={14} className="text-green-600" /> Shipped from Campbellfield VIC. Freight calculated at checkout.</p>
               {inCart ? (
                 <div className="mt-3 flex flex-wrap items-stretch gap-2">
                   <div className="flex flex-1 items-center justify-between rounded-md border-2 border-emerald-600 bg-emerald-50/50 px-3 py-1.5 shadow-xs">
@@ -763,7 +763,7 @@ export default function ProductDetail() {
                 ? "Send an enquiry with your truck and body details and we confirm fitment before quoting."
                 : "Send an enquiry and we confirm fitment and price before you order.")
               : "Good match for this line. Add to cart and we double check before dispatch."}</p>
-            <p className="mt-2 flex items-start gap-2"><Truck size={16} className="mt-0.5 shrink-0 text-green-600" /> {p.status}. {p.lead}.</p>
+            <p className="mt-2 flex items-start gap-2"><Truck size={16} className="mt-0.5 shrink-0 text-green-600" /> {p.status}.{p.lead ? ` ${p.lead}.` : ""}</p>
             <p className="mt-2 border-t border-line pt-2 text-[13px] text-steel"><Link className="font-bold text-navy underline" to="/shipping">Shipping</Link> . <Link className="font-bold text-navy underline" to="/returns">Returns</Link> . <Link className="font-bold text-navy underline" to="/warranty">Warranty</Link></p>
           </div>
         </div>
@@ -949,7 +949,7 @@ export default function ProductDetail() {
               <p>Check measurements against your old part, or send our VIC desk your VIN through the <Link className="font-bold text-navy underline" to="/contact">contact form</Link>.</p>
             </div>
           )}
-          {tab === "freight" && <p className="max-w-3xl text-sm leading-6 text-steel">Order by 2pm for same day dispatch ex Campbellfield. Standard road freight flat rate $18 across Australia (estimated 2 to 5 business days). Unused parts in original packaging can be returned within 30 days, see our <Link className="font-bold text-navy underline" to="/returns">returns policy</Link>.</p>}
+          {tab === "freight" && <p className="max-w-3xl text-sm leading-6 text-steel">Shipped from Campbellfield VIC. Live road and express freight rates are calculated at checkout by item weight, dimensions and destination postcode, or choose free Click & Collect from Campbellfield VIC. Unused parts in original packaging can be returned within 30 days, see our <Link className="font-bold text-navy underline" to="/returns">returns policy</Link>.</p>}
           {tab === "reviews" && (
             <div className="space-y-6">
               {/* Ratings Summary Bar */}

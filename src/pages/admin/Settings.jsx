@@ -444,10 +444,10 @@ export default function Settings() {
           <div className="border-b border-line bg-mist/60 px-5 py-4">
             <div className="flex items-center gap-2">
               <Truck size={18} className="text-navy" />
-              <h2 className="text-base font-extrabold text-ink">Shipping & Freight Thresholds</h2>
+              <h2 className="text-base font-extrabold text-ink">Shipping & Fallback Freight Rates</h2>
             </div>
             <p className="mt-0.5 text-xs text-steel">
-              Automated freight calculations used by the checkout, cart drawer, and product estimate widgets.
+              Fallback rates used for small parcels (up to 40 kg) when live Transdirect quotes are unavailable.
             </p>
           </div>
 
@@ -486,7 +486,7 @@ export default function Settings() {
                   className="h-11 w-full rounded-lg border border-line bg-white pl-8 pr-3.5 text-sm font-bold text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20"
                 />
               </div>
-              <p className="mt-1 text-[11px] text-faint">Standard commercial road rate for orders under free freight threshold.</p>
+              <p className="mt-1 text-[11px] text-faint">Fallback road rate for small parcels (up to 40 kg) when live courier quotes are unavailable.</p>
             </div>
 
             <div>
@@ -504,7 +504,7 @@ export default function Settings() {
                   className="h-11 w-full rounded-lg border border-line bg-white pl-8 pr-3.5 text-sm font-bold text-ink outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20"
                 />
               </div>
-              <p className="mt-1 text-[11px] text-faint">Priority express air/road courier flat rate.</p>
+              <p className="mt-1 text-[11px] text-faint">Fallback express courier rate for small parcels (up to 40 kg).</p>
             </div>
           </div>
         </div>

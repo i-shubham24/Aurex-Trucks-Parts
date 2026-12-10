@@ -36,8 +36,17 @@ class Boundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    if (import.meta.env?.DEV) console.error("[boundary]", error, info?.componentStack);
-    if (isChunkLoadError(error)) reloadForNewVersion();
+    const chunk = isChunkLoadError(error);
+    if (import.meta.env?.DEV) {
+      console.error("[boundary]", error, info?.componentStack);
+    } else if (!chunk) {
+      console.error("[ui_error]", {
+        message: error?.message || String(error),
+        path: typeof window !== "undefined" ? window.location.pathname : "",
+        timestamp: new Date().toISOString(),
+      });
+    }
+    if (chunk) reloadForNewVersion();
   }
 
   render() {

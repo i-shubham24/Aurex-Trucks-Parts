@@ -55,8 +55,9 @@ export default function Reviews() {
     const avgRating = (sumRating / total).toFixed(1);
     const verified = reviews.filter((r) => r.isVerifiedPurchase).length;
     const featured = reviews.filter((r) => r.isFeaturedTestimonial).length;
+    const pending = reviews.filter((r) => !r.isApproved).length;
 
-    return { total, avgRating, verified, featured };
+    return { total, avgRating, verified, featured, pending };
   }, [reviews]);
 
   // Filtered reviews
@@ -184,7 +185,7 @@ export default function Reviews() {
 
       {/* KPI Stats Bar */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <Stat label="Total Reviews" value={stats.total} sub="Customer & fleet ratings" />
+        <Stat label="Total Reviews" value={stats.total} sub={stats.pending ? `${stats.pending} awaiting approval` : "Customer & fleet ratings"} />
         <Stat
           label="Average Rating"
           value={stats.avgRating > 0 ? `${stats.avgRating} ★` : "-"}
@@ -230,7 +231,7 @@ export default function Reviews() {
           >
             <option value="all">All Status</option>
             <option value="approved">Approved (Visible)</option>
-            <option value="hidden">Hidden</option>
+            <option value="hidden">Awaiting approval / hidden</option>
           </select>
 
           {/* Type Filter */}
@@ -426,7 +427,7 @@ export default function Reviews() {
                           className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-bold ${
                             rev.isApproved
                               ? "bg-emerald-100 text-emerald-900"
-                              : "bg-gray-100 text-gray-700"
+                              : "bg-amber-50 text-amber-900"
                           }`}
                         >
                           {rev.isApproved ? (
@@ -436,8 +437,8 @@ export default function Reviews() {
                             </>
                           ) : (
                             <>
-                              <span className="h-1.5 w-1.5 rounded-full bg-gray-400" />
-                              Hidden
+                              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                              Awaiting approval
                             </>
                           )}
                         </span>

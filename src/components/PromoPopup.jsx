@@ -101,7 +101,7 @@ export default function PromoPopup() {
           </button>
 
           <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-gold ring-1 ring-gold/30">
-            Limited Fleet Offer
+            Fleet Offer
           </span>
 
           <h3
@@ -159,10 +159,10 @@ export default function PromoPopup() {
           {/* Minimal Trust Strip */}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-y border-line py-2.5 text-[11px] font-semibold text-steel">
             <span className="inline-flex items-center gap-1.5">
-              <Truck size={13} className="text-navy" /> $18 Flat Freight
+              <Truck size={13} className="text-navy" /> Live Freight Quotes
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Zap size={13} className="text-gold-dark" /> Same-Day Dispatch
+              <Zap size={13} className="text-gold-dark" /> Ex VIC Stock
             </span>
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck size={13} className="text-emerald-600" /> Commercial Grade

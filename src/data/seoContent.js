@@ -14,7 +14,7 @@ export const HOME_CONTENT = {
   heading: "Heavy-Duty Truck & Trailer Parts Supplied Australia-Wide",
   paragraphs: [
     "Aurex Truck Parts supplies commercial transport fleets, bodybuilders, workshops and owner-drivers right across Australia with stocked trailer hardware, cargo restraint gear, composite body panels and hydraulic tail lifts.",
-    "Order online for daily express dispatch from our Campbellfield VIC hub to Sydney, Brisbane, Adelaide, Perth and regional freight corridors at flat $18 standard road freight, or collect fast from our Melbourne counter at {address}.",
+    "Order online for delivery from our Campbellfield VIC warehouse to Sydney, Brisbane, Adelaide, Perth and regional Australia, with live courier freight rates at checkout, or collect free from our Melbourne counter at {address}.",
   ],
   subsections: [
     {
@@ -30,8 +30,8 @@ export const HOME_CONTENT = {
       content: "Matched to Australian fleet chassis and payloads, our 24V aluminium cantilever tail lifts (1.5T and 2.0T) and 3.0T hot-dip galvanized steel units feature four-cylinder geometry, hose-burst safety valves and full ADR 84/00 & AS/NZS 1418.8 compliance, backed by 12V 2.2kW replacement hydraulic power units.",
     },
     {
-      title: "Fast Interstate Freight & 4-Hour Melbourne Click & Collect",
-      content: "Stocked hardware ordered before 2:00 PM AEST dispatches the same business day. Standard flat $18 road freight reaches metro Sydney, Brisbane and Adelaide in 1 to 2 business days and Perth or regional hubs within 2 to 5 business days, alongside free 4-hour Click & Collect for Melbourne and Victorian workshops.",
+      title: "Live Freight Rates & Free Melbourne Click & Collect",
+      content: "Freight is quoted live at checkout from Australian couriers, based on the weight, size and destination of your order, and the courier's estimated transit time is shown before you pay. Melbourne and Victorian workshops can also choose free Click & Collect from our Campbellfield warehouse, Monday to Friday.",
     },
   ],
   // [label, path, part number whose photo the homepage tile shows]; links without a photo render as buttons.
@@ -85,7 +85,7 @@ export const CATEGORY_CONTENT = {
     ],
     faqs: [
       { q: "Do you offer trade pricing?", a: "Yes. ABN workshops and fleet accounts save up to 5 to 10% with priority quotes and 30 day terms. Volume breaks apply over 5 units." },
-      { q: "Can I collect from Campbellfield?", a: "Yes. Click and Collect from our Campbellfield trade counter is free, with a 4-hour turnaround." },
+      { q: "Can I collect from Campbellfield?", a: "Yes. Click and Collect from our Campbellfield trade counter is free, Monday to Friday during business hours." },
     ],
     guides: ["truck-trailer-door-hardware", "rear-marking-plates-vsb12", "adr-84-side-guards-lateral-protection", "cargo-track-e-track-f-track-q-track-guide"],
   },

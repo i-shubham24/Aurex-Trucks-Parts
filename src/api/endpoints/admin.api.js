@@ -134,6 +134,75 @@ export async function updateAdminOrderStatusApi(orderRef, { status, note, carrie
   return normaliseOrder(raw);
 }
 
+/**
+ * Request live Transdirect freight quotes for a customer order
+ */
+export async function getOrderTransdirectQuotesApi(orderRef, payload = {}) {
+  const response = await apiClient.post(`/admin/orders/${encodeURIComponent(orderRef)}/transdirect/quotes`, payload);
+  const data = response?.data || response || {};
+  return {
+    bookingId: data.bookingId,
+    quotes: data.quotes || [],
+    quoteErrors: data.quoteErrors || [],
+    items: data.items || [],
+    totalWeightKg: data.totalWeightKg || 0,
+    tailgateDelivery: Boolean(data.tailgateDelivery),
+    order: data.order ? normaliseOrder(data.order) : null,
+  };
+}
+
+/**
+ * Confirm a Transdirect courier booking for an order
+ */
+export async function bookOrderTransdirectApi(orderRef, payload) {
+  const response = await apiClient.post(`/admin/orders/${encodeURIComponent(orderRef)}/transdirect/book`, payload);
+  const raw = response?.data?.order || response?.order;
+  return normaliseOrder(raw);
+}
+
+/**
+ * Refresh Transdirect booking status, connote, and label availability for an order
+ */
+export async function refreshOrderTransdirectApi(orderRef) {
+  const response = await apiClient.post(`/admin/orders/${encodeURIComponent(orderRef)}/transdirect/refresh`);
+  const raw = response?.data?.order || response?.order;
+  return normaliseOrder(raw);
+}
+
+/**
+ * Download Transdirect A4 or A6 shipping label PDF for a booked order
+ */
+export async function downloadOrderTransdirectLabelApi(orderRef, format = 'a4') {
+  let blob;
+  try {
+    blob = await apiClient.get(`/admin/orders/${encodeURIComponent(orderRef)}/transdirect/label`, {
+      params: { format },
+      responseType: 'blob',
+    });
+  } catch (err) {
+    // With responseType 'blob' the JSON error body arrives as a Blob, so read the server's message from it.
+    let message = err?.message || 'Could not download the label.';
+    if (typeof Blob !== 'undefined' && err?.data instanceof Blob) {
+      try {
+        const parsed = JSON.parse(await err.data.text());
+        message = parsed?.error?.message || parsed?.message || message;
+      } catch {}
+    }
+    if (err?.status === 409) {
+      message = `${message} Transdirect is still generating this label; try again in a few minutes.`;
+    }
+    throw Object.assign(new Error(message), { status: err?.status });
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `transdirect-label-${orderRef}-${format}.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
 export default {
   getAdminDashboardStatsApi,
   getAdminProductsApi,
@@ -144,4 +213,8 @@ export default {
   getAdminOrdersApi,
   getAdminOrderDetailApi,
   updateAdminOrderStatusApi,
+  getOrderTransdirectQuotesApi,
+  bookOrderTransdirectApi,
+  refreshOrderTransdirectApi,
+  downloadOrderTransdirectLabelApi,
 };

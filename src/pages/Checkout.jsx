@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -38,6 +38,14 @@ const pcRx = /^\d{4}$/;
 
 const PICKUP = "Click and Collect VIC";
 
+// Transdirect courier keys ("tnt_road_express") as customer-facing names ("TNT Road Express").
+const courierLabel = (key = "") =>
+  String(key)
+    .split("_")
+    .filter(Boolean)
+    .map((w) => (/^(tnt|dhl|ups|fedex)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ") || "our courier";
+
 const digits = (v) => v.replace(/\D/g, "");
 
 // Validates Australian mobile, landline, 1300/1800, or international phone numbers
@@ -72,27 +80,6 @@ export default function Checkout() {
   const go = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const SHIP = [
-    {
-      id: "Standard road",
-      name: "Standard Road Freight",
-      estimate: "2–5 Business Days",
-      desc: `${formatAUD(settings.standardFee || 18)} flat rate. Reliable road transport across VIC and Australia-wide.`,
-    },
-    {
-      id: "Express priority",
-      name: "Express Priority Freight",
-      estimate: "1–2 Business Days",
-      desc: `${formatAUD(settings.expressFee || 38)} priority dispatch. Melbourne metro overnight; interstate capitals 1–2 days.`,
-    },
-    {
-      id: PICKUP,
-      name: "Click & Collect (Campbellfield VIC)",
-      estimate: "Ready in 4 Hours",
-      desc: "Free warehouse collection from 77 Capital Link Drive, Campbellfield VIC 3061.",
-    },
-  ];
-
   const [form, setForm] = useState({
     name: "",
     company: "",
@@ -103,8 +90,9 @@ export default function Checkout() {
     state: "VIC",
     postcode: "",
     notes: "",
+    hasForkliftOnSite: false,
   });
-  const [ship, setShip] = useState(SHIP[0].id);
+  const [ship, setShip] = useState("Standard road");
   const [pay, setPay] = useState("Card");
   const [placing, setPlacing] = useState(false);
   const [err, setErr] = useState("");
@@ -114,6 +102,32 @@ export default function Checkout() {
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponLoading, setCouponLoading] = useState(false);
   const [couponErr, setCouponErr] = useState("");
+  const [debouncedDest, setDebouncedDest] = useState({
+    suburb: "",
+    state: "VIC",
+    postcode: "",
+    hasForklift: false,
+  });
+  const idemKeyRef = useRef(null);
+  const itemsFingerprint = lines.map((l) => `${l.sku}:${l.qty}`).join("|");
+
+  // Debounce delivery destination changes before quoting live Transdirect rates
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedDest({
+        suburb: form.suburb || "",
+        state: form.state || "VIC",
+        postcode: form.postcode || "",
+        hasForklift: Boolean(form.hasForkliftOnSite),
+      });
+    }, 400);
+    return () => clearTimeout(t);
+  }, [form.suburb, form.state, form.postcode, form.hasForkliftOnSite]);
+
+  // Reset checkout Idempotency-Key whenever cart items, shipping, destination, payment method, or coupon change
+  useEffect(() => {
+    idemKeyRef.current = null;
+  }, [itemsFingerprint, ship, pay, appliedCoupon?.code, debouncedDest.postcode, debouncedDest.suburb, debouncedDest.state, debouncedDest.hasForklift]);
 
   const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
 
@@ -222,6 +236,115 @@ export default function Checkout() {
   });
   const cardEnabled = Boolean(payConfig?.card?.enabled);
 
+  const canQuoteLive =
+    API_ON &&
+    lines.length > 0 &&
+    /^\d{4}$/.test(debouncedDest.postcode) &&
+    debouncedDest.suburb.trim().length >= 2;
+
+  const { data: liveFreight, isFetching: freightFetching } = useQuery({
+    queryKey: [
+      "checkout-shipping-quotes",
+      itemsFingerprint,
+      debouncedDest.postcode,
+      debouncedDest.suburb.trim().toUpperCase(),
+      debouncedDest.state,
+      debouncedDest.hasForklift,
+    ],
+    queryFn: () =>
+      api.post("/shipping/quotes", {
+        items: lines.map((l) => ({ sku: l.sku, quantity: l.qty })),
+        receiver: {
+          address: form.address || "1 Main Street",
+          suburb: debouncedDest.suburb.trim(),
+          state: debouncedDest.state,
+          postcode: debouncedDest.postcode,
+          companyName: form.company || undefined,
+        },
+        hasForklift: Boolean(debouncedDest.hasForklift),
+      }),
+    enabled: canQuoteLive,
+    staleTime: 2 * 60 * 1000,
+    retry: 1,
+  });
+
+  const liveTiers = liveFreight?.tiers || liveFreight?.data?.tiers || null;
+  const destLabel = canQuoteLive ? `${debouncedDest.suburb.trim().toUpperCase()} ${debouncedDest.state} ${debouncedDest.postcode}` : "";
+  // Live quotes came back but no courier beats Standard on speed, so there is no Express tier.
+  const expressUnavailable = Boolean(liveTiers?.standard) && !liveTiers?.express;
+  // Large/heavy carts can't fall back to the flat fee: without a live quote, only Click & Collect is offered.
+  const deliveryBlocked =
+    canQuoteLive &&
+    !freightFetching &&
+    Boolean(liveFreight) &&
+    !liveTiers &&
+    Boolean(liveFreight?.liveQuoteRequired ?? liveFreight?.data?.liveQuoteRequired);
+
+  // When delivery is blocked the customer's choice stays selected (switching to Click & Collect
+  // would hide the address fields they need to fix); placing the order is refused until they
+  // correct the address or pick Click & Collect themselves.
+  useEffect(() => {
+    if (!deliveryBlocked && expressUnavailable && ship === "Express priority") setShip("Standard road");
+  }, [deliveryBlocked, expressUnavailable, ship]);
+
+  // Once the address gets a live quote (or the customer picks Click & Collect), drop the blocked-freight error.
+  useEffect(() => {
+    if (deliveryBlocked && ship !== PICKUP) return;
+    setErr((e) => (e.startsWith("We couldn't get a live courier price") ? "" : e));
+    setFieldErrs((f) =>
+      f.postcode === "No live courier price for this suburb & postcode" ? { ...f, postcode: undefined } : f
+    );
+  }, [deliveryBlocked, ship]);
+
+  const blockedDesc = `We couldn't get a live courier price for these large items to ${destLabel}. Check the suburb and postcode, choose Click & Collect, or contact us for a freight quote.`;
+
+  const SHIP = [
+    {
+      id: "Standard road",
+      name: "Standard Road Freight",
+      price: liveTiers?.standard?.price ?? null,
+      courier: liveTiers?.standard?.courier || "",
+      service: liveTiers?.standard?.service || "",
+      blocked: deliveryBlocked,
+      estimate: deliveryBlocked
+        ? ""
+        : liveTiers?.standard?.estimate || (canQuoteLive ? "" : "Calculated by destination & size"),
+      desc: liveTiers?.standard
+        ? `Live rate via ${courierLabel(liveTiers.standard.courier)} to ${destLabel}.`
+        : deliveryBlocked
+        ? blockedDesc
+        : "Enter your suburb & 4-digit postcode above for live courier rates and delivery timing.",
+    },
+    {
+      id: "Express priority",
+      name: "Express Priority Freight",
+      price: liveTiers?.express?.price ?? null,
+      courier: liveTiers?.express?.courier || "",
+      service: liveTiers?.express?.service || "",
+      unavailable: expressUnavailable && !deliveryBlocked,
+      blocked: deliveryBlocked,
+      estimate: expressUnavailable || deliveryBlocked
+        ? ""
+        : liveTiers?.express?.estimate || (canQuoteLive ? "" : "Calculated by destination & size"),
+      desc: liveTiers?.express
+        ? `Faster courier via ${courierLabel(liveTiers.express.courier)} to ${destLabel}.`
+        : deliveryBlocked
+        ? blockedDesc
+        : expressUnavailable
+        ? `Not available to ${destLabel}: Standard is already the fastest courier for this order.`
+        : "Fastest available courier service calculated for your postcode and parcel dimensions.",
+    },
+    {
+      id: PICKUP,
+      name: "Click & Collect (Campbellfield VIC)",
+      price: 0,
+      courier: "",
+      service: "",
+      estimate: "Mon–Fri, 9am–5pm",
+      desc: "Free warehouse collection from 77 Capital Link Drive, Campbellfield VIC 3061.",
+    },
+  ];
+
   if (lines.length === 0)
     return (
       <main className="mx-auto max-w-xl px-4 py-14 text-center">
@@ -238,12 +361,46 @@ export default function Checkout() {
     );
 
   const shipOpt = SHIP.find((s) => s.id === ship) || SHIP[0];
-  // Same rules as the server (trade discount, free freight on the discounted subtotal,
+  // Heavy/bulky items require a live quote and never fall back to the small-parcel flat fee.
+  const isHeavyCart =
+    lines.some((l) => {
+      const sc = String(l.shippingClass || l.rawProduct?.shippingClass || "").toUpperCase();
+      const len = Number(l.lengthCm ?? l.rawProduct?.dimensions?.lengthCm) || 0;
+      const unitKg = Number(l.weightKg ?? l.rawProduct?.dimensions?.weightKg) || 0;
+      const qty = Number(l.qty ?? l.quantity) || 1;
+      return (
+        sc === "PALLET_HEAVY" ||
+        sc === "OVERSIZED_BULKY" ||
+        sc.includes("PALLET") ||
+        sc.includes("OVERSIZED") ||
+        sc.includes("BULKY") ||
+        len >= 250 ||
+        unitKg * qty > 40
+      );
+    }) ||
+    lines.reduce((sum, l) => {
+      const unitKg = Number(l.weightKg ?? l.rawProduct?.dimensions?.weightKg) || 0;
+      const qty = Number(l.qty ?? l.quantity) || 1;
+      return sum + unitKg * qty;
+    }, 0) > 40;
+  const freightPendingQuote =
+    shipOpt.id !== PICKUP && shipOpt.price == null && (shipOpt.blocked || shipOpt.unavailable || isHeavyCart || !canQuoteLive);
+  // Same rules as the server (trade discount, live Transdirect quote or fallback rate,
   // core deposits), so the total shown is the total charged.
   const tradeDiscountPercent = tradeDiscountFor(user);
-  const totals = calculateOrderTotals({ lines, shippingMethod: shipOpt.id, tradeDiscountPercent, settings, coupon: appliedCoupon });
+  const customShippingFee = shipOpt.id === PICKUP || freightPendingQuote ? 0 : shipOpt.price;
+  const totals = calculateOrderTotals({
+    lines,
+    shippingMethod: shipOpt.id,
+    tradeDiscountPercent,
+    settings,
+    coupon: appliedCoupon,
+    customShippingFee,
+  });
   const shipFee = totals.shippingFee;
   const grand = totals.grandTotal;
+  // Until a heavy cart has a live freight quote, the total cannot include freight: say so rather than show a lower total.
+  const grandLabel = freightPendingQuote ? `${formatAUD(grand)} + freight` : formatAUD(grand);
 
   const applyCouponCode = async (rawCode, silent = false) => {
     const code = (rawCode || "").trim().toUpperCase();
@@ -270,8 +427,8 @@ export default function Checkout() {
             return;
           }
         } catch (apiErr) {
-          if (code === "AUREX10" || code === "SAVE10" || code === "WELCOME10") {
-            const fallback = { code, discountType: "PERCENTAGE", discountValue: 10, description: "10% Off Limited Period" };
+          if (code === "AUREX10") {
+            const fallback = { code, discountType: "PERCENTAGE", discountValue: 10, description: "10% off all truck and trailer parts" };
             setAppliedCoupon(fallback);
             setCouponInput(code);
             localStorage.setItem("aurex_applied_coupon", code);
@@ -288,8 +445,8 @@ export default function Checkout() {
           throw apiErr;
         }
       } else {
-        if (code === "AUREX10" || code === "SAVE10" || code === "WELCOME10") {
-          const fallback = { code, discountType: "PERCENTAGE", discountValue: 10, description: "10% Off Limited Period" };
+        if (code === "AUREX10") {
+          const fallback = { code, discountType: "PERCENTAGE", discountValue: 10, description: "10% off all truck and trailer parts" };
           setAppliedCoupon(fallback);
           setCouponInput(code);
           localStorage.setItem("aurex_applied_coupon", code);
@@ -379,8 +536,15 @@ export default function Checkout() {
       if (!form.address.trim()) errs.address = "Street address is required";
       if (!form.suburb.trim()) errs.suburb = "Suburb is required";
       if (!pcRx.test(form.postcode)) errs.postcode = "4-digit Australian postcode required";
+      if (deliveryBlocked && !errs.postcode) errs.postcode = "No live courier price for this suburb & postcode";
     }
     setFieldErrs(errs);
+    if (deliveryBlocked && ship !== PICKUP && Object.keys(errs).length === 1 && errs.postcode) {
+      setErr(blockedDesc);
+      setIsEditingAddress(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     if (Object.keys(errs).length) {
       setErr("Please check the highlighted fields below and try again.");
       setIsEditingAddress(true);
@@ -414,6 +578,14 @@ export default function Checkout() {
       }
     }
 
+    if (!idemKeyRef.current) {
+      try {
+        idemKeyRef.current = crypto.randomUUID ? crypto.randomUUID() : `ord_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      } catch {
+        idemKeyRef.current = `ord_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      }
+    }
+
     const order = await placeOrder({
       items: lines.map((l) => ({ sku: l.sku, name: l.name, price: l.price, qty: l.qty })),
       subtotal: totals.subtotal,
@@ -421,17 +593,21 @@ export default function Checkout() {
       promoCode: appliedCoupon?.code || null,
       shipping: shipOpt.id,
       shippingFee: shipFee,
+      transdirectBookingId: shipOpt.id !== PICKUP ? (liveTiers?.bookingId || liveFreight?.bookingId || undefined) : undefined,
+      transdirectCourier: shipOpt.id !== PICKUP ? (shipOpt.courier || undefined) : undefined,
       payment: payId,
       total: grand,
       address: details,
       isGuest: !user,
-      guestEmail: !user ? details.email : undefined
+      guestEmail: !user ? details.email : undefined,
+      idempotencyKey: idemKeyRef.current
     });
 
     if (!order) {
       setPlacing(false);
       return;
     }
+    idemKeyRef.current = null;
 
     // Persist in guest orders so user can always track it when returning
     try {
@@ -801,6 +977,19 @@ export default function Checkout() {
                       className={input(false)}
                     />
                   </div>
+                  {ship !== PICKUP && (
+                    <div className="sm:col-span-2">
+                      <label className="flex items-center gap-2 text-xs font-semibold text-steel cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(form.hasForkliftOnSite)}
+                          onChange={(e) => setForm((prev) => ({ ...prev, hasForkliftOnSite: e.target.checked }))}
+                          className="h-4 w-4 rounded accent-navy cursor-pointer"
+                        />
+                        <span>Delivery site has a forklift or loading dock (helps avoid tail-lift freight surcharge)</span>
+                      </label>
+                    </div>
+                  )}
                 </div>
 
                 {savedAddress && (
@@ -828,27 +1017,39 @@ export default function Checkout() {
                 <h2 className="text-base font-extrabold text-ink">Choose Shipping Option</h2>
               </div>
               <span className="flex items-center gap-1 rounded bg-mist px-2.5 py-1 text-xs font-bold text-navy">
-                <Truck size={14} /> {shipOpt.name}
+                {freightFetching ? <Loader2 size={14} className="animate-spin" /> : <Truck size={14} />}
+                <span>{freightFetching ? "Calculating rates…" : shipOpt.name}</span>
               </span>
             </div>
 
             <div className="mt-4 grid gap-3">
               {SHIP.map((s) => {
                 const isSelected = ship === s.id;
-                const isFree = s.id === "Standard road" && totals.subtotal >= 500;
+                const displayFee =
+                  s.id === PICKUP
+                    ? 0
+                    : s.price !== null && s.price !== undefined
+                    ? s.price
+                    : s.id === "Express priority"
+                    ? settings.expressFee || 39
+                    : settings.standardFee || 18;
+                const isEstimatePlaceholder = s.id !== PICKUP && (s.price === null || s.price === undefined) && !canQuoteLive;
                 return (
                   <label
                     key={s.id}
                     onClick={() => {
+                      if (s.unavailable) return;
                       setShip(s.id);
                       if (s.id !== PICKUP && pay === "Pay on pickup") {
                         setPay("Card");
                       }
                     }}
-                    className={`relative flex cursor-pointer items-start gap-3.5 rounded-lg border p-4 transition ${
-                      isSelected
-                        ? "border-navy bg-navy/[0.02] ring-2 ring-navy/20"
-                        : "border-line hover:border-line-dark hover:bg-mist/30"
+                    className={`relative flex items-start gap-3.5 rounded-lg border p-4 transition ${
+                      s.unavailable
+                        ? "cursor-not-allowed border-line bg-mist/40 opacity-60"
+                        : isSelected
+                        ? "cursor-pointer border-navy bg-navy/[0.02] ring-2 ring-navy/20"
+                        : "cursor-pointer border-line hover:border-line-dark hover:bg-mist/30"
                     }`}
                   >
                     <input
@@ -856,24 +1057,32 @@ export default function Checkout() {
                       name="shippingMethod"
                       value={s.id}
                       checked={isSelected}
+                      disabled={s.unavailable}
                       onChange={() => {
+                        if (s.unavailable) return;
                         setShip(s.id);
                         if (s.id !== PICKUP && pay === "Pay on pickup") {
                           setPay("Card");
                         }
                       }}
-                      className="mt-1 h-4 w-4 accent-navy cursor-pointer"
+                      className="mt-1 h-4 w-4 accent-navy cursor-pointer disabled:cursor-not-allowed"
                     />
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-1">
                         <span className="text-sm font-extrabold text-ink">{s.name}</span>
                         <span className="tabular text-sm font-extrabold text-navy">
-                          {s.id === PICKUP || isFree ? (
+                          {s.id === PICKUP ? (
                             <span className="text-emerald-700 font-extrabold">FREE</span>
-                          ) : s.id === "Express priority" ? (
-                            formatAUD(settings.expressFee || 38)
+                          ) : s.unavailable || s.blocked ? (
+                            <span className="text-xs font-bold text-steel">Unavailable</span>
+                          ) : freightFetching && canQuoteLive ? (
+                            <span className="text-xs font-semibold text-steel">Updating…</span>
+                          ) : isEstimatePlaceholder ? (
+                            <span className="text-xs font-bold text-steel">
+                              Quote at postcode
+                            </span>
                           ) : (
-                            formatAUD(settings.standardFee || 18)
+                            formatAUD(displayFee)
                           )}
                         </span>
                       </div>
@@ -1001,9 +1210,25 @@ export default function Checkout() {
               </p>
             )}
             <p className="flex justify-between text-steel">
-              <span>Freight ({shipOpt.name})</span>
-              <span className="tabular font-bold text-ink">{shipFee === 0 ? "FREE" : formatAUD(shipFee)}</span>
+              <span>{shipOpt.id !== PICKUP && shipOpt.price == null ? "Est. Freight" : "Freight"} ({shipOpt.name})</span>
+              <span className="tabular font-bold text-ink">
+                {shipOpt.unavailable || shipOpt.blocked
+                  ? "Unavailable"
+                  : freightFetching && canQuoteLive && shipOpt.id !== PICKUP
+                  ? "Calculating…"
+                  : freightPendingQuote
+                  ? "Enter postcode"
+                  : shipOpt.id === PICKUP
+                  ? "FREE"
+                  : formatAUD(shipFee)}
+              </span>
             </p>
+            {shipOpt.estimate && (
+              <p className="flex justify-between text-xs text-faint">
+                <span>{shipOpt.id === PICKUP ? "Collection hours" : "Estimated delivery"}</span>
+                <span className="font-semibold text-steel">{shipOpt.estimate}</span>
+              </p>
+            )}
             {totals.totalCoreDeposit > 0 && (
               <p className="flex justify-between text-steel">
                 <span>Core deposit (refundable)</span>
@@ -1014,7 +1239,7 @@ export default function Checkout() {
               <span>
                 Total <span className="text-[11px] font-semibold text-faint">inc. GST</span>
               </span>
-              <span>{formatAUD(grand)}</span>
+              <span>{grandLabel}</span>
             </p>
           </div>
 
@@ -1062,7 +1287,7 @@ export default function Checkout() {
                 {couponErr && <p className="mt-1 text-[11px] text-red-600 font-semibold">{couponErr}</p>}
                 <div className="mt-2 flex items-center justify-between text-[11px] bg-amber-50/70 border border-amber-200/60 rounded px-2.5 py-1.5">
                   <span className="text-amber-900 font-medium flex items-center gap-1">
-                    <Sparkles size={11} className="text-amber-600" /> Limited 10% off: <strong className="font-mono text-slate-900">AUREX10</strong>
+                    <Sparkles size={11} className="text-amber-600" /> 10% off: <strong className="font-mono text-slate-900">AUREX10</strong>
                   </span>
                   <button
                     type="button"
@@ -1080,7 +1305,7 @@ export default function Checkout() {
           <div className="space-y-2">
               <button
                 type="submit"
-                disabled={placing}
+                disabled={placing || (freightFetching && canQuoteLive && ship !== PICKUP)}
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded bg-gold py-3 text-sm font-bold text-ink transition-colors hover:bg-navy hover:text-white disabled:cursor-wait disabled:opacity-60 cursor-pointer shadow-md"
               >
                 {placing ? (
@@ -1104,18 +1329,18 @@ export default function Checkout() {
                     <span>
                       {user ? (
                         payId === "Card"
-                          ? `Place Order & Pay with Card • ${formatAUD(grand)}`
+                          ? `Place Order & Pay with Card • ${grandLabel}`
                           : payId === "Pay on pickup"
-                          ? `Confirm Click & Collect Order • ${formatAUD(grand)}`
+                          ? `Confirm Click & Collect Order • ${grandLabel}`
                           : payId === "30 day fleet terms"
-                          ? `Place on Trade Account • ${formatAUD(grand)}`
-                          : `Place Order (Bank Transfer) • ${formatAUD(grand)}`
+                          ? `Place on Trade Account • ${grandLabel}`
+                          : `Place Order (Bank Transfer) • ${grandLabel}`
                       ) : (
                         payId === "Card"
-                          ? `Guest Checkout: Pay with Card • ${formatAUD(grand)}`
+                          ? `Guest Checkout: Pay with Card • ${grandLabel}`
                           : payId === "Pay on pickup"
-                          ? `Confirm Click & Collect Order (Guest) • ${formatAUD(grand)}`
-                          : `Place Order as Guest (Bank Transfer) • ${formatAUD(grand)}`
+                          ? `Confirm Click & Collect Order (Guest) • ${grandLabel}`
+                          : `Place Order as Guest (Bank Transfer) • ${grandLabel}`
                       )}
                     </span>
                   </>
