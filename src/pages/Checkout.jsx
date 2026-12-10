@@ -345,21 +345,6 @@ export default function Checkout() {
     },
   ];
 
-  if (lines.length === 0)
-    return (
-      <main className="mx-auto max-w-xl px-4 py-14 text-center">
-        <Truck size={36} className="mx-auto text-faint" />
-        <h1 className="mt-3 text-2xl font-extrabold">Your cart is empty</h1>
-        <p className="mt-1 text-sm text-steel">Add some lines first, then come back to check out.</p>
-        <Link
-          to="/shop"
-          className="mt-5 inline-block rounded bg-gold px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-navy hover:text-white"
-        >
-          Shop All Products
-        </Link>
-      </main>
-    );
-
   const shipOpt = SHIP.find((s) => s.id === ship) || SHIP[0];
   // Heavy/bulky items require a live quote and never fall back to the small-parcel flat fee.
   const isHeavyCart =
@@ -475,6 +460,21 @@ export default function Checkout() {
       applyCouponCode(saved, true);
     }
   }, [searchParams]);
+
+  if (lines.length === 0)
+    return (
+      <main className="mx-auto max-w-xl px-4 py-14 text-center">
+        <Truck size={36} className="mx-auto text-faint" />
+        <h1 className="mt-3 text-2xl font-extrabold">Your cart is empty</h1>
+        <p className="mt-1 text-sm text-steel">Add some lines first, then come back to check out.</p>
+        <Link
+          to="/shop"
+          className="mt-5 inline-block rounded bg-gold px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-navy hover:text-white"
+        >
+          Shop All Products
+        </Link>
+      </main>
+    );
 
   const PAYMENTS = [
     cardEnabled && {
