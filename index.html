@@ -2,7 +2,8 @@
 <html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
-    <!-- Google Tag Manager (GTM-KL952JJN) & Google Ads (AW-18551723648) -->
+    <!-- Google Tag Manager (GTM-NRTJ4TLN). The container holds the GA4 (G-JN8816WTFY) and
+         Google Ads (AW-18551723648) Google tags, so neither is loaded directly here. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -12,17 +13,13 @@
         if (!/(^|\.)aurextruckparts\.com\.au$/.test(w.location.hostname)) return;
         // Google's standard GTM start event: without it GTM's page-view ("All Pages") triggers never fire.
         w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        ["https://www.googletagmanager.com/gtm.js?id=GTM-KL952JJN", "https://www.googletagmanager.com/gtag/js?id=AW-18551723648"].forEach(function (src) {
-          var el = d.createElement("script");
-          el.async = true;
-          el.src = src;
-          d.head.appendChild(el);
-        });
-        gtag("js", new Date());
-        gtag("config", "AW-18551723648");
+        var el = d.createElement("script");
+        el.async = true;
+        el.src = "https://www.googletagmanager.com/gtm.js?id=GTM-NRTJ4TLN";
+        d.head.appendChild(el);
       })(window, document);
     </script>
-    <!-- End Google Tag Manager & Google Ads -->
+    <!-- End Google Tag Manager -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -235,7 +232,7 @@
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KL952JJN"
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NRTJ4TLN"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>

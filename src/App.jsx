@@ -62,7 +62,10 @@ function ScrollManager() {
       return;
     }
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
+      // Google Ads only: GA4 already records SPA page changes itself (enhanced measurement
+      // "browser history events"), so sending it there too would double-count page views.
       window.gtag("event", "page_view", {
+        send_to: "AW-18551723648",
         page_path: pathname + search,
         page_location: window.location.href,
       });
