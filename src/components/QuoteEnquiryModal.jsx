@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Mail, Copy, Check, X, ExternalLink, Send, CheckCircle2 } from "lucide-react";
 import { useNotification } from "../store/notification";
 import api from "../lib/api";
+import { trackEnquiry, isTailLiftProduct } from "../utils/tracking";
 
 export default function QuoteEnquiryModal({ isOpen, onClose, product }) {
   const { notify } = useNotification();
@@ -72,7 +73,7 @@ Thank you!`;
     setSubmitting(true);
     setSubmitError("");
     try {
-      await api.post("/enquiries", {
+      const res = await api.post("/enquiries", {
         customerName: form.name,
         name: form.name,
         email: form.emailOrPhone.includes("@") ? form.emailOrPhone : "enquiry@aurextruckparts.com.au",
@@ -86,6 +87,14 @@ Thank you!`;
           partName: product.name,
           urgency: "HIGH"
         }
+      });
+      const ref = res?.ref || res?.enquiryNumber || res?.data?.ref || res?.data?.enquiryNumber || "";
+      trackEnquiry({
+        kind: isTailLiftProduct(product) ? "tail-lift" : "product-quote",
+        ref,
+        sku: product.sku,
+        topic: product.name,
+        source: "product_quote_modal",
       });
       setSubmitted(true);
       notify.success({

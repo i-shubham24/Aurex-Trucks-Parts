@@ -3,13 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Google Tag Manager (GTM-KL952JJN) & Google Ads (AW-18551723648) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KL952JJN"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18551723648"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-18551723648');
+      // Tags load only on the live site, so local testing never sends page views or
+      // conversions to the real GTM / Google Ads accounts. The dataLayer is still filled.
+      (function (w, d) {
+        if (!/(^|\.)aurextruckparts\.com\.au$/.test(w.location.hostname)) return;
+        // Google's standard GTM start event: without it GTM's page-view ("All Pages") triggers never fire.
+        w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        ["https://www.googletagmanager.com/gtm.js?id=GTM-KL952JJN", "https://www.googletagmanager.com/gtag/js?id=AW-18551723648"].forEach(function (src) {
+          var el = d.createElement("script");
+          el.async = true;
+          el.src = src;
+          d.head.appendChild(el);
+        });
+        gtag("js", new Date());
+        gtag("config", "AW-18551723648");
+      })(window, document);
     </script>
     <!-- End Google Tag Manager & Google Ads -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />

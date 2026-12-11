@@ -10,6 +10,7 @@ import { useSite } from "../store/site";
 import { useCart } from "../store/cart";
 import { api, API_ON, normaliseOrder } from "../lib/api";
 import { apiClient } from "../api/client";
+import { trackPurchase } from "../utils/tracking";
 
 export default function OrderSuccess() {
   const { id } = useParams();
@@ -34,6 +35,12 @@ export default function OrderSuccess() {
       clear();
     }
   }, [order, clear]);
+
+  // Google Ads / GA4 purchase conversion, once the order has loaded (card orders only once paid).
+  useEffect(() => {
+    if (loading || !order || isFailedOrder(order)) return;
+    trackPurchase(order);
+  }, [order, loading]);
 
   useEffect(() => {
     let active = true;

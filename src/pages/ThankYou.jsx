@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { CheckCircle2, Copy, Check, ArrowRight, Phone, Mail, Clock, ShoppingBag } from "lucide-react";
 import { useCompany } from "../store/site";
@@ -18,23 +18,10 @@ export default function ThankYou() {
     topic = "",
     ref = "",
     sku = "",
-    type = "general",
   } = state;
 
-  // Push standard form_submission event to dataLayer for GTM / conversion tracking
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: "form_submission",
-        conversion_type: type === "tail-lift" ? "tail_lift_quote" : "contact_quote",
-        enquiry_ref: ref || "",
-        enquiry_topic: topic || sku || "General",
-        page_location: window.location.href,
-        timestamp: new Date().toISOString(),
-      });
-    }
-  }, [type, ref, topic, sku]);
+  // Conversion events are sent by the form when the enquiry is accepted (utils/tracking.js),
+  // so refreshing or bookmarking this page does not count as a new enquiry.
 
   const copyRef = () => {
     if (!ref) return;

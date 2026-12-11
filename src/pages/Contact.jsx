@@ -7,6 +7,7 @@ import { useSite } from "../store/site";
 import { useAuth } from "../store/auth";
 import { useNotification } from "../store/notification";
 import ThemeSelect from "../components/ThemeSelect";
+import { trackEnquiry } from "../utils/tracking";
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
@@ -64,6 +65,7 @@ export default function Contact() {
       setErrs({ form: `We couldn't send your enquiry just now. Please try again, or call ${COMPANY.phone}.` });
       return;
     }
+    trackEnquiry({ kind: "contact", ref: ref || "", topic: form.topic, source: "contact_form" });
     setSending(false);
     setSentDetails({ name: cleanName, email: form.email.trim(), topic: form.topic, ref: ref || "" });
     setForm({ name: "", phone: "", email: "", topic: "Tail Lifts", msg: "" });

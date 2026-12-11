@@ -10,6 +10,7 @@ import {
 import { useSite } from "../store/site";
 import { useAuth } from "../store/auth";
 import { useNotification } from "../store/notification";
+import { trackEnquiry } from "../utils/tracking";
 import { imgFor } from "../data/images";
 import ThemeSelect from "../components/ThemeSelect";
 import { useProducts } from "../hooks/api/useProducts";
@@ -210,6 +211,7 @@ Notes / VIN: ${form.vinOrNotes.trim() || "None provided"}
       return;
     }
 
+    trackEnquiry({ kind: "tail-lift", ref: reference || "", sku: selectedProduct?.sku || selectedSku || "", topic: "Tail lift quote", source: "tail_lift_form" });
     setReferenceId(reference || "");
     setSubmitting(false);
     setSubmitted(true);
