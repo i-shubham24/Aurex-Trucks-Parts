@@ -207,6 +207,8 @@ export const GUIDES = [
         ],
       } },
       { p: "Size for the heaviest load you'll put on the platform, not the average one. Include the weight of the pallet jack or trolley and the person operating it." },
+      { h: "What is the maximum weight a tail lift can carry?" },
+      { p: "The maximum is the lift's rated capacity: 1.5 tonne, 2 tonne or 3 tonne across our range. That rating applies at the load centre given in the specification, so a load placed further out on the platform reduces what the lift can safely raise. Count everything on the platform, including the pallet jack or trolley and the person operating it, and never exceed the rated capacity." },
       { h: "What the load centre means" },
       { p: "A tail lift's rated capacity applies with the load's centre of gravity at a stated distance from the body, called the load centre. A load placed further out on the platform increases the strain on the lift. Check the load centre in the specification and keep heavy loads close to the body." },
       { h: "Platform size" },
@@ -221,7 +223,7 @@ export const GUIDES = [
         "The heaviest load you lift and how it's moved (pallet jack, trolley, roll cage)",
         "Electrical system voltage (12V or 24V)",
       ] },
-      { note: "Tail lifts are quote-only because each one is matched to the chassis, platform, voltage and mounting brackets. Our Melbourne team aims to respond within 4 business hours." },
+      { note: "Tail lifts are quote-only because each one is matched to the chassis, platform, voltage and mounting brackets." },
       { links: [
         { label: "Request a tail lift quote & fitment check", to: "/tail-lift-enquiry" },
         { label: "Browse 2.0T Aluminium Cantilever Tail Lift (ATP-TL-02)", to: "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2200-24v" },
@@ -292,6 +294,8 @@ export const GUIDES = [
           ["Q-Track (Steel / 304 Stainless)", "4.5m continuous length", "Long wall runs; 304 stainless suits chiller & washdown bodies"],
         ],
       } },
+      { h: "I-Track vs E-Track: what's the difference?" },
+      { p: "Both of our tracks are 132mm wide and 3.0m long, and both take our 132mm safety end caps. Heavy Cargo E-Track is 3.0mm-gauge galvanised or zinc steel, built for double-deck shoring and pallet restraint. Cargo I-Track is lighter 2.5mm-gauge zinc-plated steel, suited to universal freight straps. Choose E-Track for shoring bars and heavy pallet work and I-Track for general strapping, and always match fittings to the exact profile on your wall." },
       { h: "Pairing end fittings, shoring bars and floor lashing rings" },
       { p: "Use F-track spring-loaded fittings on F-track, E & Q-track snap-hook fittings on E or Q profiles, and recessed 2,000 kg lashing rings flush in timber or steel decks where forklift tines cross the floor. Finish cut steel track ends with black nylon 85mm or 132mm safety end caps so carton wrap and slings do not snag." },
       { links: [

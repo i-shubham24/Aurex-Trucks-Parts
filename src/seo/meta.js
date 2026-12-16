@@ -73,7 +73,7 @@ const DEFAULT_KEYWORDS =
 
 const ROUTE_KEYWORDS = [
   [/^\/$/, DEFAULT_KEYWORDS],
-  [/^\/shop\/tail-lifts$/, "Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lifts Australia, 1.5T tail lift, 2T aluminium tail lift, 3T steel tail lift, fleet truck parts supplier, truck parts campbellfield"],
+  [/^\/shop\/tail-lifts$/, "Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lifts Australia, tailgate lift suppliers, taillift, lorry tail lift, 1.5T tail lift, 2T aluminium tail lift, 3T steel tail lift, fleet truck parts supplier, truck parts campbellfield"],
   [/^\/shop\/trailer-parts/, "Trailer Parts & Accessories Online Australia, trailer parts online, buy online trailer parts in australia, Trailer Spare parts Australia, trailer parts Melbourne, truck body parts, truck hardware, cam locks, door seals, cargo tracks, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"],
   [/^\/shop\/accessories/, "truck accessories australia, trailer accessories australia, Australian Truck & Trailer Parts, heavy vehicle spare parts, commercial truck parts, truck body parts, FRP honeycomb panels, XPS insulated panels, truck toolboxes, truck parts melbourne, truck parts victoria"],
   [/^\/shop/, "truck parts online, trailer parts online, truck and trailer parts australia, buy truck parts online australia, Shop Heavy Vehicle Spares, truck and trailer parts online, commercial truck parts, truck parts supplier, fleet truck parts supplier"],
@@ -84,7 +84,7 @@ const ROUTE_KEYWORDS = [
 
 const META = [
   [/^\/$/, ["Truck & Trailer Parts Australia | Buy Online at Aurex", "Buy truck and trailer parts online at Aurex Australia. Explore hydraulic tail lifts, trailer hardware and truck accessories. Browse our range today!"]],
-  [/^\/shop\/tail-lifts$/, ["Hydraulic Tail Lifts Australia | Shop Online at Aurex", "Buy hydraulic truck tail lifts online at Aurex Australia. Explore aluminium and steel tail lifts in 1.5T, 2T and 3T capacities. Browse our range today!"]],
+  [/^\/shop\/tail-lifts$/, ["Hydraulic Tail Lifts Australia | Shop Online at Aurex", "Hydraulic truck tail lifts (tailgate lifts) in 1.5T, 2T and 3T, aluminium and steel, quoted to suit your truck. Supplied Australia-wide from Campbellfield VIC."]],
   [/^\/shop\/trailer-parts$/, ["Trailer Parts & Hardware Australia | Buy Online", "Shop truck and trailer parts including door locks, hinges, cargo tracks, seals and latches. Browse commercial hardware online at Aurex Australia."]],
   [/^\/shop\/accessories$/, ["Truck Body Accessories Australia | Shop Now", "Shop truck body and fleet accessories, including toolboxes, rubber buffers, wheel nut covers and composite panels at Aurex Truck Parts Australia."]],
   [/^\/shop(\/|$)/, ["Truck & Trailer Parts Online Australia | Buy Now", "Browse hydraulic tail lifts, trailer hardware and truck accessories in one place. Find commercial truck and trailer parts online at Aurex Australia."]],

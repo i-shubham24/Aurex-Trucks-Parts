@@ -259,7 +259,7 @@ export default function Shop({ preset, subPreset }) {
         {cat && !routeSub && <> / <span className="font-semibold text-ink">{cat.name}</span></>}
       </p>
       <h1 className="mt-1 text-3xl font-extrabold tracking-tight md:text-4xl">
-        {subEntry ? subEntry.title : routeSub || (cat ? cat.name : "Shop All Products")}
+        {subEntry ? subEntry.title : routeSub || (cat ? (CATEGORY_CONTENT[cat.slug]?.h1 || cat.name) : "Shop All Products")}
       </h1>
       <p className="mt-1 max-w-2xl text-sm text-steel">
         {subEntry ? subEntry.intro : cat ? cat.blurb : `All commercial lines across tail lifts, trailer parts and accessories.`}

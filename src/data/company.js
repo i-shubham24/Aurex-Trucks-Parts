@@ -18,6 +18,15 @@ export const COMPANY = {
   promise: "Shipped Australia-wide from Campbellfield VIC, with live freight rates at checkout.",
 };
 
+// Contact page local section (also written into the prerendered /contact HTML). Facts only, no response times.
+export const CONTACT_LOCAL = {
+  heading: "Truck parts in Campbellfield, Melbourne",
+  paragraphs: [
+  `Our trade counter at ${COMPANY.address} stocks truck body hardware, trailer parts, accessories and hydraulic tail lifts. Workshops, fleets and body builders in Melbourne's north can order online and choose Click and Collect, or visit the counter Monday to Friday, 9am to 5pm.`,
+  `Not sure which part you need? Call ${COMPANY.phone} or send the part number, photos and measurements, and we will match it. Orders outside Victoria are sent Australia-wide by road freight, with freight quoted live at checkout.`,
+  ],
+};
+
 // Homepage FAQ (also its FAQPage schema). Client's counter questions, Dec 2026.
 // No delivery times, discounts or response-time promises here.
 export const FAQS = [

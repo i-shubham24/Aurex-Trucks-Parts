@@ -8,6 +8,7 @@ import { useAuth } from "../store/auth";
 import { useNotification } from "../store/notification";
 import ThemeSelect from "../components/ThemeSelect";
 import { trackEnquiry } from "../utils/tracking";
+import { CONTACT_LOCAL } from "../data/company";
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
@@ -96,7 +97,7 @@ export default function Contact() {
       <section className="mx-auto max-w-7xl px-4 pt-6">
         <p className="text-[12px] text-faint"><Link to="/" className="hover:text-navy hover:underline">Home</Link> / <span className="font-semibold text-ink">Contact</span></p>
         <h1 className="mt-2 text-4xl font-extrabold tracking-tight md:text-5xl">Get It Sorted in One Call.</h1>
-        <p className="mt-2 max-w-xl text-[15px] text-steel">Send your VIN, photos and measurements for an exact price within 4 business hours.</p>
+        <p className="mt-2 max-w-xl text-[15px] text-steel">Send your VIN, photos and measurements and we will price the exact part.</p>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <a href={COMPANY.phoneHref} className="group rounded-md border border-line bg-white p-5 transition-colors hover:border-gold">
@@ -128,6 +129,13 @@ export default function Contact() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-6 max-w-3xl">
+          <h2 className="text-xl font-extrabold text-ink">{CONTACT_LOCAL.heading}</h2>
+          {CONTACT_LOCAL.paragraphs.map((p) => (
+            <p key={p.slice(0, 24)} className="mt-2 text-sm leading-6 text-steel">{p}</p>
+          ))}
         </div>
       </section>
 

@@ -19,7 +19,7 @@ import { normalizeProduct } from "../src/api/normalizers/product.normalizer.js";
 import { normalizeCategory } from "../src/api/normalizers/category.normalizer.js";
 import { GUIDE_COVER, productImage } from "../src/data/images.js";
 import { NEWS } from "../src/data/content.js";
-import { COMPANY, FAQS } from "../src/data/company.js";
+import { COMPANY, CONTACT_LOCAL, FAQS } from "../src/data/company.js";
 import { formatAUD } from "../src/data/products.js";
 import { CATEGORY_CONTENT, CATEGORY_NAMES, HOME_CONTENT, SUB_CONTENT, subSlug } from "../src/data/seoContent.js";
 import { GUIDES, guideFor } from "../src/data/guides.js";
@@ -309,6 +309,9 @@ export async function prerender(outDir) {
         + (HOME_CONTENT.subsections || []).map((sub) => `<h3>${esc(sub.title)}</h3><p>${esc(sub.content)}</p>`).join("")
         + `<h2>Melbourne Trade Counter &amp; Local Pickup</h2><p>Visit our trade counter and warehouse at 77 Capital Link Drive, Campbellfield VIC 3061 (Melbourne Northern Transport Corridor). Open Monday – Friday: 9:00 AM – 5:00 PM AEST. Phone: +61 414 730 467. Free Click &amp; Collect available for transport fleets and mechanics.</p>`;
     }
+    if (pathname === "/contact") {
+      extra = `<h2>${esc(CONTACT_LOCAL.heading)}</h2>` + CONTACT_LOCAL.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
+    }
     await write(outDir, pathname, pageHtml(template, pathname, {
       body: frame(categories, `<h1>${esc(title.split(" | ")[0])}</h1><p>${esc(desc)}</p>${extra}`),
     }));
@@ -371,7 +374,7 @@ export async function prerender(outDir) {
       const catItems = products.filter((p) => p.categorySlug === c.slug);
       const typeLinks = Object.entries(SUB_CONTENT).filter(([k]) => k.startsWith(`${c.slug}/`) && liveTypes.has(`/shop/${k}`)).map(([k, e]) => [e.name, `/shop/${k}`]);
       const main = crumbs([["Home", "/"], ["Shop", "/shop"], [c.name]])
-        + `<h1>${esc(c.name)}</h1>` + (c.blurb ? `<p>${esc(c.blurb)}</p>` : "")
+        + `<h1>${esc(CATEGORY_CONTENT[c.slug]?.h1 || c.name)}</h1>` + (c.blurb ? `<p>${esc(c.blurb)}</p>` : "")
         + `<ul>${catItems.map((p) => `<li>${productLink(p)}</li>`).join("")}</ul>`
         + shelfHtml(CATEGORY_CONTENT[c.slug]?.heading || c.name, CATEGORY_CONTENT[c.slug], typeLinks);
       await write(outDir, pathname, pageHtml(template, pathname, { body: frame(categories, main), items: catItems }));

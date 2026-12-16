@@ -564,7 +564,7 @@ export const PRODUCT_SEO = {
     "keywords": "Heavy Duty Tipper Hinge with Gudgeon (Without Hole), ATP-TP-74, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-75": {
-    "metaTitle": "Heavy Duty Over-Centre Latch Fastener | Buy Now",
+    "metaTitle": "Industrial Over Centre Latch, Heavy Duty | Aurex",
     "metaDescription": "Buy a 225x45mm forged zinc-plated adjustable over-centre toggle draw latch with padlock catch for ute trays and tipper gates. Shop Aurex Australia.",
     "keywords": "Over Centre Latch Fastener - Heavy Duty, ATP-TP-75, Latches, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
