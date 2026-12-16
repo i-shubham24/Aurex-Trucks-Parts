@@ -110,6 +110,17 @@ export default function Checkout() {
   });
   const idemKeyRef = useRef(null);
   const itemsFingerprint = lines.map((l) => `${l.sku}:${l.qty}`).join("|");
+  // Live freight is quoted for the cart as it settles, not on every +/- click: each quote is a
+  // Transdirect call, and a stream of them leaves freight flicking back to "pending".
+  const [quoteItems, setQuoteItems] = useState(() => ({ key: itemsFingerprint, items: lines.map((l) => ({ sku: l.sku, quantity: l.qty })) }));
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setQuoteItems({ key: itemsFingerprint, items: lines.map((l) => ({ sku: l.sku, quantity: l.qty })) });
+    }, 500);
+    return () => clearTimeout(t);
+    // itemsFingerprint carries every change to lines that matters for the quote
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [itemsFingerprint]);
 
   // Debounce delivery destination changes before quoting live Transdirect rates
   useEffect(() => {
@@ -242,10 +253,10 @@ export default function Checkout() {
     /^\d{4}$/.test(debouncedDest.postcode) &&
     debouncedDest.suburb.trim().length >= 2;
 
-  const { data: liveFreight, isFetching: freightFetching } = useQuery({
+  const { data: liveFreight, isFetching: freightQuoteFetching } = useQuery({
     queryKey: [
       "checkout-shipping-quotes",
-      itemsFingerprint,
+      quoteItems.key,
       debouncedDest.postcode,
       debouncedDest.suburb.trim().toUpperCase(),
       debouncedDest.state,
@@ -253,7 +264,7 @@ export default function Checkout() {
     ],
     queryFn: () =>
       api.post("/shipping/quotes", {
-        items: lines.map((l) => ({ sku: l.sku, quantity: l.qty })),
+        items: quoteItems.items,
         receiver: {
           address: form.address || "1 Main Street",
           suburb: debouncedDest.suburb.trim(),
@@ -268,6 +279,9 @@ export default function Checkout() {
     retry: 1,
   });
 
+  // Also "calculating" while the cart has changed but its new quote has not been asked for yet:
+  // the quote on screen is for the old quantities, so it must not be shown or paid as current.
+  const freightFetching = freightQuoteFetching || (canQuoteLive && quoteItems.key !== itemsFingerprint);
   const liveTiers = liveFreight?.tiers || liveFreight?.data?.tiers || null;
   const destLabel = canQuoteLive ? `${debouncedDest.suburb.trim().toUpperCase()} ${debouncedDest.state} ${debouncedDest.postcode}` : "";
   // Live quotes came back but no courier beats Standard on speed, so there is no Express tier.
