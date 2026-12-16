@@ -18,10 +18,15 @@ export const COMPANY = {
   promise: "Shipped Australia-wide from Campbellfield VIC, with live freight rates at checkout.",
 };
 
+// Homepage FAQ (also its FAQPage schema). Client's counter questions, Dec 2026.
+// No delivery times, discounts or response-time promises here.
 export const FAQS = [
+  { q: "Can I pick up my order?", a: `Yes. Choose Click and Collect at checkout and collect from ${COMPANY.address}, Monday to Friday, 9am to 5pm. There is no freight charge, and you can pay at the counter when you collect.` },
+  { q: "Can I come and see a product before I buy?", a: `Yes. Visit our Campbellfield counter Monday to Friday, 9am to 5pm. Call ${COMPANY.phone} first so we can have the part ready for you to look at, especially for tail lifts and large items.` },
+  { q: "Do you deliver Australia-wide?", a: "Yes. We ship nationwide from Campbellfield VIC. Freight is quoted live at checkout by Australian couriers, based on the weight, size and destination postcode, and the courier's estimated transit time is shown before you pay. Very large or heavy items may need a separate freight quote." },
+  { q: "Can I buy in bulk?", a: "Yes. Add the quantity you need in the cart, or contact us for a quote on larger quantities and fleet orders. Approved trade and fleet accounts can also buy on 30-day terms." },
+  { q: "I need a part similar to one you sell. Can you help?", a: "Yes. Send us the part number, photos and measurements through the Contact page, or call us, and we will check whether we can supply it or an equivalent." },
+  { q: "Are your tail lifts approved for use in Australia?", a: "Yes. Our tail lifts are Australian approved to AS/NZS 1418.8." },
+  { q: "What if I need a tail lift for different requirements?", a: "We can help. Send a tail lift enquiry with your requirements: truck and body type, chassis, platform size, lifting capacity and voltage. Tail lifts are matched to each truck, so we quote them to suit." },
   { q: "How do I pick the right tail lift capacity?", a: "Tell us your body type, pallet weight and lift height. Most rigids suit 2T. Heavy pallet work suits 3T steel. Vans suit 1.5T aluminium. We confirm voltage and platform size before you order." },
-  { q: "Why are tail lifts enquiry only?", a: "Tail lifts require custom fitment matching for your chassis, platform dimensions, voltage and mounting brackets. Submit an enquiry for an exact quote within 4 business hours." },
-  { q: "How fast is freight?", a: "Freight is quoted live at checkout from Australian couriers, based on weight, dimensions and destination postcode, and the estimated transit time from the courier is shown before you pay. Click and Collect from Campbellfield is free, Monday to Friday." },
-  { q: "Do you offer trade pricing?", a: "Yes. ABN workshops and fleet accounts save up to 5 to 10% with priority quotes and 30 day terms. Volume breaks apply over 5 units." },
-  { q: "Are parts ADR compliant?", a: "Our range is selected for Australian bodies and tested to suit ADR requirements." },
 ];
