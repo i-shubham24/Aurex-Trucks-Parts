@@ -26,22 +26,50 @@ const readCart = () => {
   }
 };
 
+// Cart actions get a line's SKU or its id; the server sync works by SKU.
+const skuFor = (lines, skuOrItemId) => {
+  const line = lines.find(
+    (l) => l.sku === String(skuOrItemId).toUpperCase() || l.itemId === skuOrItemId || l.id === skuOrItemId
+  );
+  return line?.sku || String(skuOrItemId).toUpperCase();
+};
+
 export function CartProvider({ children }) {
-  const [lines, setLines] = useState(readCart);
+  const [lines, setLinesState] = useState(readCart);
   const [serverCart, setServerCart] = useState(null);
   const [isSyncing, setIsSyncing] = useState(false);
   const [open, setOpen] = useState(false);
   const [compare, setCompare] = useState([]);
   const { notify } = useNotification();
   const { user } = useAuth();
+  const linesRef = useRef(lines);
+  // Keeps linesRef in step with every update, so the server sync always diffs the newest lines.
+  const setLines = useCallback((next) => {
+    setLinesState((prev) => {
+      const value = typeof next === "function" ? next(prev) : next;
+      linesRef.current = value;
+      return value;
+    });
+  }, []);
   const userId = user ? user.id || user._id || user.email || "user" : null;
   const syncedForRef = useRef(null);
-  const linesRef = useRef(lines);
   const compareRef = useRef(compare);
+  // Signed-in carts: every click changes `lines` at once; the server is told afterwards.
+  // serverLinesRef = the cart as the server last reported it, dirtyRef = SKUs changed locally
+  // since then. A short pause after the last click sends one request per changed SKU, one at
+  // a time, with its final quantity; server replies only replace `lines` once nothing newer
+  // is waiting, so a slow reply can't bring back an item the customer has since removed.
+  const serverLinesRef = useRef(null);
+  const dirtyRef = useRef(new Set());
+  const flushTimerRef = useRef(null);
+  const flushingRef = useRef(false);
+  const userRef = useRef(user);
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
 
   // Sync lines to localStorage so private/offline mode and refresh don't drop items
   useEffect(() => {
-    linesRef.current = lines;
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(lines));
     } catch {
@@ -65,6 +93,10 @@ export function CartProvider({ children }) {
         } catch { /* private mode */ }
       }
       syncedForRef.current = null;
+      clearTimeout(flushTimerRef.current);
+      flushTimerRef.current = null;
+      dirtyRef.current.clear();
+      serverLinesRef.current = null;
       setServerCart(null);
       return;
     }
@@ -102,8 +134,9 @@ export function CartProvider({ children }) {
         }
 
         if (remote && Array.isArray(remote.lines)) {
+          serverLinesRef.current = remote.lines;
           setServerCart(remote);
-          setLines(remote.lines);
+          if (dirtyRef.current.size === 0) setLines(remote.lines);
         }
       } catch (err) {
         if (err?.status !== 401) {
@@ -115,7 +148,83 @@ export function CartProvider({ children }) {
     };
 
     syncUserCart();
-  }, [userId]);
+  }, [userId, setLines]);
+
+  // Send the signed-in customer's pending cart changes to the server (see serverLinesRef).
+  const flush = useCallback(async () => {
+    if (flushingRef.current || !userRef.current) return;
+    flushingRef.current = true;
+    setIsSyncing(true);
+    let failure = null;
+    try {
+      // Diffs need the server's copy: without it an "add" could double a line already saved there.
+      if (!serverLinesRef.current) {
+        const remote = await getCartApi();
+        serverLinesRef.current = Array.isArray(remote?.lines) ? remote.lines : [];
+      }
+      while (dirtyRef.current.size > 0 && userRef.current) {
+        const skus = [...dirtyRef.current];
+        dirtyRef.current.clear();
+        for (const sku of skus) {
+          const local = linesRef.current.find((l) => l.sku === sku);
+          const server = (serverLinesRef.current || []).find((l) => l.sku === sku);
+          const want = local ? local.qty : 0;
+          const have = server ? server.qty : 0;
+          if (want === have) continue;
+          try {
+            const res =
+              want === 0
+                ? await removeFromCartApi(server.itemId || sku)
+                : !server
+                ? await addToCartApi({ productId: local.productId || sku, sku, quantity: want, selectedFitment: local.selectedFitment || null })
+                : await updateCartItemApi(server.itemId || sku, want);
+            if (res && Array.isArray(res.lines)) {
+              serverLinesRef.current = res.lines;
+              setServerCart(res);
+            }
+          } catch (err) {
+            failure = failure || err;
+          }
+        }
+      }
+      if (failure) {
+        // Show what the server really holds (e.g. capped by stock) instead of guessing.
+        try {
+          const remote = await getCartApi();
+          if (remote && Array.isArray(remote.lines)) {
+            serverLinesRef.current = remote.lines;
+            setServerCart(remote);
+          }
+        } catch { /* keep the last known server cart */ }
+        notify.error({
+          kicker: "CART NOTIFICATION",
+          title: "Could not update your cart",
+          message: failure.message || "Please try again.",
+        });
+      }
+      // Nothing newer waiting: take the server's copy (current prices, stock limits).
+      if (userRef.current && dirtyRef.current.size === 0 && !flushTimerRef.current && serverLinesRef.current) {
+        setLines(serverLinesRef.current);
+      }
+    } finally {
+      flushingRef.current = false;
+      setIsSyncing(false);
+      // Changes made while the last request was in flight go out now.
+      if (dirtyRef.current.size > 0 && !flushTimerRef.current) flush();
+    }
+  }, [notify, setLines]);
+
+  const queueSync = useCallback((sku) => {
+    if (!userRef.current || !sku) return;
+    dirtyRef.current.add(sku);
+    clearTimeout(flushTimerRef.current);
+    flushTimerRef.current = setTimeout(() => {
+      flushTimerRef.current = null;
+      flush();
+    }, 300);
+  }, [flush]);
+
+  useEffect(() => () => clearTimeout(flushTimerRef.current), []);
 
   // Add to cart: If guest, stays strictly local in localStorage. If logged in, syncs to backend API.
   const add = useCallback(async (product, qty = 1, selectedFitment = null) => {
@@ -139,8 +248,6 @@ export function CartProvider({ children }) {
       });
       return;
     }
-
-    const previousLines = [...linesRef.current];
 
     // Local state update
     setLines((prev) => {
@@ -168,6 +275,7 @@ export function CartProvider({ children }) {
           weightKg,
           lengthCm,
           shippingClass,
+          selectedFitment,
           image:
             product.imageUrl ||
             product.image ||
@@ -183,41 +291,13 @@ export function CartProvider({ children }) {
     // Notify immediately
     notify.cart(product, qty, () => setOpen(true));
 
-    // Without login, cart stays 100% local!
-    if (!user) {
-      return;
-    }
+    // Signed in: the server is updated in the background.
+    queueSync(sku);
+  }, [notify, queueSync, setLines]);
 
-    // If logged in, dispatch to user's cart API
-    try {
-      setIsSyncing(true);
-      const res = await addToCartApi({
-        productId: product._id || product.id,
-        sku,
-        quantity: qty,
-        selectedFitment,
-      });
-
-      if (res && Array.isArray(res.lines)) {
-        setServerCart(res);
-        setLines(res.lines);
-      }
-    } catch (err) {
-      console.error("[cart] addToCartApi error:", err);
-      setLines(previousLines);
-      notify.error({
-        kicker: "CART NOTIFICATION",
-        title: "Could not add to cart",
-        message: err.message || "Failed to add item to your cart.",
-      });
-    } finally {
-      setIsSyncing(false);
-    }
-  }, [user, notify]);
-
-  // Set quantity: local for guests, API for logged-in users
-  const setQty = useCallback(async (skuOrItemId, qty) => {
-    const previousLines = [...linesRef.current];
+  // Set quantity: instant on screen; signed-in carts sync to the server in the background
+  const setQty = useCallback((skuOrItemId, qty) => {
+    const sku = skuFor(linesRef.current, skuOrItemId);
     const targetSku = String(skuOrItemId).toUpperCase();
 
     setLines((prev) => {
@@ -232,60 +312,27 @@ export function CartProvider({ children }) {
       });
     });
 
-    // Without login, stay local
-    if (!user) {
-      return;
-    }
+    queueSync(sku);
+  }, [queueSync, setLines]);
 
-    try {
-      setIsSyncing(true);
-      const res = await updateCartItemApi(skuOrItemId, qty);
-      if (res && Array.isArray(res.lines)) {
-        setServerCart(res);
-        setLines(res.lines);
-      }
-    } catch (err) {
-      console.error("[cart] updateCartItemApi error:", err);
-      setLines(previousLines);
-      notify.error({
-        title: "Could not update quantity",
-        message: err.message || "Warehouse stock check failed.",
-      });
-    } finally {
-      setIsSyncing(false);
-    }
-  }, [user, notify]);
-
-  // Remove item: local for guests, API for logged-in users
-  const remove = useCallback(async (skuOrItemId) => {
-    const previousLines = [...linesRef.current];
+  // Remove item: instant on screen; signed-in carts sync to the server in the background
+  const remove = useCallback((skuOrItemId) => {
+    const sku = skuFor(linesRef.current, skuOrItemId);
     const targetSku = String(skuOrItemId).toUpperCase();
 
     setLines((prev) =>
       prev.filter((l) => l.sku !== targetSku && l.itemId !== skuOrItemId && l.id !== skuOrItemId)
     );
 
-    if (!user) {
-      return;
-    }
-
-    try {
-      setIsSyncing(true);
-      const res = await removeFromCartApi(skuOrItemId);
-      if (res && Array.isArray(res.lines)) {
-        setServerCart(res);
-        setLines(res.lines);
-      }
-    } catch (err) {
-      console.error("[cart] removeFromCartApi error:", err);
-      setLines(previousLines);
-    } finally {
-      setIsSyncing(false);
-    }
-  }, [user]);
+    queueSync(sku);
+  }, [queueSync, setLines]);
 
   // Clear cart: local for guests, API for logged-in users
   const clear = useCallback(async () => {
+    clearTimeout(flushTimerRef.current);
+    flushTimerRef.current = null;
+    dirtyRef.current.clear();
+    serverLinesRef.current = [];
     setLines([]);
     setServerCart(null);
     try {
@@ -301,7 +348,7 @@ export function CartProvider({ children }) {
     } catch (err) {
       console.error("[cart] clearCartApi error:", err);
     }
-  }, [user]);
+  }, [user, setLines]);
 
   // Compare functions preserved
   const toggleCompare = useCallback((sku) => {
@@ -325,21 +372,10 @@ export function CartProvider({ children }) {
 
   const clearCompare = useCallback(() => setCompare([]), []);
 
-  const total = useMemo(
-    () =>
-      user && serverCart?.total != null
-        ? serverCart.total
-        : lines.reduce((s, l) => s + (l.price || 0) * (l.qty || 1), 0),
-    [user, serverCart, lines]
-  );
-
-  const count = useMemo(
-    () =>
-      user && serverCart?.count != null
-        ? serverCart.count
-        : lines.reduce((s, l) => s + (l.qty || 1), 0),
-    [user, serverCart, lines]
-  );
+  // Always from the lines on screen, so the subtotal and badge move with every click.
+  // (The server's subtotal is the same sum of price x quantity.)
+  const total = useMemo(() => lines.reduce((s, l) => s + (l.price || 0) * (l.qty || 1), 0), [lines]);
+  const count = useMemo(() => lines.reduce((s, l) => s + (l.qty || 1), 0), [lines]);
 
   const actions = useMemo(
     () => ({ add, setQty, remove, clear, setOpen, toggleCompare, clearCompare }),
