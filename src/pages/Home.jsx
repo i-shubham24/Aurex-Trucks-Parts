@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { HOME_CONTENT } from "../data/seoContent";
+import { HOME_CONTENT } from "../data/homeContent";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, BadgeCheck, ChevronLeft, ChevronRight, ClipboardCheck, Headset, Phone, Truck } from "lucide-react";
 import { formatAUD } from "../data/products";

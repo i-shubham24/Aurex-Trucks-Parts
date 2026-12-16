@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ClipboardCheck, MapPin, Phone, Truck } from "lucide-react";
 import { useCompany, useSite } from "../store/site";
 import { formatAUD } from "../data/products";
-import { HOME_CONTENT } from "../data/seoContent";
+import { HOME_CONTENT } from "../data/homeContent";
 
 import { PHOTO } from "../data/images";
 import { useCategories } from "../hooks/api/useCategories";
