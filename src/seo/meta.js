@@ -322,36 +322,12 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
             "applicableCountry": "AU",
             "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
             "merchantReturnDays": 30,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn"
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-              "@type": "MonetaryAmount",
-              "value": "18.00",
-              "currency": "AUD"
-            },
-            "shippingDestination": {
-              "@type": "DefinedRegion",
-              "addressCountry": "AU"
-            },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 0,
-                "maxValue": 1,
-                "unitCode": "DAY"
-              },
-              "transitTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 1,
-                "maxValue": 3,
-                "unitCode": "DAY"
-              }
-            }
+            "returnMethod": ["https://schema.org/ReturnByMail", "https://schema.org/ReturnInStore"],
+            // Policies page: change-of-mind return freight is at the customer's cost.
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
           }
+          // No shippingDetails: freight is a live Transdirect quote per postcode, so there is
+          // no fixed rate or delivery time to declare, and a guessed one shows in Google results.
         };
       }
       trail = [["Home", "/"], ["Shop", "/shop"]];
