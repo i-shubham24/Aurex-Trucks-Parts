@@ -2,8 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
-  AlertCircle,
-  Building2,
   CheckCircle2,
   Clock,
   CreditCard,
@@ -16,7 +14,9 @@ import {
   Plus,
   ShieldCheck,
   Sparkles,
+  Store,
   Tag,
+  Trash2,
   Truck,
   Wallet,
 } from "lucide-react";
@@ -30,9 +30,22 @@ import { useNotification } from "../store/notification";
 import { api, API_ON } from "../lib/api";
 import { apiClient } from "../api/client";
 import ThemeSelect from "../components/ThemeSelect";
+import SuggestField from "../components/checkout/SuggestField";
 import { calculateOrderTotals, tradeDiscountFor } from "../utils/pricing";
+import {
+  AU_STATES,
+  editDistance,
+  lookupLocalities,
+  newPlacesSession,
+  normSuburb,
+  searchLocalities,
+  stateForPostcode,
+  streetAddressDetails,
+  streetLookupOn,
+  suggestStreetAddresses,
+  titleCase,
+} from "../utils/auAddress";
 
-const STATES = ["VIC", "NSW", "QLD", "SA", "WA", "TAS", "NT", "ACT"];
 const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const pcRx = /^\d{4}$/;
 
@@ -72,6 +85,62 @@ const normalisePhone = (v) => {
   return intl ? `0${intl[1]}` : d;
 };
 
+// One place for the field rules, so a field turns red on submit and clears the moment it is fixed.
+const validateCheckout = (f, ship, { deliveryBlocked = false, addrMismatch = false, deliveryPriced = true } = {}) => {
+  const errs = {};
+  if (!f.name.trim()) errs.name = "Enter your full name";
+  if (!f.email.trim()) errs.email = "Enter your email for the receipt and tracking";
+  else if (!emailRx.test(f.email.trim())) errs.email = "Enter a valid email address";
+  if (!f.phone.trim()) errs.phone = "Enter a phone number for freight updates";
+  else if (!validatePhone(f.phone)) errs.phone = "Enter a valid phone number, e.g. 0412 345 678";
+  if (ship !== PICKUP) {
+    if (!f.address.trim()) errs.address = "Enter the street address for delivery";
+    if (!f.suburb.trim()) errs.suburb = "Enter the suburb";
+    else if (addrMismatch) errs.suburb = "Pick the correct suburb from the suggestions below";
+    if (!pcRx.test(f.postcode)) errs.postcode = "Enter a 4-digit postcode";
+    else if (deliveryBlocked) errs.postcode = "No live courier price for this suburb & postcode";
+    else if (!deliveryPriced && !errs.suburb) errs.postcode = "Wait for the live delivery price to load";
+  }
+  return errs;
+};
+
+function Field({ label, required, optional, error, hint, className = "", children }) {
+  return (
+    <div className={className}>
+      <span className="mb-1.5 block text-[13px] font-bold text-ink">
+        {label}
+        {required && <span className="ml-0.5 text-red-600">*</span>}
+        {optional && <span className="ml-1 text-[12px] font-medium text-faint">(optional)</span>}
+      </span>
+      {children}
+      {error ? (
+        <p className="mt-1 text-xs font-semibold text-red-600" role="alert">
+          {error}
+        </p>
+      ) : hint ? (
+        <p className="mt-1 text-[11px] text-faint">{hint}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function StepCard({ n, title, aside, children }) {
+  return (
+    <section className="rounded-xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(0,32,73,0.04)] sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+        <h2 className="flex items-center gap-3 text-lg font-extrabold text-ink">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-navy text-[13px] font-extrabold text-white">
+            {n}
+          </span>
+          {title}
+        </h2>
+        {aside}
+      </div>
+      <div className="pt-5">{children}</div>
+    </section>
+  );
+}
+
 export default function Checkout() {
   const { lines, clear, setQty, remove } = useCart();
   const { user, openAuthModal, updateProfile, placeOrder } = useAuth();
@@ -92,11 +161,14 @@ export default function Checkout() {
     notes: "",
     hasForkliftOnSite: false,
   });
-  const [ship, setShip] = useState("Standard road");
+  // Free Click & Collect until the customer gives an address; delivery prices appear once it is filled.
+  const [ship, setShip] = useState(PICKUP);
+  const shipChosenRef = useRef(false);
   const [pay, setPay] = useState("Card");
   const [placing, setPlacing] = useState(false);
   const [err, setErr] = useState("");
   const [fieldErrs, setFieldErrs] = useState({});
+  const [submitted, setSubmitted] = useState(false);
   const [isEditingAddress, setIsEditingAddress] = useState(false);
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -108,6 +180,7 @@ export default function Checkout() {
     postcode: "",
     hasForklift: false,
   });
+  const placesSessionRef = useRef(newPlacesSession());
   const idemKeyRef = useRef(null);
   const itemsFingerprint = lines.map((l) => `${l.sku}:${l.qty}`).join("|");
   // Live freight is quoted for the cart as it settles, not on every +/- click: each quote is a
@@ -140,7 +213,61 @@ export default function Checkout() {
     idemKeyRef.current = null;
   }, [itemsFingerprint, ship, pay, appliedCoupon?.code, debouncedDest.postcode, debouncedDest.suburb, debouncedDest.state, debouncedDest.hasForklift]);
 
-  const set = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
+  const update = (k, v) => setForm((prev) => ({ ...prev, [k]: v }));
+  const set = (k) => (e) => update(k, e.target.value);
+
+  const chooseShip = (id) => {
+    shipChosenRef.current = true;
+    setShip(id);
+  };
+
+  // Postcode decides the state (a VIC default left on an SA postcode got the wrong couriers and prices).
+  const setPostcode = (raw) => {
+    const pc = digits(raw).slice(0, 4);
+    const st = stateForPostcode(pc);
+    setForm((prev) => ({ ...prev, postcode: pc, ...(st ? { state: st } : {}) }));
+    setAddrFix(null);
+  };
+
+  const pickLocality = (loc) => {
+    setForm((prev) => ({ ...prev, suburb: titleCase(loc.suburb), state: loc.state, postcode: loc.postcode }));
+    setAddrFix(null);
+  };
+
+  const loadLocalities = async (q) =>
+    (await searchLocalities(q)).map((l) => ({
+      key: `${l.suburb}|${l.state}|${l.postcode}`,
+      main: titleCase(l.suburb),
+      secondary: `${l.state} ${l.postcode}`,
+      value: l,
+    }));
+
+  const loadStreets = async (q) =>
+    (await suggestStreetAddresses(q, placesSessionRef.current)).map((s) => ({
+      key: s.placeId,
+      main: s.main,
+      secondary: s.secondary,
+      value: s,
+    }));
+
+  const pickStreet = async (s) => {
+    update("address", s.main);
+    const session = placesSessionRef.current;
+    placesSessionRef.current = newPlacesSession();
+    try {
+      const a = await streetAddressDetails(s.placeId, session);
+      if (!a || (a.country && a.country !== "AU")) return;
+      setForm((prev) => ({
+        ...prev,
+        address: a.hasStreetNumber && a.street ? a.street : s.main,
+        suburb: a.suburb || prev.suburb,
+        state: AU_STATES.some((x) => x.value === a.state) ? a.state : prev.state,
+        postcode: pcRx.test(a.postcode) ? a.postcode : prev.postcode,
+      }));
+    } catch {
+      /* keep what the customer picked; they can finish the suburb by hand */
+    }
+  };
 
   // Handle returning from Stripe if user canceled payment
   useEffect(() => {
@@ -194,7 +321,9 @@ export default function Checkout() {
     const profileAddr = user.shippingAddress || user.address;
     const candidate = defaultFromApi || profileAddr;
 
-    if (candidate && (candidate.addressLine1 || candidate.address || candidate.streetAddress)) {
+    // A past Click & Collect order saved the depot as the "address": that is not the customer's.
+    const line1 = candidate?.addressLine1 || candidate?.address || candidate?.streetAddress || "";
+    if (candidate && line1 && !/^click and collect$/i.test(line1.trim())) {
       return {
         name:
           candidate.fullName ||
@@ -204,7 +333,7 @@ export default function Checkout() {
         phone: candidate.phone || user.phone || "",
         email: candidate.email || user.email || "",
         company: candidate.companyName || user.companyName || "",
-        address: candidate.addressLine1 || candidate.address || candidate.streetAddress || "",
+        address: line1,
         suburb: candidate.suburbOrCity || candidate.suburb || "",
         state: candidate.state || "VIC",
         postcode: candidate.postalCode || candidate.postcode || "",
@@ -247,13 +376,93 @@ export default function Checkout() {
   });
   const cardEnabled = Boolean(payConfig?.card?.enabled);
 
-  const canQuoteLive =
-    API_ON &&
-    lines.length > 0 &&
-    /^\d{4}$/.test(debouncedDest.postcode) &&
-    debouncedDest.suburb.trim().length >= 2;
+  // Check the suburb really is in that postcode (the courier's own list) before asking for prices:
+  // a misspelt suburb or wrong postcode gets no courier price at all.
+  const destPcValid = /^\d{4}$/.test(debouncedDest.postcode);
+  const destSuburb = normSuburb(debouncedDest.suburb);
+  const { data: pcLookup, isFetching: pcLookupFetching, isError: pcLookupError } = useQuery({
+    queryKey: ["localities", debouncedDest.postcode],
+    queryFn: () => lookupLocalities(debouncedDest.postcode),
+    enabled: API_ON && destPcValid,
+    staleTime: 24 * 60 * 60 * 1000,
+    retry: 1,
+  });
+  const pcList = pcLookup?.list || [];
+  const exactLocality = destSuburb ? pcList.find((l) => normSuburb(l.suburb) === destSuburb) : null;
+  // ok: suburb is in that postcode. unverified: the list could not be checked (an outage must not block orders).
+  const addrStatus =
+    !destPcValid || destSuburb.length < 2
+      ? "incomplete"
+      : pcLookupFetching && !pcLookup
+      ? "checking"
+      : pcLookupError || pcLookup?.ok === false
+      ? "unverified"
+      : exactLocality
+      ? "ok"
+      : "mismatch";
 
-  const { data: liveFreight, isFetching: freightQuoteFetching } = useQuery({
+  // For a mismatch, also look the typed name up across all postcodes ("Mickleham" typed with 3063).
+  const namePrefix = destSuburb.slice(0, 4).trim();
+  const { data: nameLookup } = useQuery({
+    queryKey: ["localities", namePrefix],
+    queryFn: () => lookupLocalities(namePrefix),
+    enabled: API_ON && addrStatus === "mismatch" && namePrefix.length >= 3,
+    staleTime: 24 * 60 * 60 * 1000,
+  });
+  const addrSuggestions = (() => {
+    if (addrStatus !== "mismatch") return [];
+    const seen = new Set();
+    const scored = [
+      ...pcList.map((l) => ({ ...l, d: editDistance(normSuburb(l.suburb), destSuburb) })),
+      ...(nameLookup?.list || []).map((l) => ({ ...l, d: editDistance(normSuburb(l.suburb), destSuburb) + 1 })),
+    ];
+    return scored
+      .filter((l) => {
+        const k = `${l.suburb}|${l.state}|${l.postcode}`;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      })
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 6);
+  })();
+
+  // A small typo with one clear match in that postcode is corrected for the customer ("Mickelham" -> "Mickleham").
+  const [addrFix, setAddrFix] = useState(null);
+  useEffect(() => {
+    if (addrStatus !== "mismatch" || !pcList.length) return;
+    const ranked = pcList
+      .map((l) => ({ l, d: editDistance(normSuburb(l.suburb), destSuburb) }))
+      .sort((a, b) => a.d - b.d);
+    const [best, next] = ranked;
+    const maxDistance = destSuburb.length >= 6 ? 2 : 1;
+    if (!best || best.d > maxDistance || (next && next.d === best.d)) return;
+    const typed = debouncedDest.suburb.trim();
+    setForm((prev) =>
+      normSuburb(prev.suburb) === destSuburb && prev.postcode === debouncedDest.postcode
+        ? { ...prev, suburb: titleCase(best.l.suburb), state: best.l.state }
+        : prev
+    );
+    setAddrFix({ from: typed, to: `${titleCase(best.l.suburb)} ${best.l.state} ${best.l.postcode}` });
+    // pcList comes from pcLookup
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addrStatus, pcLookup, destSuburb, debouncedDest.postcode]);
+
+  // The courier list knows the state for a suburb + postcode: keep the State box in line with it.
+  useEffect(() => {
+    if (exactLocality && exactLocality.state !== form.state) {
+      setForm((prev) => ({ ...prev, state: exactLocality.state }));
+    }
+  }, [exactLocality, form.state]);
+
+  const canQuoteLive = API_ON && lines.length > 0 && (addrStatus === "ok" || addrStatus === "unverified");
+
+  const {
+    data: liveFreight,
+    isFetching: freightQuoteFetching,
+    isError: freightError,
+    refetch: refetchFreight,
+  } = useQuery({
     queryKey: [
       "checkout-shipping-quotes",
       quoteItems.key,
@@ -286,80 +495,76 @@ export default function Checkout() {
   const destLabel = canQuoteLive ? `${debouncedDest.suburb.trim().toUpperCase()} ${debouncedDest.state} ${debouncedDest.postcode}` : "";
   // Live quotes came back but no courier beats Standard on speed, so there is no Express tier.
   const expressUnavailable = Boolean(liveTiers?.standard) && !liveTiers?.express;
-  // Large/heavy carts can't fall back to the flat fee: without a live quote, only Click & Collect is offered.
-  const deliveryBlocked =
-    canQuoteLive &&
-    !freightFetching &&
-    Boolean(liveFreight) &&
-    !liveTiers &&
-    Boolean(liveFreight?.liveQuoteRequired ?? liveFreight?.data?.liveQuoteRequired);
+  // Delivery is only sold at a live courier price (no flat-fee fallback): if no courier prices this
+  // address, delivery shows as unavailable and the order can't be placed as delivery.
+  const deliveryBlocked = canQuoteLive && !freightFetching && (freightError || (Boolean(liveFreight) && !liveTiers));
+  const shipWeightKg = Number(liveFreight?.totalWeightKg ?? liveFreight?.data?.totalWeightKg) || 0;
 
-  // When delivery is blocked the customer's choice stays selected (switching to Click & Collect
-  // would hide the address fields they need to fix); placing the order is refused until they
-  // correct the address or pick Click & Collect themselves.
   useEffect(() => {
     if (!deliveryBlocked && expressUnavailable && ship === "Express priority") setShip("Standard road");
   }, [deliveryBlocked, expressUnavailable, ship]);
 
-  // Once the address gets a live quote (or the customer picks Click & Collect), drop the blocked-freight error.
+  // The customer filled an address and a live price came back: offer delivery as the choice,
+  // unless they already picked a method themselves.
   useEffect(() => {
-    if (deliveryBlocked && ship !== PICKUP) return;
-    setErr((e) => (e.startsWith("We couldn't get a live courier price") ? "" : e));
-    setFieldErrs((f) =>
-      f.postcode === "No live courier price for this suburb & postcode" ? { ...f, postcode: undefined } : f
-    );
-  }, [deliveryBlocked, ship]);
+    if (!shipChosenRef.current && ship === PICKUP && canQuoteLive && !freightFetching && liveTiers?.standard) {
+      setShip("Standard road");
+    }
+  }, [ship, canQuoteLive, freightFetching, liveTiers]);
 
-  const blockedDesc = `We couldn't get a live courier price for these large items to ${destLabel}. Check the suburb and postcode, choose Click & Collect, or contact us for a freight quote.`;
+  const blockedDesc = freightError
+    ? "We couldn't reach the courier system just now. Try again in a moment, or choose Click & Collect."
+    : `No courier could price delivery to ${destLabel}. Check the street address, suburb and postcode, choose Click & Collect, or contact us for a freight quote.`;
 
   const SHIP = [
     {
+      id: PICKUP,
+      name: "Click & Collect",
+      sub: "Campbellfield VIC",
+      price: 0,
+      courier: "",
+      service: "",
+      estimate: "Mon–Fri, 9am–5pm",
+      desc: "Pick up your order free from our Campbellfield warehouse.",
+    },
+    {
       id: "Standard road",
-      name: "Standard Road Freight",
+      name: "Standard Delivery",
+      sub: liveTiers?.standard ? courierLabel(liveTiers.standard.courier) : "Road freight",
       price: liveTiers?.standard?.price ?? null,
       courier: liveTiers?.standard?.courier || "",
       service: liveTiers?.standard?.service || "",
       blocked: deliveryBlocked,
-      estimate: deliveryBlocked
-        ? ""
-        : liveTiers?.standard?.estimate || (canQuoteLive ? "" : "Calculated by destination & size"),
+      estimate: deliveryBlocked ? "" : liveTiers?.standard?.estimate || "",
       desc: liveTiers?.standard
-        ? `Live rate via ${courierLabel(liveTiers.standard.courier)} to ${destLabel}.`
+        ? `Live courier rate to ${destLabel}.`
         : deliveryBlocked
         ? blockedDesc
-        : "Enter your suburb & 4-digit postcode above for live courier rates and delivery timing.",
+        : "Enter your suburb and postcode above for the live courier price.",
     },
     {
       id: "Express priority",
-      name: "Express Priority Freight",
+      name: "Express Delivery",
+      sub: liveTiers?.express ? courierLabel(liveTiers.express.courier) : "Fastest courier",
       price: liveTiers?.express?.price ?? null,
       courier: liveTiers?.express?.courier || "",
       service: liveTiers?.express?.service || "",
       unavailable: expressUnavailable && !deliveryBlocked,
       blocked: deliveryBlocked,
-      estimate: expressUnavailable || deliveryBlocked
-        ? ""
-        : liveTiers?.express?.estimate || (canQuoteLive ? "" : "Calculated by destination & size"),
+      estimate: expressUnavailable || deliveryBlocked ? "" : liveTiers?.express?.estimate || "",
       desc: liveTiers?.express
-        ? `Faster courier via ${courierLabel(liveTiers.express.courier)} to ${destLabel}.`
+        ? `Faster courier to ${destLabel}.`
         : deliveryBlocked
         ? blockedDesc
         : expressUnavailable
         ? `Not available to ${destLabel}: Standard is already the fastest courier for this order.`
-        : "Fastest available courier service calculated for your postcode and parcel dimensions.",
-    },
-    {
-      id: PICKUP,
-      name: "Click & Collect (Campbellfield VIC)",
-      price: 0,
-      courier: "",
-      service: "",
-      estimate: "Mon–Fri, 9am–5pm",
-      desc: "Free warehouse collection from 77 Capital Link Drive, Campbellfield VIC 3061.",
+        : "Enter your suburb and postcode above for the live courier price.",
     },
   ];
 
   const shipOpt = SHIP.find((s) => s.id === ship) || SHIP[0];
+  // Delivery options appear once there is an address to price them for (or the customer already chose one).
+  const showDelivery = canQuoteLive || ship !== PICKUP;
   // Heavy/bulky items require a live quote and never fall back to the small-parcel flat fee.
   const isHeavyCart =
     lines.some((l) => {
@@ -382,8 +587,20 @@ export default function Checkout() {
       const qty = Number(l.qty ?? l.quantity) || 1;
       return sum + unitKg * qty;
     }, 0) > 40;
-  const freightPendingQuote =
-    shipOpt.id !== PICKUP && shipOpt.price == null && (shipOpt.blocked || shipOpt.unavailable || isHeavyCart || !canQuoteLive);
+  const freightPendingQuote = shipOpt.id !== PICKUP && shipOpt.price == null;
+  const deliveryPriced = shipOpt.id === PICKUP || (shipOpt.price != null && !freightFetching && !shipOpt.blocked);
+  void isHeavyCart;
+
+  // After a submit attempt, re-check as the customer types: a fixed field clears straight away.
+  const checkState = { deliveryBlocked, addrMismatch: addrStatus === "mismatch", deliveryPriced };
+  useEffect(() => {
+    if (!submitted) return;
+    const errs = validateCheckout(form, ship, checkState);
+    setFieldErrs(errs);
+    if (Object.keys(errs).length === 0) setErr("");
+    // checkState is rebuilt every render from the three values below
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [submitted, form, ship, deliveryBlocked, addrStatus, deliveryPriced]);
   // Same rules as the server (trade discount, live Transdirect quote or fallback rate,
   // core deposits), so the total shown is the total charged.
   const tradeDiscountPercent = tradeDiscountFor(user);
@@ -526,62 +743,55 @@ export default function Checkout() {
 
   const payId = PAYMENTS.some((m) => m.id === pay && !m.disabled) ? pay : (cardEnabled ? "Card" : "Bank transfer");
   const input = (bad) =>
-    `w-full rounded-md border bg-white px-3.5 py-2.5 text-sm outline-none placeholder:text-faint transition ${
-      bad ? "border-red-500 bg-red-50/20 focus:border-red-600" : "border-line-dark focus:border-gold"
+    `h-11 w-full rounded-lg border bg-white px-3.5 text-sm text-ink outline-none placeholder:text-faint/80 transition focus:ring-2 ${
+      bad ? "border-red-500 bg-red-50/40 focus:border-red-600 focus:ring-red-200" : "border-line-dark focus:border-navy focus:ring-gold/30"
     }`;
 
   const place = async (e) => {
     e.preventDefault();
 
     const phone = normalisePhone(form.phone);
-    const errs = {};
-    if (!form.name.trim()) errs.name = "Full name is required";
-    if (!form.email.trim()) {
-      errs.email = "Email is required for receipt & tracking";
-    } else if (!emailRx.test(form.email.trim())) {
-      errs.email = "Please enter a valid email address";
-    }
-    if (!form.phone.trim()) {
-      errs.phone = "Phone number is required for dispatch & freight updates";
-    } else if (!validatePhone(form.phone)) {
-      errs.phone = "Enter a valid phone number, e.g. 0412 345 678 or +61 412 345 678";
-    }
-    if (ship !== PICKUP) {
-      if (!form.address.trim()) errs.address = "Street address is required";
-      if (!form.suburb.trim()) errs.suburb = "Suburb is required";
-      if (!pcRx.test(form.postcode)) errs.postcode = "4-digit Australian postcode required";
-      if (deliveryBlocked && !errs.postcode) errs.postcode = "No live courier price for this suburb & postcode";
-    }
+    const errs = validateCheckout(form, ship, checkState);
+    setSubmitted(true);
     setFieldErrs(errs);
-    if (deliveryBlocked && ship !== PICKUP && Object.keys(errs).length === 1 && errs.postcode) {
-      setErr(blockedDesc);
-      setIsEditingAddress(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
     if (Object.keys(errs).length) {
-      setErr("Please check the highlighted fields below and try again.");
+      const onlyBlocked = Object.keys(errs).length === 1 && deliveryBlocked && errs.postcode;
+      setErr(onlyBlocked ? blockedDesc : "Please check the highlighted fields below and try again.");
       setIsEditingAddress(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     setErr("");
 
+    // Click & Collect orders carry the depot, never an address the customer typed (the API reads
+    // `suburb`/`postcode` before `suburbOrCity`/`postalCode`, so both spellings are set).
     const details = {
       ...form,
       phone,
       companyName: form.company || undefined,
-      addressLine1: ship === PICKUP ? "Click and Collect" : form.address,
-      suburbOrCity: ship === PICKUP ? "Campbellfield" : form.suburb,
-      state: ship === PICKUP ? "VIC" : form.state,
-      postalCode: ship === PICKUP ? "3061" : form.postcode,
+      ...(ship === PICKUP
+        ? {
+            address: "Click and Collect",
+            addressLine1: "Click and Collect",
+            suburb: "Campbellfield",
+            suburbOrCity: "Campbellfield",
+            state: "VIC",
+            postcode: "3061",
+            postalCode: "3061",
+            hasForkliftOnSite: false,
+          }
+        : {
+            addressLine1: form.address,
+            suburbOrCity: form.suburb,
+            postalCode: form.postcode,
+          }),
     };
 
     if (placing) return;
     setPlacing(true);
 
-    // Save address to profile if logged in
-    if (user && updateProfile) {
+    // Save the customer's own address to their profile (not the depot, for Click & Collect)
+    if (user && updateProfile && ship !== PICKUP) {
       try {
         await updateProfile({
           address: { ...details },
@@ -662,7 +872,7 @@ export default function Checkout() {
     notify.success({
       kicker: "ORDER RECEIVED",
       title: "Order Placed Successfully!",
-      message: `Order #${order.id} for ${formatAUD(charged)}. Preparing for dispatch from Campbellfield VIC.`,
+      message: `Order #${order.id} for ${formatAUD(charged)}.`,
       icon: "order",
       action: { label: "Track Order", url: `/track?id=${order.id}` },
       duration: 5000,
@@ -673,397 +883,318 @@ export default function Checkout() {
     go(`/order-success/${order.id}`);
   };
 
+  const showAddressCard = savedAddress && !isEditingAddress;
+  const itemCount = lines.reduce((s, l) => s + l.qty, 0);
+  const freightCell =
+    shipOpt.id === PICKUP
+      ? "FREE"
+      : shipOpt.unavailable || shipOpt.blocked
+      ? "Unavailable"
+      : freightFetching && canQuoteLive
+      ? "Calculating…"
+      : freightPendingQuote
+      ? "Enter address"
+      : formatAUD(shipFee);
+
   return (
-    <main className="mx-auto max-w-7xl px-4 py-6">
+    <main className="mx-auto max-w-7xl px-4 py-6 sm:py-8">
       <p className="text-[12px] text-faint">
         <Link to="/" className="hover:text-navy hover:underline">
           Home
         </Link>{" "}
         / <span className="font-semibold text-ink">Checkout</span>
       </p>
-      <h1 className="mt-1 text-3xl font-extrabold tracking-tight md:text-4xl">Checkout</h1>
+      <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
+        <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">Checkout</h1>
+        <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+          <Lock size={13} /> Secure checkout
+        </span>
+      </div>
 
       {err && (
-        <p className="mt-3 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+        <p className="mt-4 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">
           {err}
         </p>
       )}
 
-      <form onSubmit={place} className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="grid gap-5">
-          {/* PRODUCTS IN YOUR ORDER (ALWAYS VISIBLE) */}
-          <section className="rounded-md border border-line bg-white p-5">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <h2 className="text-base font-extrabold text-ink">
-                Products in Your Order
-              </h2>
-              <span className="rounded bg-mist px-2.5 py-1 text-xs font-bold text-navy">
-                {lines.reduce((s, l) => s + l.qty, 0)} Items
-              </span>
-            </div>
-
-            <div className="mt-4 divide-y divide-line">
-              {lines.map((l) => (
-                <div key={l.sku} className="flex items-center gap-3.5 py-3.5 first:pt-0 last:pb-0">
-                  <span className="h-16 w-16 shrink-0 overflow-hidden rounded border border-line bg-mist">
-                    <SafeImage
-                      src={l.image || imgFor(l.sku)}
-                      alt={l.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="line-clamp-2 text-sm font-bold text-ink leading-snug">{l.name}</p>
-                    <p className="mt-0.5 font-mono text-xs text-faint">{l.sku}</p>
-                    <div className="mt-2 flex items-center justify-between">
-                      <span className="flex items-center rounded border border-line-dark">
-                        <button
-                          type="button"
-                          onClick={() => setQty(l.itemId || l.sku, l.qty - 1)}
-                          className="px-2 py-1 transition-colors hover:bg-mist cursor-pointer"
-                          aria-label="Decrease quantity"
-                        >
-                          <Minus size={13} />
-                        </button>
-                        <span className="tabular w-7 text-center text-xs font-bold">{l.qty}</span>
-                        <button
-                          type="button"
-                          onClick={() => setQty(l.itemId || l.sku, l.qty + 1)}
-                          className="px-2 py-1 transition-colors hover:bg-mist cursor-pointer"
-                          aria-label="Increase quantity"
-                        >
-                          <Plus size={13} />
-                        </button>
-                      </span>
-                      <span className="tabular text-sm font-extrabold text-primary">
-                        {formatAUD(l.price * l.qty)}
-                      </span>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => remove(l.itemId || l.sku)}
-                    className="self-start text-xs font-bold text-faint underline transition-colors hover:text-navy cursor-pointer"
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* CONTACT + DELIVERY ADDRESS */}
-          <section className="rounded-md border border-line bg-white p-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-line pb-3 gap-2">
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">
-                    Step 1 • Contact &amp; Delivery Details
-                  </p>
-                  {!user && (
-                    <span className="rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-extrabold px-2.5 py-0.5 uppercase tracking-wide">
-                      Guest Checkout: No Login Required
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs text-steel">
-                  {user
-                    ? "Delivery details will be saved to your profile for future orders"
-                    : "One-time guest order. Tracking receipt and tax invoice will be sent to your email."}
-                </p>
-              </div>
-              {!user ? (
+      <form
+        onSubmit={place}
+        // Enter in a text box (e.g. to pick an address) must never place the order: only the Pay button does.
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && e.target instanceof HTMLInputElement && !["submit", "button"].includes(e.target.type)) {
+            e.preventDefault();
+          }
+        }}
+        noValidate
+        className="mt-5 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]"
+      >
+        <div className="grid gap-6">
+          {/* 1. CONTACT */}
+          <StepCard
+            n={1}
+            title="Contact details"
+            aside={
+              !user ? (
                 <button
                   type="button"
                   onClick={() => openAuthModal?.("login")}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-navy hover:underline cursor-pointer self-start sm:self-auto"
+                  className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-navy hover:underline"
                 >
-                  <Lock size={12} /> Already have an account? Log in
+                  <Lock size={12} /> Have an account? Log in
                 </button>
-              ) : savedAddress && (
-                <button
-                  type="button"
-                  onClick={() => setIsEditingAddress((prev) => !prev)}
-                  className="flex items-center gap-1.5 text-xs font-bold text-navy hover:underline cursor-pointer"
-                >
-                  <Edit2 size={13} />
-                  <span>{isEditingAddress ? "Use Saved Address" : "Change / Edit Address"}</span>
-                </button>
-              )}
-            </div>
-
-            {/* If Click and Collect is chosen, show Campbellfield Depot info */}
-            {ship === PICKUP && (
-              <div className="mt-4 rounded-lg border-2 border-amber-500/30 bg-amber-50/60 p-4">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="text-amber-700 shrink-0 mt-0.5" size={18} />
-                  <div className="text-xs">
-                    <p className="font-extrabold text-amber-950 text-sm">Campbellfield Trade Warehouse Depot</p>
-                    <p className="text-amber-900 mt-1 font-semibold">
-                      77 Capital Link Drive, Campbellfield VIC 3061
-                    </p>
-                    <p className="text-amber-800 mt-0.5">
-                      Trade Counter Hours: Monday–Friday 9:00 AM – 5:00 PM • Saturday 9:00 AM – 12:00 PM
-                    </p>
-                    <p className="text-emerald-800 font-bold mt-1.5 flex items-center gap-1">
-                      ✓ Ready for collection within 4 business hours • Street delivery address not required
-                    </p>
-                  </div>
-                </div>
-              </div>
+              ) : (
+                <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                  <CheckCircle2 size={12} /> Signed in
+                </span>
+              )
+            }
+          >
+            {!user && (
+              <p className="mb-4 text-xs text-steel">
+                <span className="mr-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">
+                  Guest checkout
+                </span>
+                No account needed. Your receipt and tax invoice go to your email.
+              </p>
             )}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label="Full name" required error={fieldErrs.name}>
+                <input
+                  value={form.name}
+                  onChange={set("name")}
+                  maxLength={80}
+                  placeholder="e.g. John Smith"
+                  aria-label="Full name"
+                  aria-invalid={Boolean(fieldErrs.name)}
+                  autoComplete="name"
+                  className={input(fieldErrs.name)}
+                />
+              </Field>
+              <Field label="Phone" required error={fieldErrs.phone}>
+                <input
+                  value={form.phone}
+                  onChange={set("phone")}
+                  maxLength={20}
+                  placeholder="04XX XXX XXX"
+                  aria-label="Phone"
+                  aria-invalid={Boolean(fieldErrs.phone)}
+                  type="tel"
+                  autoComplete="tel"
+                  className={input(fieldErrs.phone)}
+                />
+              </Field>
+              <Field label="Email" required error={fieldErrs.email} className="sm:col-span-2">
+                <input
+                  value={form.email}
+                  onChange={set("email")}
+                  type="email"
+                  maxLength={120}
+                  placeholder="For your receipt and order tracking"
+                  aria-label="Email for receipt and tracking"
+                  aria-invalid={Boolean(fieldErrs.email)}
+                  autoComplete="email"
+                  className={input(fieldErrs.email)}
+                />
+              </Field>
+              <Field label="Company or workshop" optional className="sm:col-span-2">
+                <input
+                  value={form.company}
+                  onChange={set("company")}
+                  maxLength={100}
+                  placeholder="Business name for the invoice"
+                  aria-label="Company or Workshop name (optional)"
+                  autoComplete="organization"
+                  className={input(false)}
+                />
+              </Field>
+            </div>
+          </StepCard>
 
-            {/* Directly show saved address if available and not actively editing */}
-            {savedAddress && !isEditingAddress && ship !== PICKUP ? (
-              <div className="mt-4 rounded-lg border-2 border-emerald-600/40 bg-emerald-50/50 p-4">
+          {/* 2. DELIVERY OR PICKUP */}
+          <StepCard
+            n={2}
+            title="Delivery or pickup"
+            aside={
+              freightFetching && canQuoteLive ? (
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-steel">
+                  <Loader2 size={13} className="animate-spin" /> Getting courier prices…
+                </span>
+              ) : null
+            }
+          >
+            {/* Address */}
+            {showAddressCard ? (
+              <div className="rounded-lg border border-emerald-600/30 bg-emerald-50/50 p-4">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                    <CheckCircle2 size={16} className="text-emerald-600" />
-                    <span>Saved Profile Delivery Address</span>
+                    <CheckCircle2 size={15} className="text-emerald-600" /> Saved delivery address
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsEditingAddress(true)}
-                    className="text-xs font-bold text-navy underline hover:text-ink cursor-pointer"
+                    className="flex cursor-pointer items-center gap-1 text-xs font-bold text-navy underline hover:text-ink"
                   >
-                    Edit Address
+                    <Edit2 size={12} /> Change
                   </button>
                 </div>
-                <div className="mt-2.5 space-y-0.5 text-sm">
-                  <p className="font-bold text-ink">{form.name || savedAddress.name}</p>
-                  <p className="text-steel">
-                    {form.address || savedAddress.address}, {form.suburb || savedAddress.suburb}{" "}
-                    {form.state || savedAddress.state} {form.postcode || savedAddress.postcode}
-                  </p>
-                  <p className="text-xs text-faint">
-                    Phone: {form.phone || savedAddress.phone} • Email: {form.email || savedAddress.email}
-                  </p>
-                  {form.notes && (
-                    <p className="mt-1.5 rounded bg-white/70 px-2.5 py-1 text-xs text-steel">
-                      <strong>Delivery note:</strong> {form.notes}
-                    </p>
-                  )}
-                </div>
+                <p className="mt-2 text-sm text-steel">
+                  {form.address}, {form.suburb} {form.state} {form.postcode}
+                </p>
               </div>
             ) : (
-              /* Editable form inputs */
-              <div className="mt-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <p className="text-xs font-semibold text-steel">
-                    {ship === PICKUP ? "Enter your contact details for collection notice:" : (savedAddress ? "Update your delivery address below:" : "Enter your delivery address:")}
-                  </p>
-                  {user ? (
-                    <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-700">
-                      <CheckCircle2 size={12} /> Automatically saves to your profile
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                      Direct dispatch delivery
-                    </span>
-                  )}
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div>
-                    <input
-                      value={form.name}
-                      onChange={set("name")}
-                      maxLength={80}
-                      placeholder="Full name *"
-                      aria-label="Full name"
-                      autoComplete="name"
-                      className={input(fieldErrs.name)}
-                    />
-                    {fieldErrs.name && (
-                      <p className="mt-1 text-xs font-semibold text-red-600" role="alert">{fieldErrs.name}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <input
-                      value={form.phone}
-                      onChange={set("phone")}
-                      maxLength={20}
-                      placeholder="Phone (04XX XXX XXX or +61...) *"
-                      aria-label="Phone"
-                      aria-invalid={Boolean(fieldErrs.phone)}
-                      type="tel"
-                      autoComplete="tel"
-                      className={input(fieldErrs.phone)}
-                    />
-                    {fieldErrs.phone && (
-                      <p className="mt-1 text-xs font-semibold text-red-600" role="alert">{fieldErrs.phone}</p>
-                    )}
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <input
-                      value={form.email}
-                      onChange={set("email")}
-                      type="email"
+              <div>
+                <p className="mb-3 text-xs text-steel">
+                  <span className="font-bold text-ink">Delivery address.</span> Fill it in to see courier prices. Collecting from
+                  Campbellfield? You can leave it blank.
+                </p>
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-6">
+                  <Field
+                    label="Street address"
+                    required={ship !== PICKUP}
+                    error={fieldErrs.address}
+                    className="col-span-2 sm:col-span-6"
+                  >
+                    <SuggestField
+                      value={form.address}
+                      onChange={(v) => update("address", v)}
+                      onPick={pickStreet}
+                      load={loadStreets}
+                      minChars={4}
+                      footer={streetLookupOn() ? "Powered by Google" : null}
                       maxLength={120}
-                      placeholder="Email for receipt + live tracking *"
-                      aria-label="Email for receipt and tracking"
-                      autoComplete="email"
-                      className={input(fieldErrs.email)}
+                      placeholder="Start typing, e.g. 63 Capital Link Drive"
+                      aria-label="Street address"
+                      aria-invalid={Boolean(fieldErrs.address)}
+                      autoComplete="address-line1"
+                      inputClassName={input(fieldErrs.address)}
                     />
-                    {fieldErrs.email && (
-                      <p className="mt-1 text-xs font-semibold text-red-600" role="alert">{fieldErrs.email}</p>
-                    )}
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <input
-                      value={form.company}
-                      onChange={set("company")}
-                      maxLength={100}
-                      placeholder="Company or Workshop name (optional)"
-                      aria-label="Company or Workshop name (optional)"
-                      autoComplete="organization"
-                      className={input(false)}
+                  </Field>
+                  <Field label="Suburb" required={ship !== PICKUP} error={fieldErrs.suburb} className="col-span-2 sm:col-span-3">
+                    <SuggestField
+                      value={form.suburb}
+                      onChange={(v) => {
+                        update("suburb", v);
+                        setAddrFix(null);
+                      }}
+                      onPick={pickLocality}
+                      load={loadLocalities}
+                      minChars={2}
+                      maxLength={60}
+                      placeholder="Start typing your suburb"
+                      aria-label="Suburb"
+                      aria-invalid={Boolean(fieldErrs.suburb)}
+                      autoComplete="address-level2"
+                      inputClassName={input(fieldErrs.suburb)}
                     />
-                  </div>
-
-                  {ship !== PICKUP && (
-                    <>
-                      <div className="sm:col-span-2">
-                        <input
-                          value={form.address}
-                          onChange={set("address")}
-                          maxLength={120}
-                          placeholder="Street address *"
-                          aria-label="Street address"
-                          autoComplete="street-address"
-                          className={input(fieldErrs.address)}
-                        />
-                        {fieldErrs.address && (
-                          <p className="mt-1 text-xs font-semibold text-red-600" role="alert">{fieldErrs.address}</p>
-                        )}
-                      </div>
-
-                      <div>
-                        <input
-                          value={form.suburb}
-                          onChange={set("suburb")}
-                          maxLength={60}
-                          placeholder="Suburb *"
-                          aria-label="Suburb"
-                          className={input(fieldErrs.suburb)}
-                        />
-                        {fieldErrs.suburb && (
-                          <p className="mt-1 text-xs font-semibold text-red-600" role="alert">{fieldErrs.suburb}</p>
-                        )}
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <ThemeSelect
-                          value={form.state}
-                          onChange={(v) => setForm({ ...form, state: v })}
-                          options={STATES}
-                          label="State"
-                        />
-                        <div>
-                          <input
-                            value={form.postcode}
-                            onChange={(e) =>
-                              setForm({ ...form, postcode: digits(e.target.value).slice(0, 4) })
-                            }
-                            placeholder="Postcode *"
-                            aria-label="Postcode"
-                            inputMode="numeric"
-                            autoComplete="postal-code"
-                            className={`h-11 ${input(fieldErrs.postcode)}`}
-                          />
-                          {fieldErrs.postcode && (
-                            <p className="mt-1 text-xs font-semibold text-red-600" role="alert">{fieldErrs.postcode}</p>
-                          )}
-                        </div>
-                      </div>
-                    </>
-                  )}
-
-                  <div className="sm:col-span-2">
-                    <input
-                      value={form.notes}
-                      onChange={set("notes")}
-                      maxLength={300}
-                      placeholder={ship === PICKUP ? "Pickup notes or vehicle rego (optional)" : "Delivery notes, forklift on site or VIN (optional)"}
-                      aria-label="Delivery notes (optional)"
-                      className={input(false)}
+                  </Field>
+                  <Field label="State" required={ship !== PICKUP} className="col-span-1 sm:col-span-2">
+                    <ThemeSelect
+                      value={form.state}
+                      onChange={(v) => update("state", v)}
+                      options={AU_STATES}
+                      label="State"
+                      className="[&>button]:rounded-lg [&>button]:text-sm"
                     />
-                  </div>
-                  {ship !== PICKUP && (
-                    <div className="sm:col-span-2">
-                      <label className="flex items-center gap-2 text-xs font-semibold text-steel cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={Boolean(form.hasForkliftOnSite)}
-                          onChange={(e) => setForm((prev) => ({ ...prev, hasForkliftOnSite: e.target.checked }))}
-                          className="h-4 w-4 rounded accent-navy cursor-pointer"
-                        />
-                        <span>Delivery site has a forklift or loading dock (helps avoid tail-lift freight surcharge)</span>
-                      </label>
-                    </div>
-                  )}
+                  </Field>
+                  <Field label="Postcode" required={ship !== PICKUP} error={fieldErrs.postcode} className="col-span-1 sm:col-span-1">
+                    <SuggestField
+                      value={form.postcode}
+                      onChange={setPostcode}
+                      onPick={pickLocality}
+                      load={loadLocalities}
+                      minChars={4}
+                      menuClassName="right-0 w-[min(280px,85vw)]"
+                      placeholder="0000"
+                      aria-label="Postcode"
+                      aria-invalid={Boolean(fieldErrs.postcode)}
+                      inputMode="numeric"
+                      autoComplete="postal-code"
+                      inputClassName={input(fieldErrs.postcode)}
+                    />
+                  </Field>
                 </div>
-
                 {savedAddress && (
-                  <div className="mt-3 text-right">
+                  <div className="mt-2 text-right">
                     <button
                       type="button"
                       onClick={() => setIsEditingAddress(false)}
-                      className="text-xs font-bold text-steel hover:underline cursor-pointer"
+                      className="cursor-pointer text-xs font-bold text-steel hover:underline"
                     >
-                      Cancel and use saved address
+                      Use saved address
                     </button>
                   </div>
                 )}
               </div>
             )}
-          </section>
 
-          {/* 2. DELIVERY METHOD SELECTION */}
-          <section className="rounded-md border border-line bg-white p-5">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">
-                  Step 2 • Delivery Method
+            {addrStatus === "checking" && (
+              <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-steel">
+                <Loader2 size={13} className="animate-spin" /> Checking suburb and postcode…
+              </p>
+            )}
+            {addrStatus === "ok" && addrFix && (
+              <p className="mt-3 flex items-center gap-1.5 rounded-md bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">
+                <CheckCircle2 size={14} className="shrink-0" /> We corrected “{addrFix.from}” to {addrFix.to}.
+              </p>
+            )}
+            {addrStatus === "mismatch" && (
+              <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950" role="status">
+                <p className="font-bold">
+                  {pcList.length
+                    ? `We can't find “${debouncedDest.suburb.trim()}” in postcode ${debouncedDest.postcode}.`
+                    : `Postcode ${debouncedDest.postcode} isn't a delivery postcode.`}{" "}
+                  Couriers can only price a real suburb and postcode.
                 </p>
-                <h2 className="text-base font-extrabold text-ink">Choose Shipping Option</h2>
+                {addrSuggestions.length > 0 ? (
+                  <>
+                    <p className="mt-2 font-semibold">Did you mean:</p>
+                    <div className="mt-1.5 flex flex-wrap gap-2">
+                      {addrSuggestions.map((l) => (
+                        <button
+                          key={`${l.suburb}|${l.state}|${l.postcode}`}
+                          type="button"
+                          onClick={() => pickLocality(l)}
+                          className="cursor-pointer rounded-full border border-amber-400 bg-white px-3 py-1 font-bold text-ink transition hover:border-navy hover:text-navy"
+                        >
+                          {titleCase(l.suburb)} {l.state} {l.postcode}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <p className="mt-1">Check the spelling, or start typing the suburb and pick it from the list.</p>
+                )}
               </div>
-              <span className="flex items-center gap-1 rounded bg-mist px-2.5 py-1 text-xs font-bold text-navy">
-                {freightFetching ? <Loader2 size={14} className="animate-spin" /> : <Truck size={14} />}
-                <span>{freightFetching ? "Calculating rates…" : shipOpt.name}</span>
-              </span>
-            </div>
+            )}
 
-            <div className="mt-4 grid gap-3">
-              {SHIP.map((s) => {
+            {/* Options */}
+            <p className="mb-2.5 mt-6 text-[13px] font-bold text-ink">Choose how to get your order</p>
+            <div className="grid gap-3" role="radiogroup" aria-label="Delivery or pickup">
+              {SHIP.filter((s) => s.id === PICKUP || showDelivery).map((s) => {
                 const isSelected = ship === s.id;
-                const displayFee =
-                  s.id === PICKUP
-                    ? 0
-                    : s.price !== null && s.price !== undefined
-                    ? s.price
-                    : s.id === "Express priority"
-                    ? settings.expressFee || 39
-                    : settings.standardFee || 18;
-                const isEstimatePlaceholder = s.id !== PICKUP && (s.price === null || s.price === undefined) && !canQuoteLive;
+                const disabled = Boolean(s.unavailable);
+                const Icon = s.id === PICKUP ? Store : Truck;
+                const priceCell =
+                  s.id === PICKUP ? (
+                    <span className="font-extrabold text-emerald-700">FREE</span>
+                  ) : s.unavailable || s.blocked ? (
+                    <span className="text-xs font-bold text-steel">Unavailable</span>
+                  ) : freightFetching && canQuoteLive ? (
+                    <Loader2 size={15} className="animate-spin text-steel" />
+                  ) : s.price == null ? (
+                    <span className="text-xs font-bold text-steel">Enter address</span>
+                  ) : (
+                    formatAUD(s.price)
+                  );
                 return (
                   <label
                     key={s.id}
-                    onClick={() => {
-                      if (s.unavailable) return;
-                      setShip(s.id);
-                      if (s.id !== PICKUP && pay === "Pay on pickup") {
-                        setPay("Card");
-                      }
-                    }}
                     className={`relative flex items-start gap-3.5 rounded-lg border p-4 transition ${
-                      s.unavailable
+                      disabled
                         ? "cursor-not-allowed border-line bg-mist/40 opacity-60"
                         : isSelected
-                        ? "cursor-pointer border-navy bg-navy/[0.02] ring-2 ring-navy/20"
-                        : "cursor-pointer border-line hover:border-line-dark hover:bg-mist/30"
+                        ? "cursor-pointer border-navy bg-navy/[0.03] ring-2 ring-navy/15"
+                        : "cursor-pointer border-line hover:border-line-dark hover:bg-mist/40"
                     }`}
                   >
                     <input
@@ -1071,78 +1202,121 @@ export default function Checkout() {
                       name="shippingMethod"
                       value={s.id}
                       checked={isSelected}
-                      disabled={s.unavailable}
-                      onChange={() => {
-                        if (s.unavailable) return;
-                        setShip(s.id);
-                        if (s.id !== PICKUP && pay === "Pay on pickup") {
-                          setPay("Card");
-                        }
-                      }}
-                      className="mt-1 h-4 w-4 accent-navy cursor-pointer disabled:cursor-not-allowed"
+                      disabled={disabled}
+                      onChange={() => !disabled && chooseShip(s.id)}
+                      className="mt-1 h-4 w-4 cursor-pointer accent-navy disabled:cursor-not-allowed"
                     />
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span className="text-sm font-extrabold text-ink">{s.name}</span>
-                        <span className="tabular text-sm font-extrabold text-navy">
-                          {s.id === PICKUP ? (
-                            <span className="text-emerald-700 font-extrabold">FREE</span>
-                          ) : s.unavailable || s.blocked ? (
-                            <span className="text-xs font-bold text-steel">Unavailable</span>
-                          ) : freightFetching && canQuoteLive ? (
-                            <span className="text-xs font-semibold text-steel">Updating…</span>
-                          ) : isEstimatePlaceholder ? (
-                            <span className="text-xs font-bold text-steel">
-                              Quote at postcode
-                            </span>
-                          ) : (
-                            formatAUD(displayFee)
-                          )}
+                    <span
+                      className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${
+                        s.id === PICKUP ? "bg-emerald-50 text-emerald-700" : "bg-mist text-navy"
+                      }`}
+                    >
+                      <Icon size={18} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <span>
+                          <span className="block text-sm font-extrabold text-ink">{s.name}</span>
+                          <span className="block text-[11px] font-semibold text-faint">{s.sub}</span>
                         </span>
+                        <span className="tabular shrink-0 text-sm font-extrabold text-navy">{priceCell}</span>
                       </div>
-                      <p className="mt-1 text-xs text-steel leading-relaxed">{s.desc}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-steel">{s.desc}</p>
                       {s.estimate && (
                         <span className="mt-2 inline-flex items-center gap-1 rounded bg-mist px-2 py-0.5 text-[11px] font-bold text-faint">
                           <Clock size={11} /> {s.estimate}
                         </span>
                       )}
+                      {s.id === PICKUP && isSelected && (
+                        <div className="mt-3 flex items-start gap-2 rounded-md border border-amber-300/60 bg-amber-50/70 p-3 text-xs text-amber-950">
+                          <MapPin size={15} className="mt-0.5 shrink-0 text-amber-700" />
+                          <span>
+                            <strong>77 Capital Link Drive, Campbellfield VIC 3061.</strong> Trade counter open Monday to
+                            Friday, 9am to 5pm. Bring your order number when you collect.
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </label>
                 );
               })}
-            </div>
-          </section>
 
-          {/* 3. PAYMENT METHOD SELECTION */}
-          <section className="rounded-md border border-line bg-white p-5">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">
-                  Step 3 • Payment Method
-                </p>
-                <h2 className="text-base font-extrabold text-ink">Choose How to Pay</h2>
-              </div>
+              {!showDelivery && (
+                <div className="flex items-start gap-3.5 rounded-lg border border-dashed border-line-dark p-4">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-mist text-faint">
+                    <Truck size={18} />
+                  </span>
+                  <div>
+                    <p className="text-sm font-extrabold text-steel">Delivery Australia-wide</p>
+                    <p className="mt-1 text-xs text-faint">
+                      {addrStatus === "mismatch"
+                        ? "Fix the suburb or postcode above to see live courier prices."
+                        : addrStatus === "checking"
+                        ? "Checking your address…"
+                        : "Enter your suburb and postcode above to see live courier prices."}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {freightError && canQuoteLive && !freightFetching && (
+              <button
+                type="button"
+                onClick={() => refetchFreight()}
+                className="mt-3 cursor-pointer rounded-md border border-navy px-3 py-1.5 text-xs font-bold text-navy hover:bg-navy hover:text-white"
+              >
+                Try courier prices again
+              </button>
+            )}
+
+            {ship !== PICKUP && (
+              <label className="mt-4 flex cursor-pointer items-start gap-2 text-xs font-semibold text-steel">
+                <input
+                  type="checkbox"
+                  checked={Boolean(form.hasForkliftOnSite)}
+                  onChange={(e) => update("hasForkliftOnSite", e.target.checked)}
+                  className="mt-0.5 h-4 w-4 cursor-pointer rounded accent-navy"
+                />
+                <span>Delivery site has a forklift or loading dock (helps avoid a tail-lift freight surcharge)</span>
+              </label>
+            )}
+
+            <Field label={ship === PICKUP ? "Pickup notes" : "Delivery notes"} optional className="mt-5">
+              <input
+                value={form.notes}
+                onChange={set("notes")}
+                maxLength={300}
+                placeholder={ship === PICKUP ? "Vehicle rego or who is collecting" : "Gate code, forklift on site or VIN"}
+                aria-label="Delivery notes (optional)"
+                className={input(false)}
+              />
+            </Field>
+          </StepCard>
+
+          {/* 3. PAYMENT */}
+          <StepCard
+            n={3}
+            title="Payment"
+            aside={
               <span className="flex items-center gap-1 text-xs font-semibold text-emerald-700">
-                <ShieldCheck size={14} /> 256-bit Encrypted
+                <ShieldCheck size={14} /> 256-bit encrypted
               </span>
-            </div>
-
-            <div className="mt-4 grid gap-3">
+            }
+          >
+            <div className="grid gap-3">
               {PAYMENTS.map((p) => {
                 const isSelected = payId === p.id;
                 const Icon = p.icon;
                 return (
                   <label
                     key={p.id}
-                    onClick={() => {
-                      if (!p.disabled) setPay(p.id);
-                    }}
-                    className={`relative flex cursor-pointer items-start gap-3.5 rounded-lg border p-4 transition ${
+                    className={`relative flex items-start gap-3.5 rounded-lg border p-4 transition ${
                       p.disabled
-                        ? "opacity-50 cursor-not-allowed border-line bg-mist/20"
+                        ? "cursor-not-allowed border-line bg-mist/20 opacity-50"
                         : isSelected
-                        ? "border-navy bg-navy/[0.02] ring-2 ring-navy/20"
-                        : "border-line hover:border-line-dark hover:bg-mist/30"
+                        ? "cursor-pointer border-navy bg-navy/[0.03] ring-2 ring-navy/15"
+                        : "cursor-pointer border-line hover:border-line-dark hover:bg-mist/40"
                     }`}
                   >
                     <input
@@ -1154,7 +1328,7 @@ export default function Checkout() {
                       onChange={() => {
                         if (!p.disabled) setPay(p.id);
                       }}
-                      className="mt-1 h-4 w-4 accent-navy cursor-pointer"
+                      className="mt-1 h-4 w-4 cursor-pointer accent-navy"
                     />
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-1">
@@ -1162,51 +1336,84 @@ export default function Checkout() {
                           <Icon size={16} className="text-navy" /> {p.name}
                         </span>
                         {p.badge && (
-                          <span className={`rounded px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                            p.badge.includes('INSTANT') ? 'bg-amber-100 text-amber-900 border border-amber-300' :
-                            p.badge.includes('FREE') || p.badge.includes('TRADE') ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' :
-                            'bg-slate-100 text-slate-700'
-                          }`}>
+                          <span
+                            className={`rounded px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
+                              p.badge.includes("INSTANT")
+                                ? "border border-amber-300 bg-amber-100 text-amber-900"
+                                : p.badge.includes("TRADE")
+                                ? "border border-emerald-300 bg-emerald-100 text-emerald-900"
+                                : "bg-slate-100 text-slate-700"
+                            }`}
+                          >
                             {p.badge}
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 text-xs text-steel leading-relaxed">{p.desc}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-steel">{p.desc}</p>
                     </div>
                   </label>
                 );
               })}
             </div>
-          </section>
+          </StepCard>
         </div>
 
-        {/* ORDER SUMMARY ASIDE */}
-        <aside className="rounded-md border border-line bg-white p-5 lg:sticky lg:top-24">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-faint">Order summary</p>
-          <div className="mt-3 max-h-[280px] space-y-3 overflow-auto pr-1">
+        {/* ORDER SUMMARY */}
+        <aside className="rounded-xl border border-line bg-white p-5 shadow-[0_8px_30px_rgba(0,32,73,0.06)] lg:sticky lg:top-24">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-extrabold text-ink">Order summary</h2>
+            <span className="rounded bg-mist px-2 py-0.5 text-[11px] font-bold text-navy">
+              {itemCount} {itemCount === 1 ? "item" : "items"}
+            </span>
+          </div>
+
+          <div className="mt-4 max-h-[320px] space-y-4 overflow-auto pr-1">
             {lines.map((l) => (
-              <div key={l.sku} className="flex gap-2.5">
-                <span className="h-12 w-12 shrink-0 overflow-hidden rounded border border-line bg-mist">
-                  <SafeImage
-                    src={l.image || imgFor(l.sku)}
-                    alt={l.name}
-                    className="h-full w-full object-cover"
-                  />
+              <div key={l.sku} className="flex gap-3">
+                <span className="h-14 w-14 shrink-0 overflow-hidden rounded-md border border-line bg-mist">
+                  <SafeImage src={l.image || imgFor(l.sku)} alt={l.name} className="h-full w-full object-cover" />
                 </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-bold">{l.name}</span>
-                  <span className="font-mono text-[11px] text-faint">
-                    {l.sku} × {l.qty}
-                  </span>
-                </span>
-                <span className="tabular shrink-0 text-[13px] font-extrabold">
-                  {formatAUD(l.price * l.qty)}
-                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="line-clamp-2 text-[13px] font-bold leading-snug text-ink">{l.name}</p>
+                  <p className="font-mono text-[11px] text-faint">{l.sku}</p>
+                  <div className="mt-1.5 flex items-center justify-between gap-2">
+                    <span className="flex items-center rounded-md border border-line-dark">
+                      <button
+                        type="button"
+                        onClick={() => setQty(l.itemId || l.sku, l.qty - 1)}
+                        className="cursor-pointer px-2 py-1 transition-colors hover:bg-mist"
+                        aria-label={`Decrease quantity of ${l.name}`}
+                      >
+                        <Minus size={12} />
+                      </button>
+                      <span className="tabular w-7 text-center text-xs font-bold">{l.qty}</span>
+                      <button
+                        type="button"
+                        onClick={() => setQty(l.itemId || l.sku, l.qty + 1)}
+                        className="cursor-pointer px-2 py-1 transition-colors hover:bg-mist"
+                        aria-label={`Increase quantity of ${l.name}`}
+                      >
+                        <Plus size={12} />
+                      </button>
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span className="tabular text-[13px] font-extrabold">{formatAUD(l.price * l.qty)}</span>
+                      <button
+                        type="button"
+                        onClick={() => remove(l.itemId || l.sku)}
+                        className="cursor-pointer text-faint transition-colors hover:text-red-600"
+                        aria-label={`Remove ${l.name}`}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
+          <div className="mt-4 space-y-1.5 border-t border-line pt-4 text-sm">
             <p className="flex justify-between text-steel">
               <span>Subtotal</span>
               <span className="tabular font-bold text-ink">{formatAUD(totals.subtotal)}</span>
@@ -1218,23 +1425,22 @@ export default function Checkout() {
               </p>
             )}
             {totals.couponDiscountAmount > 0 && (
-              <p className="flex justify-between text-emerald-700 font-semibold">
-                <span className="flex items-center gap-1"><Tag size={12} /> Promo ({appliedCoupon?.code || "10%"})</span>
+              <p className="flex justify-between font-semibold text-emerald-700">
+                <span className="flex items-center gap-1">
+                  <Tag size={12} /> Promo ({appliedCoupon?.code || "10%"})
+                </span>
                 <span className="tabular font-bold">−{formatAUD(totals.couponDiscountAmount)}</span>
               </p>
             )}
-            <p className="flex justify-between text-steel">
-              <span>{shipOpt.id !== PICKUP && shipOpt.price == null ? "Est. Freight" : "Freight"} ({shipOpt.name})</span>
-              <span className="tabular font-bold text-ink">
-                {shipOpt.unavailable || shipOpt.blocked
-                  ? "Unavailable"
-                  : freightFetching && canQuoteLive && shipOpt.id !== PICKUP
-                  ? "Calculating…"
-                  : freightPendingQuote
-                  ? "Enter postcode"
-                  : shipOpt.id === PICKUP
-                  ? "FREE"
-                  : formatAUD(shipFee)}
+            <p className="flex justify-between gap-3 text-steel">
+              <span className="min-w-0">
+                {shipOpt.id === PICKUP ? "Click & Collect" : shipOpt.name}
+                {shipOpt.id !== PICKUP && shipOpt.price != null && shipOpt.sub && (
+                  <span className="block text-[11px] text-faint">{shipOpt.sub}</span>
+                )}
+              </span>
+              <span className={`tabular shrink-0 font-bold ${shipOpt.id === PICKUP ? "text-emerald-700" : "text-ink"}`}>
+                {freightCell}
               </span>
             </p>
             {shipOpt.estimate && (
@@ -1243,13 +1449,19 @@ export default function Checkout() {
                 <span className="font-semibold text-steel">{shipOpt.estimate}</span>
               </p>
             )}
+            {shipOpt.id !== PICKUP && shipWeightKg > 0 && (
+              <p className="flex justify-between text-xs text-faint">
+                <span>Shipping weight</span>
+                <span className="font-semibold text-steel">{shipWeightKg.toLocaleString("en-AU", { maximumFractionDigits: 1 })} kg</span>
+              </p>
+            )}
             {totals.totalCoreDeposit > 0 && (
               <p className="flex justify-between text-steel">
                 <span>Core deposit (refundable)</span>
                 <span className="tabular font-bold text-ink">{formatAUD(totals.totalCoreDeposit)}</span>
               </p>
             )}
-            <p className="tabular flex justify-between pt-1 text-lg font-extrabold">
+            <p className="tabular flex items-baseline justify-between border-t border-line pt-3 text-xl font-extrabold">
               <span>
                 Total <span className="text-[11px] font-semibold text-faint">inc. GST</span>
               </span>
@@ -1257,140 +1469,118 @@ export default function Checkout() {
             </p>
           </div>
 
-          {/* Coupon / Promo Code Input Card */}
-          <div className="mt-3 border-t border-line pt-3">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-bold text-slate-800 flex items-center gap-1">
-                <Tag size={12} className="text-amber-500" /> Have a Coupon or Promo Code?
-              </span>
-            </div>
-
+          {/* Coupon */}
+          <div className="mt-4 border-t border-line pt-4">
             {appliedCoupon ? (
-              <div className="flex items-center justify-between rounded-md bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs">
-                <div className="flex items-center gap-1.5 text-emerald-800 font-bold">
-                  <span className="font-mono bg-emerald-100 text-emerald-900 px-1.5 py-0.5 rounded tracking-wide">{appliedCoupon.code}</span>
-                  <span className="font-medium text-emerald-700">10% Off Applied</span>
+              <div className="flex items-center justify-between rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs">
+                <div className="flex items-center gap-1.5 font-bold text-emerald-800">
+                  <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono tracking-wide text-emerald-900">{appliedCoupon.code}</span>
+                  <span className="font-medium text-emerald-700">10% off applied</span>
                 </div>
                 <button
                   type="button"
                   onClick={removeCoupon}
-                  className="text-xs font-bold text-red-600 hover:text-red-800 hover:underline cursor-pointer"
+                  className="cursor-pointer text-xs font-bold text-red-600 hover:text-red-800 hover:underline"
                 >
                   Remove
                 </button>
               </div>
             ) : (
               <div>
+                <span className="mb-1.5 flex items-center gap-1 text-xs font-bold text-slate-800">
+                  <Tag size={12} className="text-amber-500" /> Promo code
+                </span>
                 <div className="flex gap-1.5">
                   <input
                     type="text"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                    placeholder="Enter code (e.g. AUREX10)"
-                    className="w-full uppercase rounded border border-line-dark bg-white px-2.5 py-1.5 text-xs font-mono font-bold tracking-wider outline-none focus:border-gold"
+                    placeholder="e.g. AUREX10"
+                    aria-label="Promo code"
+                    className="h-9 w-full rounded-md border border-line-dark bg-white px-2.5 font-mono text-xs font-bold uppercase tracking-wider outline-none focus:border-navy"
                   />
                   <button
                     type="button"
                     disabled={couponLoading || !couponInput.trim()}
                     onClick={() => applyCouponCode(couponInput)}
-                    className="rounded bg-navy px-3.5 py-1.5 text-xs font-bold text-white hover:bg-gold hover:text-ink disabled:opacity-50 transition cursor-pointer shrink-0"
+                    className="shrink-0 cursor-pointer rounded-md bg-navy px-3.5 text-xs font-bold text-white transition hover:bg-gold hover:text-ink disabled:opacity-50"
                   >
                     {couponLoading ? "..." : "Apply"}
                   </button>
                 </div>
-                {couponErr && <p className="mt-1 text-[11px] text-red-600 font-semibold">{couponErr}</p>}
-                <div className="mt-2 flex items-center justify-between text-[11px] bg-amber-50/70 border border-amber-200/60 rounded px-2.5 py-1.5">
-                  <span className="text-amber-900 font-medium flex items-center gap-1">
+                {couponErr && <p className="mt-1 text-[11px] font-semibold text-red-600">{couponErr}</p>}
+                <div className="mt-2 flex items-center justify-between rounded border border-amber-200/60 bg-amber-50/70 px-2.5 py-1.5 text-[11px]">
+                  <span className="flex items-center gap-1 font-medium text-amber-900">
                     <Sparkles size={11} className="text-amber-600" /> 10% off: <strong className="font-mono text-slate-900">AUREX10</strong>
                   </span>
                   <button
                     type="button"
                     onClick={() => applyCouponCode("AUREX10")}
-                    className="font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer"
+                    className="cursor-pointer font-bold text-amber-700 underline hover:text-amber-900"
                   >
-                    Apply Now
+                    Apply now
                   </button>
                 </div>
               </div>
             )}
           </div>
 
-          {/* ACTION BUTTON */}
-          <div className="space-y-2">
-              <button
-                type="submit"
-                disabled={placing || (freightFetching && canQuoteLive && ship !== PICKUP)}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded bg-gold py-3 text-sm font-bold text-ink transition-colors hover:bg-navy hover:text-white disabled:cursor-wait disabled:opacity-60 cursor-pointer shadow-md"
-              >
-                {placing ? (
-                  <>
-                    <Loader2 size={16} className="animate-spin text-ink" />
-                    <span>
-                      {payId === "Card"
-                        ? "Redirecting to Stripe…"
-                        : payId === "Pay on pickup"
-                        ? "Confirming pickup…"
-                        : "Placing order…"}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    {payId === "Card" ? (
-                      <CreditCard size={16} />
-                    ) : (
-                      <CheckCircle2 size={16} />
-                    )}
-                    <span>
-                      {user ? (
-                        payId === "Card"
-                          ? `Place Order & Pay with Card • ${grandLabel}`
-                          : payId === "Pay on pickup"
-                          ? `Confirm Click & Collect Order • ${grandLabel}`
-                          : payId === "30 day fleet terms"
-                          ? `Place on Trade Account • ${grandLabel}`
-                          : `Place Order (Bank Transfer) • ${grandLabel}`
-                      ) : (
-                        payId === "Card"
-                          ? `Guest Checkout: Pay with Card • ${grandLabel}`
-                          : payId === "Pay on pickup"
-                          ? `Confirm Click & Collect Order (Guest) • ${grandLabel}`
-                          : `Place Order as Guest (Bank Transfer) • ${grandLabel}`
-                      )}
-                    </span>
-                  </>
-                )}
-              </button>
+          {/* Place order */}
+          <button
+            type="submit"
+            disabled={placing || (freightFetching && canQuoteLive && ship !== PICKUP)}
+            className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gold py-3.5 text-sm font-extrabold text-ink shadow-md transition-colors hover:bg-navy hover:text-white disabled:cursor-wait disabled:opacity-60"
+          >
+            {placing ? (
+              <>
+                <Loader2 size={16} className="animate-spin" />
+                <span>
+                  {payId === "Card" ? "Redirecting to Stripe…" : payId === "Pay on pickup" ? "Confirming pickup…" : "Placing order…"}
+                </span>
+              </>
+            ) : (
+              <>
+                {payId === "Card" ? <CreditCard size={16} /> : <CheckCircle2 size={16} />}
+                <span>
+                  {payId === "Card"
+                    ? `Pay with Card • ${grandLabel}`
+                    : payId === "Pay on pickup"
+                    ? `Place Click & Collect Order • ${grandLabel}`
+                    : payId === "30 day fleet terms"
+                    ? `Place on Trade Account • ${grandLabel}`
+                    : `Place Order (Bank Transfer) • ${grandLabel}`}
+                </span>
+              </>
+            )}
+          </button>
 
-              <div className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-steel">
-                <ShieldCheck size={14} className="text-emerald-600" />
-                {payId === "Card" ? (
-                  <span>Secure card payment powered by <strong>Stripe</strong></span>
-                ) : payId === "Pay on pickup" ? (
-                  <span>Pay upon counter collection at Campbellfield VIC</span>
-                ) : payId === "30 day fleet terms" ? (
-                  <span>Commercial 30-day terms invoice issued upon dispatch</span>
-                ) : (
-                  <span>Direct EFT tax invoice details provided upon confirmation</span>
-                )}
-              </div>
-
-              {!user && (
-                <div className="pt-2 text-center text-xs text-steel border-t border-line/60 mt-2">
-                  <span>Want to save this address? </span>
-                  <button
-                    type="button"
-                    onClick={() => openAuthModal?.("login")}
-                    className="font-bold text-navy underline hover:text-ink cursor-pointer bg-transparent border-none p-0"
-                  >
-                    Log in or Create Account
-                  </button>
-                </div>
-              )}
-            </div>
-
-          <p className="mt-2 text-center text-[11px] text-faint">
-            Fitment double-checked before dispatch.
+          <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-steel">
+            <ShieldCheck size={14} className="text-emerald-600" />
+            {payId === "Card" ? (
+              <span>
+                Secure card payment powered by <strong>Stripe</strong>
+              </span>
+            ) : payId === "Pay on pickup" ? (
+              <span>Pay at the counter when you collect in Campbellfield</span>
+            ) : payId === "30 day fleet terms" ? (
+              <span>Commercial 30-day terms invoice issued upon dispatch</span>
+            ) : (
+              <span>Bank details are on your order confirmation</span>
+            )}
           </p>
+
+          {!user && (
+            <p className="mt-3 border-t border-line/60 pt-3 text-center text-xs text-steel">
+              Want to save your details?{" "}
+              <button
+                type="button"
+                onClick={() => openAuthModal?.("login")}
+                className="cursor-pointer border-none bg-transparent p-0 font-bold text-navy underline hover:text-ink"
+              >
+                Log in or create an account
+              </button>
+            </p>
+          )}
         </aside>
       </form>
     </main>

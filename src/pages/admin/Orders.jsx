@@ -44,6 +44,14 @@ const manageStatusOf = (order) => {
 // level; older payloads nested them under `shipping`.
 const carrierOf = (order) => order?.carrier || order?.shipping?.carrier || "";
 const trackingOf = (order) => order?.trackingNumber || order?.shipping?.trackingNumber || "";
+// Transdirect fields live at the top level of normalised orders, or under shipping on raw ones.
+const tdField = (order, key) => order?.[key] ?? order?.shipping?.[key];
+const courierName = (key = "") =>
+  String(key)
+    .split("_")
+    .filter(Boolean)
+    .map((w) => (/^(tnt|dhl|ups|fedex)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
 const shippingLabelOf = (order) =>
   (typeof order?.shipping === "string" ? order.shipping : order?.shipping?.shippingMethod) || "Standard road freight";
 
@@ -140,14 +148,16 @@ export default function Orders() {
     setTdError("");
     try {
       const res = await getOrderTransdirectQuotesApi(orderRef, tdTailgate === null ? {} : { tailgateDelivery: tdTailgate });
-      setTdQuotes(res.quotes || []);
+      // "demo" is Transdirect's test courier: never something to book for a real order.
+      res.quotes = (res.quotes || []).filter((q) => q.courier !== "demo");
+      setTdQuotes(res.quotes);
       setTdBookingId(String(res.bookingId || ""));
       setTdTotalWeight(res.totalWeightKg || 0);
       setTdTailgate(Boolean(res.tailgateDelivery));
       if (res.quotes?.length) {
         // Pre-select the courier the customer paid for at checkout, if it is still quoting.
         const paidCourier = selectedOrder.transdirectCourier || selectedOrder.shipping?.transdirectCourier || "";
-        const first = res.quotes.find((q) => q.courier === paidCourier) || res.quotes.find((q) => q.courier !== "demo") || res.quotes[0];
+        const first = res.quotes.find((q) => q.courier === paidCourier) || res.quotes[0];
         setTdSelectedCourier(first.courier);
         setTdPickupDate(first.pickupDates?.[0] || "");
       } else {
@@ -607,18 +617,43 @@ export default function Orders() {
                 </div>
               </div>
 
-              <p className="mt-2 text-[11px] text-steel">
-                Customer paid{" "}
-                <span className="font-extrabold text-ink">
-                  {Number(selectedOrder.shippingFee) > 0 ? formatAUD(selectedOrder.shippingFee) : "FREE"}
-                </span>{" "}
-                for {shippingLabelOf(selectedOrder)}
-                {selectedOrder.transdirectCourier
-                  ? ` (${selectedOrder.transdirectBookedAt ? "booked" : "quoted at checkout"}: ${selectedOrder.transdirectCourier.replace(/_/g, " ")})`
-                  : ""}
-                {" · "}
-                {selectedOrder.address?.hasForkliftOnSite ? "Forklift/dock on site" : "No forklift on site"}
-              </p>
+              {/* What the customer chose and paid at checkout: book this unless there is a reason not to */}
+              {tdField(selectedOrder, "transdirectCourier") ? (
+                <div className="mt-3 rounded-lg border border-navy/30 bg-white p-3 text-xs">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-faint">Customer's choice at checkout</p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                    <span className="font-extrabold text-ink">
+                      {/express/i.test(shippingLabelOf(selectedOrder)) ? "Express Delivery" : "Standard Delivery"}
+                    </span>
+                    <span className="text-steel">via</span>
+                    <span className="font-extrabold text-navy">{courierName(tdField(selectedOrder, "transdirectCourier"))}</span>
+                    {tdField(selectedOrder, "transdirectService") && (
+                      <span className="text-[11px] text-steel">({tdField(selectedOrder, "transdirectService")})</span>
+                    )}
+                    <span className="ml-auto tabular font-extrabold text-ink">
+                      Paid {formatAUD(Number(tdField(selectedOrder, "transdirectQuotedTotal") ?? selectedOrder.shippingFee) || 0)}
+                    </span>
+                  </p>
+                  <p className="mt-1 text-[11px] text-steel">
+                    {selectedOrder.pricing?.totalWeightKg ? `${selectedOrder.pricing.totalWeightKg} kg · ` : ""}
+                    {selectedOrder.address?.hasForkliftOnSite ? "Forklift/dock on site" : "No forklift on site"}
+                    {" · "}Get quotes, then book the highlighted courier.
+                  </p>
+                </div>
+              ) : (
+                <div className="mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+                  <p className="font-extrabold">
+                    Customer paid {Number(selectedOrder.shippingFee) > 0 ? formatAUD(selectedOrder.shippingFee) : "nothing"} for{" "}
+                    {shippingLabelOf(selectedOrder)}: a flat rate, not a live courier price.
+                  </p>
+                  <p className="mt-1">
+                    Checkout couldn't price this address (often a misspelt suburb or wrong postcode). Check the address with the
+                    customer before booking: the real freight may cost more than they paid.
+                    {" · "}
+                    {selectedOrder.address?.hasForkliftOnSite ? "Forklift/dock on site" : "No forklift on site"}
+                  </p>
+                </div>
+              )}
               {!/paid|authori[sz]ed/i.test(selectedOrder.paymentStatus || "") && (
                 <p className="mt-2 flex items-center gap-1.5 rounded-lg border border-yellow-200 bg-yellow-50 px-2.5 py-1.5 text-[11px] font-bold text-yellow-800">
                   <AlertCircle size={13} className="shrink-0" />
@@ -690,9 +725,19 @@ export default function Orders() {
                     </span>
                     <span>{tdQuotes.length} couriers returned</span>
                   </div>
+                  {tdField(selectedOrder, "transdirectCourier") &&
+                    !tdQuotes.some((q) => q.courier === tdField(selectedOrder, "transdirectCourier")) && (
+                      <p className="rounded-lg border border-yellow-200 bg-yellow-50 px-2.5 py-1.5 text-[11px] font-bold text-yellow-800">
+                        {courierName(tdField(selectedOrder, "transdirectCourier"))} (the customer's choice) didn't quote this time. Pick
+                        another courier.
+                      </p>
+                    )}
                   <div className="max-h-48 space-y-1.5 overflow-y-auto pr-1">
                     {tdQuotes.map((q) => {
                       const active = tdSelectedCourier === q.courier;
+                      const isCustomerChoice = q.courier === tdField(selectedOrder, "transdirectCourier");
+                      const paidFreight = Number(tdField(selectedOrder, "transdirectQuotedTotal") ?? selectedOrder.shippingFee) || 0;
+                      const diff = Math.round((Number(q.total) - paidFreight) * 100) / 100;
                       return (
                         <label
                           key={q.courier}
@@ -714,10 +759,22 @@ export default function Orders() {
                             />
                             <div>
                               <span className="font-extrabold text-ink uppercase">{q.courier.replace(/_/g, " ")}</span>
+                              {isCustomerChoice && (
+                                <span className="ml-2 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800">
+                                  Customer's choice
+                                </span>
+                              )}
                               <span className="ml-2 text-[11px] text-steel">{q.service} · {q.transitTime}</span>
                             </div>
                           </div>
-                          <span className="tabular font-extrabold text-navy">{formatAUD(q.total)}</span>
+                          <span className="text-right">
+                            <span className="tabular block font-extrabold text-navy">{formatAUD(q.total)}</span>
+                            {paidFreight > 0 && diff !== 0 && (
+                              <span className={`tabular block text-[10px] font-bold ${diff > 0 ? "text-red-600" : "text-emerald-700"}`}>
+                                {diff > 0 ? "+" : "−"}{formatAUD(Math.abs(diff))} vs paid
+                              </span>
+                            )}
+                          </span>
                         </label>
                       );
                     })}
