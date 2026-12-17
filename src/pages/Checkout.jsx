@@ -537,7 +537,9 @@ export default function Checkout() {
       blocked: deliveryBlocked,
       estimate: deliveryBlocked ? "" : liveTiers?.standard?.estimate || "",
       desc: liveTiers?.standard
-        ? `Live courier rate to ${destLabel}.`
+        ? /hour/i.test(liveTiers.standard.estimate || "")
+          ? `Same-day courier to ${destLabel}.`
+          : `Live courier rate to ${destLabel}.`
         : deliveryBlocked
         ? blockedDesc
         : "Enter your suburb and postcode above for the live courier price.",
@@ -1170,7 +1172,8 @@ export default function Checkout() {
             {/* Options */}
             <p className="mb-2.5 mt-6 text-[13px] font-bold text-ink">Choose how to get your order</p>
             <div className="grid gap-3" role="radiogroup" aria-label="Delivery or pickup">
-              {SHIP.filter((s) => s.id === PICKUP || showDelivery).map((s) => {
+              {/* Express is left out when no courier is faster than Standard: a greyed-out card looks broken */}
+              {SHIP.filter((s) => (s.id === PICKUP || showDelivery) && !s.unavailable).map((s) => {
                 const isSelected = ship === s.id;
                 const disabled = Boolean(s.unavailable);
                 const Icon = s.id === PICKUP ? Store : Truck;
