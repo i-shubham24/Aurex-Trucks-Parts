@@ -6,11 +6,12 @@ import { productImage } from "../data/images.js";
 import { PRODUCT_SEO } from "../data/productSeo.js";
 import { CATEGORY_NAMES, CATEGORY_CONTENT, subContentFor, subSlug } from "../data/seoContent.js";
 import { guideFor } from "../data/guides.js";
-import { FAQS } from "../data/company.js";
+import { COMPANY, FAQS } from "../data/company.js";
 
 export const BASE = "Aurex Truck Parts Australia";
 /* The www host is the one Vercel serves; the bare domain 308-redirects to it. */
 export const SITE = "https://www.aurextruckparts.com.au";
+const ORGANIZATION_ID = `${SITE}/#organization`;
 /* Default share image (1200 x 630, as index.html declares); the logo stays the Organization logo. */
 export const DEFAULT_IMAGE = `${SITE}/images/web/aurex-og.jpg`;
 
@@ -190,7 +191,7 @@ function productDescription(p) {
     { order: 2, options: [fitText] },
     { order: 3, options: p.price == null
       ? ["Price on application: send your vehicle details for a quote.", "Price on application, quoted to your vehicle.", "Price on application."]
-      : [`$${p.price.toFixed(2)} inc GST.`] },
+      : [`A$${p.price.toFixed(2)} inc GST.`] },
     { order: 4, options: inStock
       ? ["In stock in Campbellfield VIC, shipped Australia-wide.", "In stock, shipped Australia-wide.", "Shipped Australia-wide."]
       : ["Supplied from Campbellfield VIC, shipped Australia-wide.", "Shipped Australia-wide."] },
@@ -219,6 +220,8 @@ const breadcrumbList = (trail) => ({
 
 /* Ids of the JSON-LD scripts the app keeps in <head>; the prerender writes the same ids. */
 export const SCHEMA_IDS = [
+  "organization-jsonld",
+  "website-jsonld",
   "product-jsonld",
   "breadcrumb-jsonld",
   "article-jsonld",
@@ -236,12 +239,15 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
   let title = branded("Shop Truck Parts");
   let desc = "Aurex Truck Parts Australia: tail lifts, trailer parts and truck accessories, stocked at our Campbellfield VIC trade counter and shipped Australia-wide.";
   let image = DEFAULT_IMAGE;
+  let socialImage = DEFAULT_IMAGE;
   let productSchema = null;
   let trail = null;
   let article = null;
   let webPageSchema = null;
   let faqSchema = null;
   let itemListSchema = null;
+  let organizationSchema = null;
+  let websiteSchema = null;
   let thin = false; // a real page, but without enough of its own content to index
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const shopMatch = path.match(/^\/shop(?:\/([^/]+))?(?:\/([^/]+))?$/);
@@ -265,6 +271,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       const pImg = productImage(p);
       if (pImg) {
         image = pImg.startsWith("http") ? pImg : `${SITE}${pImg}`;
+        if (pImg.startsWith("/") && /\.(?:png|jpe?g)$/i.test(pImg)) socialImage = `${SITE}${pImg}`;
       }
 
       // Schema.org Product structured data
@@ -274,28 +281,14 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         "name": p.name,
         "image": [image],
         "description": p.desc || desc,
-        "sku": p.sku,
-        "mpn": p.sku,
+        ...(p.sku ? { "sku": p.sku, "mpn": p.sku } : {}),
         "category": p.categorySlug || p.category || "Commercial Vehicle Parts",
-        "brand": {
-          "@type": "Brand",
-          "name": p.brand || "Aurex"
-        },
+        "brand": { "@id": ORGANIZATION_ID },
       };
 
-      // Review & Aggregate Rating Rich Snippets (enables Google golden stars in SERP)
-      if (p.rating && p.reviews > 0) {
-        productSchema.aggregateRating = {
-          "@type": "AggregateRating",
-          "ratingValue": p.rating,
-          "reviewCount": p.reviews,
-          "bestRating": "5",
-          "worstRating": "1"
-        };
-      }
-
-      // Price-on-application parts have no public price; publishing "0" would be wrong.
-      if (p.price != null) {
+      // Price-on-application parts have no public price; publishing zero or invalid prices would be wrong.
+      const price = Number(p.price);
+      if (p.price != null && Number.isFinite(price) && price > 0) {
         const isOutOfStock = /out of stock/i.test(p.stockStatus || "");
         const isPreOrder = /built to order|order/i.test(p.stockStatus || "");
         const availability = isOutOfStock
@@ -308,26 +301,24 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "@type": "Offer",
           "url": `${SITE}${canonicalPath}`,
           "priceCurrency": "AUD",
-          "price": p.price,
-          "priceValidUntil": "2027-12-31",
+          "price": price,
           "itemCondition": "https://schema.org/NewCondition",
           "availability": availability,
-          "seller": {
-            "@type": "AutoPartsStore",
-            "@id": `${SITE}/#store`,
-            "name": "Aurex Truck Parts Australia"
-          },
+          "seller": { "@id": ORGANIZATION_ID },
           "hasMerchantReturnPolicy": {
             "@type": "MerchantReturnPolicy",
             "applicableCountry": "AU",
             "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
             "merchantReturnDays": 30,
             "returnMethod": ["https://schema.org/ReturnByMail", "https://schema.org/ReturnInStore"],
-            // Policies page: change-of-mind return freight is at the customer's cost.
-            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
+            "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+            "merchantReturnLink": `${SITE}/returns`
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU" },
+            "description": "Road and express freight are quoted live at checkout by postcode; free Click & Collect is available from Campbellfield VIC. Oversized freight is quoted separately."
           }
-          // No shippingDetails: freight is a live Transdirect quote per postcode, so there is
-          // no fixed rate or delivery time to declare, and a guessed one shows in Google results.
         };
       }
       trail = [["Home", "/"], ["Shop", "/shop"]];
@@ -353,8 +344,9 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         desc = a.seo?.metaDescription || a.excerpt || a.summary || desc;
         if (a.seo?.keywords) keywords = a.seo.keywords;
         const rawImg = (typeof a.coverImage === "string" && a.coverImage) || a.coverImage?.url || (typeof a.img === "string" && a.img) || a.img?.url;
-        if (rawImg) {
-          image = rawImg.startsWith("http") ? rawImg : `${SITE}${rawImg.startsWith("/") ? "" : "/"}${rawImg}`;
+        if (rawImg && /^\/[^?#]*\.(?:png|jpe?g)$/i.test(rawImg)) {
+          image = `${SITE}${rawImg}`;
+          socialImage = image;
         }
         trail = [["Home", "/"], ["Blogs", "/blogs"], [a.title, canonicalPath]];
         const published = a.publishedAt ? String(a.publishedAt).slice(0, 10) : isoDate(a.date);
@@ -365,8 +357,8 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "headline": a.title,
           "description": fitDescription(desc),
           ...(published && { "datePublished": published, "dateModified": modified || published }),
-          "author": { "@type": "Organization", "name": BASE, "url": `${SITE}/` },
-          "publisher": { "@id": `${SITE}/#store` },
+          "author": { "@id": ORGANIZATION_ID },
+          "publisher": { "@id": ORGANIZATION_ID },
           "mainEntityOfPage": SITE + canonicalPath,
           "image": [image],
         };
@@ -408,8 +400,9 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         title = branded(gMetaTitle);
         desc = gDesc || desc;
         const rawImg = (typeof g.coverImage === "string" && g.coverImage) || g.coverImage?.url || (typeof g.img === "string" && g.img) || g.img?.url;
-        if (rawImg) {
-          image = rawImg.startsWith("http") ? rawImg : `${SITE}${rawImg.startsWith("/") ? "" : "/"}${rawImg}`;
+        if (rawImg && /^\/[^?#]*\.(?:png|jpe?g)$/i.test(rawImg)) {
+          image = `${SITE}${rawImg}`;
+          socialImage = image;
         }
         const gDate = g.updated || (g.updatedAt ? String(g.updatedAt).slice(0, 10) : g.publishedAt ? String(g.publishedAt).slice(0, 10) : undefined);
         trail = [["Home", "/"], ["Blogs", "/blogs"], [g.title, path]];
@@ -419,8 +412,8 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "headline": g.title,
           "description": fitDescription(desc),
           ...(gDate && { "datePublished": gDate, "dateModified": gDate }),
-          "author": { "@type": "Organization", "name": BASE, "url": `${SITE}/` },
-          "publisher": { "@id": `${SITE}/#store` },
+          "author": { "@id": ORGANIZATION_ID },
+          "publisher": { "@id": ORGANIZATION_ID },
           "mainEntityOfPage": SITE + path,
           "image": [image],
         };
@@ -457,6 +450,60 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
 
   // Homepage WebPage and FAQPage schemas
   if (path === "/") {
+    organizationSchema = {
+      "@context": "https://schema.org",
+      "@type": ["Organization", "LocalBusiness", "AutoPartsStore"],
+      "@id": ORGANIZATION_ID,
+      "name": COMPANY.name,
+      "legalName": COMPANY.legalName,
+      "taxID": COMPANY.abn.replace(/\s/g, ""),
+      "url": `${SITE}/`,
+      "logo": `${SITE}/logo.jpeg`,
+      "image": `${SITE}/images/web/aurex-trade-counter.jpg`,
+      "description": "Australian truck and trailer parts supplier with a physical trade counter and warehouse in Campbellfield, Melbourne, offering hydraulic tail lifts, trailer hardware, truck body parts and fleet accessories.",
+      "telephone": COMPANY.phone.replace(/\s/g, ""),
+      "email": COMPANY.email,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "77 Capital Link Drive",
+        "addressLocality": "Campbellfield",
+        "addressRegion": "VIC",
+        "postalCode": "3061",
+        "addressCountry": "AU"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": -37.6698, "longitude": 144.9572 },
+      "hasMap": "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
+      "sameAs": ["https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061"],
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "17:00"
+      }],
+      "priceRange": "$$",
+      "currenciesAccepted": "AUD",
+      "paymentAccepted": "Cash, Credit Card, EFTPOS, Direct Bank Transfer, 30-Day Fleet Trade Account",
+      "areaServed": [
+        { "@type": "City", "name": "Campbellfield" },
+        { "@type": "City", "name": "Melbourne" },
+        { "@type": "AdministrativeArea", "name": "Victoria" },
+        { "@type": "Country", "name": "Australia" }
+      ]
+    };
+    websiteSchema = {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      "name": COMPANY.name,
+      "url": `${SITE}/`,
+      "publisher": { "@id": ORGANIZATION_ID },
+      "inLanguage": "en-AU",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": `${SITE}/shop?q={search_term_string}`,
+        "query-input": "required name=search_term_string"
+      }
+    };
     webPageSchema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -464,7 +511,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       "name": "Truck & Trailer Parts, Tail Lifts & Accessories | Aurex",
       "url": `${SITE}/`,
       "isPartOf": { "@id": `${SITE}/#website` },
-      "about": [{ "@id": `${SITE}/#store` }, { "@id": `${SITE}/#onlinestore` }],
+      "about": [{ "@id": ORGANIZATION_ID }],
       "inLanguage": "en-AU"
     };
 
@@ -505,6 +552,8 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
   const robots = notFound || NOINDEX.test(path) ? "noindex, nofollow" : thin ? "noindex, follow" : "index, follow";
 
   const schemas = [
+    organizationSchema && { id: "organization-jsonld", data: organizationSchema },
+    websiteSchema && { id: "website-jsonld", data: websiteSchema },
     productSchema && { id: "product-jsonld", data: productSchema },
     trail && !notFound && !thin && { id: "breadcrumb-jsonld", data: breadcrumbList(trail) },
     article && { id: "article-jsonld", data: article },
@@ -519,5 +568,5 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
     .filter((k) => !/same[- ]day/i.test(k))
     .join(",");
 
-  return { title, desc: fitDescription(desc), keywords, image, robots, canonical: SITE + canonicalPath, schemas };
+  return { title, desc: fitDescription(desc), keywords, image: socialImage, robots, canonical: SITE + canonicalPath, schemas };
 }

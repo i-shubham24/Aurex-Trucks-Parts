@@ -11,8 +11,15 @@ export function normalizeProduct(p) {
   if (!p) return null;
 
   const sku = p.sku ? p.sku.toUpperCase() : '';
-  const isEnquiry = p.pricing?.isPOA === true || p.price === null || p.pricing?.sellingPrice === 0;
-  const sellingPrice = isEnquiry ? null : (p.pricing?.sellingPrice ?? p.price ?? 0);
+  const rawSellingPrice = p.pricing?.sellingPrice ?? p.price;
+  const sellingPriceNumber = typeof rawSellingPrice === 'string' && rawSellingPrice.trim() !== ''
+    ? Number(rawSellingPrice)
+    : rawSellingPrice;
+  const hasFixedPrice = typeof sellingPriceNumber === 'number'
+    && Number.isFinite(sellingPriceNumber)
+    && sellingPriceNumber > 0;
+  const isEnquiry = p.pricing?.isPOA === true || p.price === null || !hasFixedPrice;
+  const sellingPrice = isEnquiry ? null : sellingPriceNumber;
   const categorySlug = p.categorySlug || (typeof p.category === 'object' ? p.category?.slug : p.category) || '';
 
   const firstImg = Array.isArray(p.images) && p.images[0]
@@ -34,7 +41,7 @@ export function normalizeProduct(p) {
     pricing: {
       ...(p.pricing || {}),
       mrp: isEnquiry ? null : (p.pricing?.mrp ?? sellingPrice ?? 0),
-      sellingPrice: isEnquiry ? null : (p.pricing?.sellingPrice ?? sellingPrice ?? 0),
+      sellingPrice: isEnquiry ? null : sellingPrice,
       tradePrice: isEnquiry ? null : (p.pricing?.tradePrice || 0),
       isPOA: isEnquiry,
     },

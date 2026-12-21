@@ -18,11 +18,14 @@ import { getPageMeta, SITE } from "../src/seo/meta.js";
 import { normalizeProduct } from "../src/api/normalizers/product.normalizer.js";
 import { normalizeCategory } from "../src/api/normalizers/category.normalizer.js";
 import { GUIDE_COVER, productImage } from "../src/data/images.js";
-import { NEWS } from "../src/data/content.js";
+import { EXPANDED_ARTICLE_SLUGS, NEWS } from "../src/data/content.js";
 import { COMPANY, CONTACT_LOCAL, FAQS } from "../src/data/company.js";
 import { formatAUD } from "../src/data/products.js";
 import { CATEGORY_CONTENT, CATEGORY_NAMES, HOME_CONTENT, SUB_CONTENT, subSlug } from "../src/data/seoContent.js";
-import { GUIDES, guideFor } from "../src/data/guides.js";
+import { EXPANDED_GUIDE_SLUGS, GUIDES, GUIDE_TABLE_CAPTIONS, guideFor } from "../src/data/guides.js";
+import { guideContentFor } from "../src/data/guideBodies.js";
+import { NEWS as ARTICLE_BODIES } from "../src/data/articleBodies.js";
+import { EDITORIAL_REFERENCES } from "../src/data/editorialReferences.js";
 
 const API = (process.env.PRERENDER_API_URL || "https://truck-parts-api.vercel.app/api/v1").replace(/\/$/, "");
 const STATIC_PAGES = ["/about", "/contact", "/policies", "/shipping", "/returns", "/warranty", "/terms", "/privacy", "/tail-lift-enquiry", "/track", "/thank-you"];
@@ -35,10 +38,32 @@ const esc = (value) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
-const priceText = (p) => (p.price == null ? "Price on application: request a quote" : `$${p.price.toFixed(2)} AUD`);
-const productLink = (p) => `<a href="/product/${encodeURIComponent(p.slug || p.sku)}">${esc(p.name)}</a> (${esc(p.sku)}) ${esc(priceText(p))}`;
+const priceText = (p) => {
+  const formatted = formatAUD(p.price);
+  return formatted === "Enquire Price" ? "Price on application: request a quote" : formatted;
+};
+const productLink = (p) => `<a href="/product/${encodeURIComponent(p.slug || p.sku)}" aria-label="${esc(p.name)} (part ${esc(p.sku)})">${esc(p.name)}</a> (${esc(p.sku)}) ${esc(priceText(p))}`;
 const linkList = (links) => `<ul>${links.map(([label, to]) => `<li><a href="${esc(to)}">${esc(label)}</a></li>`).join("")}</ul>`;
+const editorialReferenceList = (slug, existingUrls = []) => {
+  const existing = new Set(existingUrls);
+  const references = (EDITORIAL_REFERENCES[slug] || []).filter((reference) => !existing.has(reference.href));
+  if (!references.length) return "";
+  return `<section><h2>References and related parts</h2><ul>${references.map((reference) =>
+    `<li><a href="${esc(reference.href)}"${reference.external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(reference.label)}</a></li>`
+  ).join("")}</ul></section>`;
+};
 const crumbs = (trail) => `<nav aria-label="Breadcrumb">${trail.map(([label, to], i) => (i < trail.length - 1 ? `<a href="${esc(to)}">${esc(label)}</a>` : esc(label))).join(" › ")}</nav>`;
+const publishedDate = (post) => {
+  if (post.publishedAt) return String(post.publishedAt).slice(0, 10);
+  if (!post.date) return "";
+  const date = new Date(`${post.date} 12:00 UTC`);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 10);
+};
+const visibleDate = (iso) => {
+  if (!iso) return "";
+  const date = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
+};
 
 /* One retry after a short pause: a busy API (rate limit, cold start) shouldn't cost a page its snapshot. */
 async function getJson(url, retries = 1) {
@@ -78,6 +103,9 @@ function pageHtml(template, pathname, { product = null, blog = null, items = nul
   const head = [
     canonical && `<link rel="canonical" href="${esc(meta.canonical)}" />`,
     canonical && `<meta property="og:url" content="${esc(meta.canonical)}" />`,
+    pathname.startsWith("/guides/") && GUIDE_COVER[pathname.slice("/guides/".length)]?.src
+      ? `<link rel="preload" as="image" href="${esc(GUIDE_COVER[pathname.slice("/guides/".length)].src)}" fetchpriority="high" />`
+      : null,
     // Same ids PageMeta uses, so the app updates these scripts instead of adding second copies.
     ...meta.schemas.map((s) => `<script type="application/ld+json" id="${s.id}">${jsonLd(s.data)}</script>`),
   ].filter(Boolean);
@@ -105,7 +133,7 @@ function frame(categories, main) {
     + `<footer><p>${esc(COMPANY.name)} (${esc(COMPANY.legalName)}), ABN ${esc(COMPANY.abn)}</p>`
     + `<p>${esc(COMPANY.address)}</p>`
     + `<p>Phone <a href="${esc(COMPANY.phoneHref)}">${esc(COMPANY.phone)}</a> · Email <a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></p>`
-    + `<p>Trading hours: ${esc(COMPANY.hours)}</p></footer>`;
+    + `<p>Trading hours: ${esc(COMPANY.hours)}</p><p><a href="/privacy">Privacy Policy</a></p></footer>`;
 }
 
 /* Notes, FAQs and guide links, as on the category and type pages (ShelfContent in Shop.jsx). */
@@ -129,7 +157,7 @@ function productBody(p, category, related) {
   return crumbs(trail)
     + `<h1>${esc(p.name)}</h1>`
     + `<p>Part number ${esc(p.sku)}${p.sub ? ` · ${esc(p.sub)}` : ""}</p>`
-    + (img ? `<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" />` : "")
+    + (img ? `<img src="${esc(img)}" alt="${esc(p.name)}" width="800" height="600" loading="eager" fetchpriority="high" decoding="async" />` : "")
     + `<p><strong>${esc(priceText(p))}</strong> · ${esc(p.stockStatus)}</p>`
     + (p.desc && p.desc !== p.name ? `<p>${esc(p.desc)}</p>` : "")
     + (p.fit ? `<p>Fits: ${esc(p.fit)}</p>` : "")
@@ -138,31 +166,46 @@ function productBody(p, category, related) {
 }
 
 function guideBody(g) {
+  const localGuide = guideContentFor(g.slug);
+  g = EXPANDED_GUIDE_SLUGS.has(g.slug) && localGuide?.body?.length
+    ? { ...g, body: localGuide.body }
+    : g.body?.length ? g : localGuide || g;
   const block = (b) => {
     if (b.h) return `<h2>${esc(b.h)}</h2>`;
     if (b.p) return `<p>${esc(b.p)}</p>`;
     if (b.list) return `<ul>${b.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>`;
-    if (b.table) return `<table><thead><tr>${b.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table>`;
+    if (b.table) {
+      const caption = b.caption || GUIDE_TABLE_CAPTIONS[g.slug];
+      return `<table><thead><tr>${b.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table>${caption ? `<p>${esc(caption)}</p>` : ""}`;
+    }
     if (b.note) return `<aside><p>${esc(b.note)}</p></aside>`;
     if (b.links) return linkList(b.links.map((l) => [l.label, l.to]));
     return "";
   };
   return crumbs([["Home", "/"], ["Blogs", "/blogs"], [g.title]])
     + `<article><h1>${esc(g.title)}</h1><p>Updated ${esc(g.updated)} · Aurex trade counter, Campbellfield VIC</p>`
-    + (GUIDE_COVER[g.slug] ? `<img src="${esc(GUIDE_COVER[g.slug].src)}" alt="${esc(GUIDE_COVER[g.slug].alt)}" width="1600" height="900" />` : "")
+    + (GUIDE_COVER[g.slug] ? `<img src="${esc(GUIDE_COVER[g.slug].src)}" alt="${esc(GUIDE_COVER[g.slug].alt)}" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />` : "")
     + g.body.map(block).join("")
     + (g.sources.length ? `<h2>Source</h2>${linkList(g.sources.map((s) => [s.label, s.url]))}` : "")
+    + editorialReferenceList(g.slug, g.sources.map((source) => source.url))
     + "</article>";
 }
 
 function articleBody(post) {
-  const sections = (Array.isArray(post.body) ? post.body : []).map((b) =>
+  const localPost = ARTICLE_BODIES.find((item) => item.slug === post.slug);
+  const fullPost = EXPANDED_ARTICLE_SLUGS.has(post.slug) && localPost?.body?.length
+    ? { ...post, body: localPost.body }
+    : post.body?.length ? post : localPost || post;
+  const sections = (Array.isArray(fullPost.body) ? fullPost.body : []).map((b) =>
     (b.h ? `<h2>${esc(b.h)}</h2>` : "")
     + (b.p ? `<p>${esc(b.p)}</p>` : "")
     + (Array.isArray(b.list) ? `<ul>${b.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : ""));
-  return `<article><h1>${esc(post.title)}</h1>`
-    + ((post.summary || post.excerpt) ? `<p>${esc(post.summary || post.excerpt)}</p>` : "")
-    + (sections.length ? sections.join("") : post.content ? `<p>${esc(post.content)}</p>` : "")
+  const date = publishedDate(fullPost);
+  return `<article><h1>${esc(fullPost.title)}</h1>`
+    + (date ? `<p><time datetime="${esc(date)}">${esc(visibleDate(date))}</time></p>` : "")
+    + ((fullPost.summary || fullPost.excerpt) ? `<p>${esc(fullPost.summary || fullPost.excerpt)}</p>` : "")
+    + (sections.length ? sections.join("") : fullPost.content ? `<p>${esc(fullPost.content)}</p>` : "")
+    + editorialReferenceList(fullPost.slug)
     + "</article>"
     // Mirrors Article.jsx, which ends each story with the parts guides.
     + `<h2>Parts guides</h2>${linkList(GUIDES.map((g) => [g.title, `/guides/${g.slug}`]))}`;
@@ -199,6 +242,7 @@ async function write(outDir, pathname, html) {
  */
 export async function writeShellPages(outDir) {
   let template = await readFile(path.join(outDir, "index.html"), "utf8");
+  template = template.replace(/<!-- Organization & Local Business Schema -->[\s\S]*?<\/script>\s*/, "");
   if (/<div id="root">[\s\S]*?<\/div>/.test(template)) {
     template = template.replace(/<div id="root">[\s\S]*?<\/div>/, '<div id="root"></div>');
   }

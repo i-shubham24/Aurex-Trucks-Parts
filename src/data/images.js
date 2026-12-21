@@ -60,15 +60,15 @@ export const PHOTO = {
 /* Drawn covers (public/images/covers) for the guides and the launch stock notes, so they don't
    repeat the hero, category and product photos. */
 export const GUIDE_COVER = {
-  "rear-marking-plates-vsb12": { src: "/images/covers/guide-rear-marking-plates.svg", alt: "Diagram of a trailer rear showing rear marking plates and the DO NOT OVERTAKE TURNING VEHICLE sign" },
-  "truck-trailer-door-hardware": { src: "/images/covers/guide-door-hardware.svg", alt: "Diagram of truck rear doors showing cam door gear, keepers, handles, strap hinges and door seals" },
-  "frp-honeycomb-vs-plywood-vs-xps-panels": { src: "/images/covers/guide-body-panels.svg", alt: "Cross-sections of FRP honeycomb, FRP plywood and XPS insulated truck body panels" },
-  "choosing-a-tail-lift": { src: "/images/covers/guide-tail-lift.svg", alt: "Side view of a rigid truck with a tail lift lowered, showing lift height and load centre" },
+  "rear-marking-plates-vsb12": { src: "/images/covers/guide-rear-marking-plates.svg", alt: "Trailer rear with rear marking plates and a DO NOT OVERTAKE TURNING VEHICLE sign" },
+  "truck-trailer-door-hardware": { src: "/images/covers/guide-door-hardware.svg", alt: "Truck rear doors with cam door gear, keepers, handles, strap hinges and seals" },
+  "frp-honeycomb-vs-plywood-vs-xps-panels": { src: "/images/covers/guide-body-panels.svg", alt: "FRP honeycomb, FRP plywood and XPS insulated truck body panel cores" },
+  "choosing-a-tail-lift": { src: "/images/covers/guide-tail-lift.svg", alt: "Rigid truck with a lowered tail lift, showing lift height and load centre" },
   "adr-84-side-guards-lateral-protection": { src: "/images/web/hero-roadtrain.webp", alt: "Australian heavy combination truck outfitted with chassis side guard lateral protection rails" },
-  "cargo-track-e-track-f-track-q-track-guide": { src: "/images/covers/news-tracks-fittings.svg", alt: "Illustration of cargo load restraint track profiles, shoring fittings and recessed lashing rings" },
-  "tipper-tailgate-hinges-grain-locks-guide": { src: "/images/covers/news-hinges-latches.svg", alt: "Illustration of heavy tipper gudgeon hinges, grain lock bolts and commercial tailgate hardware" },
+  "cargo-track-e-track-f-track-q-track-guide": { src: "/images/covers/news-tracks-fittings.svg", alt: "Cargo load restraint track profiles, shoring fittings and recessed lashing rings" },
+  "tipper-tailgate-hinges-grain-locks-guide": { src: "/images/covers/news-hinges-latches.svg", alt: "Heavy tipper gudgeon hinges, grain lock bolts and commercial tailgate hardware" },
   "curtainsider-tautliner-gates-tensioners-guide": { src: "/images/web/hero-trailer-parts-yellow.webp", alt: "Curtainsider trailer and tautliner truck body hardware including tensioners and side gates" },
-  "truck-toolboxes-latches-wheel-nut-accessories": { src: "/images/covers/news-toolbox-hardware.svg", alt: "Illustration of lockable truck steel tool box, flush paddle locks, latches and buffers" },
+  "truck-toolboxes-latches-wheel-nut-accessories": { src: "/images/covers/news-toolbox-hardware.svg", alt: "Lockable truck steel tool box, flush paddle locks, latches and buffers" },
 };
 
 /* Article covers: a scene that matches the story rather than a product cut-out.

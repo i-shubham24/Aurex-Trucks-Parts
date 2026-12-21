@@ -1,8 +1,10 @@
 import { Link, useParams } from "react-router-dom";
-import { GUIDES, guideFor } from "../data/guides";
+import { useEffect, useState } from "react";
+import { EXPANDED_GUIDE_SLUGS, GUIDES, GUIDE_TABLE_CAPTIONS, guideFor } from "../data/guides";
 import { GUIDE_COVER } from "../data/images";
 import { useBlog, useBlogs } from "../hooks/api/useBlogs";
 import SafeImage from "../components/SafeImage";
+import { EDITORIAL_REFERENCES } from "../data/editorialReferences";
 
 const updatedOn = (iso) => {
   if (!iso) return "";
@@ -11,7 +13,7 @@ const updatedOn = (iso) => {
   return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
 };
 
-function Block({ b }) {
+function Block({ b, defaultCaption }) {
   if (b.h) return <h2 className="pt-3 text-xl font-extrabold tracking-tight">{b.h}</h2>;
   if (b.p) return <p className="text-[15px] leading-7 text-steel">{b.p}</p>;
   if (b.list) {
@@ -23,22 +25,25 @@ function Block({ b }) {
   }
   if (b.table) {
     return (
-      <div className="overflow-x-auto rounded-md border border-line">
-        <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-          <thead className="bg-mist text-ink">
-            <tr>{b.table.head.map((h) => <th key={h} scope="col" className="px-3 py-2 font-bold">{h}</th>)}</tr>
-          </thead>
-          <tbody>
-            {b.table.rows.map((row) => (
-              <tr key={row.join("|")} className="border-t border-line align-top">
-                {row.map((cell, i) => i === 0
-                  ? <th key={i} scope="row" className="px-3 py-2 font-bold text-ink">{cell}</th>
-                  : <td key={i} className="px-3 py-2 text-steel">{cell}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <>
+        <div className="overflow-x-auto rounded-md border border-line">
+          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+            <thead className="bg-mist text-ink">
+              <tr>{b.table.head.map((h) => <th key={h} scope="col" className="px-3 py-2 font-bold">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {b.table.rows.map((row) => (
+                <tr key={row.join("|")} className="border-t border-line align-top">
+                  {row.map((cell, i) => i === 0
+                    ? <th key={i} scope="row" className="px-3 py-2 font-bold text-ink">{cell}</th>
+                    : <td key={i} className="px-3 py-2 text-steel">{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {(b.caption || defaultCaption) && <p className="mt-1 text-xs text-faint">{b.caption || defaultCaption}</p>}
+      </>
     );
   }
   if (b.note) return <aside className="rounded-md border-l-4 border-gold bg-gold/10 px-4 py-3 text-sm leading-6 text-ink">{b.note}</aside>;
@@ -61,7 +66,7 @@ function Block({ b }) {
 export function GuideCard({ g, size = "md" }) {
   const cover = GUIDE_COVER[g.slug];
   const imgSrc = g.coverImage || g.img || cover?.src;
-  const imgAlt = cover?.alt || g.title;
+  const imgAlt = cover?.alt || "";
   const descText = g.description || g.excerpt || g.summary;
   const dateIso = g.updated || (g.publishedAt ? String(g.publishedAt).slice(0, 10) : g.updatedAt ? String(g.updatedAt).slice(0, 10) : "");
   return (
@@ -78,11 +83,39 @@ export function GuideCard({ g, size = "md" }) {
 
 export default function Guide() {
   const { slug } = useParams();
+  const [staticGuideResult, setStaticGuideResult] = useState({ slug: null, guide: null, error: false });
   const { data: blogData } = useBlog(slug);
   const { data: allBlogsData } = useBlogs({ limit: 100 });
   const staticGuide = guideFor(slug);
+  useEffect(() => {
+    let active = true;
+    if (!staticGuide) return () => { active = false; };
+    import("../data/guideBodies.js").then(({ guideContentFor }) => {
+      if (active) setStaticGuideResult({ slug, guide: guideContentFor(slug), error: false });
+    }).catch((error) => {
+      console.error("Could not load the guide body.", error);
+      if (active) setStaticGuideResult({ slug, guide: null, error: true });
+    });
+    return () => {
+      active = false;
+    };
+  }, [slug, staticGuide]);
+  const staticGuideContent = staticGuideResult.slug === slug ? staticGuideResult.guide : null;
+  const staticGuideError = staticGuideResult.slug === slug && staticGuideResult.error;
   const cmsGuide = blogData?.blog?.type === "GUIDE" ? blogData.blog : null;
-  const guide = cmsGuide || staticGuide;
+  const preferExpandedLocalBody = EXPANDED_GUIDE_SLUGS.has(slug) && staticGuideContent?.body?.length > 0;
+  const guide = cmsGuide
+    ? {
+        ...staticGuideContent,
+        ...staticGuide,
+        ...cmsGuide,
+        ...(preferExpandedLocalBody
+          ? { body: staticGuideContent.body }
+          : !cmsGuide.body?.length && staticGuideContent?.body
+            ? { body: staticGuideContent.body }
+            : {}),
+      }
+    : staticGuideContent || staticGuide;
 
   if (!guide) {
     return (
@@ -98,9 +131,12 @@ export default function Guide() {
   const others = guidePool.filter((g) => g.slug !== guide.slug);
   const cover = GUIDE_COVER[guide.slug];
   const heroSrc = guide.coverImage || guide.img || cover?.src;
-  const heroAlt = cover?.alt || guide.title;
+  const heroAlt = cover?.alt || "";
   const guideDate = guide.updated || (guide.updatedAt ? String(guide.updatedAt).slice(0, 10) : guide.publishedAt ? String(guide.publishedAt).slice(0, 10) : "");
   const sources = guide.sources || staticGuide?.sources || [];
+  const sourceUrls = new Set(sources.map((source) => source.url));
+  const editorialReferences = (EDITORIAL_REFERENCES[slug] || [])
+    .filter((reference) => !reference.external || !sourceUrls.has(reference.href));
 
   return (
     <main>
@@ -114,9 +150,10 @@ export default function Guide() {
         <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint">
           {guideDate ? `Updated ${updatedOn(guideDate)} · ` : ""}Aurex trade counter, Campbellfield VIC
         </p>
-        {heroSrc && <SafeImage src={heroSrc} alt={heroAlt} width="1600" height="900" decoding="async" className="mt-5 aspect-[16/9] w-full rounded-md object-cover" fallbackIconSize={32} />}
+        {heroSrc && <SafeImage src={heroSrc} alt={heroAlt} width="1600" height="900" loading="eager" fetchPriority="high" decoding="async" className="mt-5 aspect-[16/9] w-full rounded-md object-cover" fallbackIconSize={32} />}
         <div className="mt-6 space-y-4">
-          {Array.isArray(guide.body) && guide.body.map((b, k) => <Block key={k} b={b} />)}
+          {staticGuideError && <p role="alert" className="text-sm font-semibold text-red-600">The guide body could not be loaded. Please refresh the page.</p>}
+          {Array.isArray(guide.body) && guide.body.map((b, k) => <Block key={k} b={b} defaultCaption={GUIDE_TABLE_CAPTIONS[slug]} />)}
         </div>
         {sources.length > 0 && (
           <div className="mt-8 border-t border-line pt-4 text-sm text-steel">
@@ -128,6 +165,22 @@ export default function Guide() {
             </ul>
             <p className="mt-2 text-xs text-faint">This guide summarises the source document. Where they differ, the source document applies.</p>
           </div>
+        )}
+        {editorialReferences.length > 0 && (
+          <section className="mt-6 border-t border-line pt-4 text-sm text-steel">
+            <h2 className="font-extrabold text-ink">References and related parts</h2>
+            <ul className="mt-2 space-y-1">
+              {editorialReferences.map((reference) => (
+                <li key={reference.href}>
+                  {reference.external ? (
+                    <a href={reference.href} target="_blank" rel="noopener noreferrer" className="text-navy underline">{reference.label}</a>
+                  ) : (
+                    <Link to={reference.href} className="text-navy underline">{reference.label}</Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-md bg-ink p-5 text-white">
           <p className="text-[15px] font-extrabold">Not sure which part fits?</p>

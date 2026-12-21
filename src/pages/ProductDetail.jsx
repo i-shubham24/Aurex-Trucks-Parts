@@ -38,6 +38,11 @@ function ProductImageZoom({ src, alt, isTailLift }) {
         src={src}
         alt={alt}
         cdnWidth={800}
+        width={800}
+        height={600}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
         style={{
           transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
           transform: isHovered ? "scale(2.2)" : "scale(1)",
@@ -116,9 +121,9 @@ const SIZE_FAMILIES = [
     skus: ['ATP-TP-11', 'ATP-TP-12', 'ATP-TP-13'],
     label: 'Available Frame Width Sizes',
     options: [
-      { sku: 'ATP-TP-13', name: '1250mm (W)', price: '$141' },
-      { sku: 'ATP-TP-11', name: '1995mm (W)', price: '$170' },
-      { sku: 'ATP-TP-12', name: '2045mm (W)', price: '$179' },
+      { sku: 'ATP-TP-13', name: '1250mm (W)', price: 'A$141' },
+      { sku: 'ATP-TP-11', name: '1995mm (W)', price: 'A$170' },
+      { sku: 'ATP-TP-12', name: '2045mm (W)', price: 'A$179' },
     ]
   },
   // 2. Cam Door Lock Kit Configurations (PI-GLYHM26091414-1)
@@ -126,9 +131,9 @@ const SIZE_FAMILIES = [
     skus: ['ATP-TP-01', 'ATP-TP-02', 'ATP-TP-03'],
     label: 'Available Kit Configurations',
     options: [
-      { sku: 'ATP-TP-01', name: 'Steel (With Handle)', price: '$102' },
-      { sku: 'ATP-TP-02', name: 'Steel (Less Handle)', price: '$86' },
-      { sku: 'ATP-TP-03', name: '304 Stainless Steel', price: '$160' },
+      { sku: 'ATP-TP-01', name: 'Steel (With Handle)', price: 'A$102' },
+      { sku: 'ATP-TP-02', name: 'Steel (Less Handle)', price: 'A$86' },
+      { sku: 'ATP-TP-03', name: '304 Stainless Steel', price: 'A$160' },
     ]
   },
   // 3. Commercial Grab Handles (PI-GLYHM26091414-1)
@@ -136,8 +141,8 @@ const SIZE_FAMILIES = [
     skus: ['ATP-TP-21', 'ATP-TP-22'],
     label: 'Available Mounting Styles',
     options: [
-      { sku: 'ATP-TP-22', name: 'Zinc Plated (No Base)', price: '$10' },
-      { sku: 'ATP-TP-21', name: 'Stainless Steel (With Base)', price: '$10' },
+      { sku: 'ATP-TP-22', name: 'Zinc Plated (No Base)', price: 'A$10' },
+      { sku: 'ATP-TP-21', name: 'Stainless Steel (With Base)', price: 'A$10' },
     ]
   },
   // 4. Cargo Control End Fittings
@@ -145,8 +150,8 @@ const SIZE_FAMILIES = [
     skus: ['ATP-TP-16', 'ATP-TP-17'],
     label: 'Available End Fitting Types',
     options: [
-      { sku: 'ATP-TP-16', name: 'F-Track Fitting', price: '$25' },
-      { sku: 'ATP-TP-17', name: 'E/Q-Track Fitting', price: '$23' },
+      { sku: 'ATP-TP-16', name: 'F-Track Fitting', price: 'A$25' },
+      { sku: 'ATP-TP-17', name: 'E/Q-Track Fitting', price: 'A$23' },
     ]
   },
   // 5. Honeycomb 20mm Door Panels
@@ -183,11 +188,11 @@ const SIZE_FAMILIES = [
     skus: ['ATP-TP-29', 'ATP-TP-30', 'ATP-TP-31', 'ATP-TP-32', 'ATP-TP-33'],
     label: 'Available Seal Profile Sizes',
     options: [
-      { sku: 'ATP-TP-29', name: '20mm x 5M', price: '$46' },
-      { sku: 'ATP-TP-30', name: '25mm x 5M', price: '$48' },
-      { sku: 'ATP-TP-31', name: '30mm x 4M', price: '$46' },
-      { sku: 'ATP-TP-32', name: '55mm x 4.2M', price: '$60' },
-      { sku: 'ATP-TP-33', name: '85mm x 5M', price: '$70' },
+      { sku: 'ATP-TP-29', name: '20mm x 5M', price: 'A$46' },
+      { sku: 'ATP-TP-30', name: '25mm x 5M', price: 'A$48' },
+      { sku: 'ATP-TP-31', name: '30mm x 4M', price: 'A$46' },
+      { sku: 'ATP-TP-32', name: '55mm x 4.2M', price: 'A$60' },
+      { sku: 'ATP-TP-33', name: '85mm x 5M', price: 'A$70' },
     ]
   },
   // 8. Beauway Cantilever Tail Lifts
@@ -510,7 +515,7 @@ export default function ProductDetail() {
                     idx === activeImgIdx ? "border-gold ring-2 ring-gold/50" : "border-line opacity-70 hover:opacity-100"
                   }`}
                 >
-                  <img src={cld(imgSrc, 120)} alt={`${p.name} - thumbnail ${idx + 1}`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                  <img src={cld(imgSrc, 120)} alt={`${p.name} - thumbnail ${idx + 1}`} width={120} height={120} loading="lazy" decoding="async" className="h-full w-full object-contain" />
                 </button>
               ))}
             </div>
@@ -554,6 +559,8 @@ export default function ProductDetail() {
                 <img
                   src="/images/badges/australian-standard-certified.png"
                   alt="Australian Standard Certified Product Mark"
+                  width={72}
+                  height={72}
                   className="h-full w-full object-contain"
                   loading="eager"
                 />
@@ -627,7 +634,7 @@ export default function ProductDetail() {
                   const isCurrent = opt.sku === p.sku;
                   const targetSlug = matched?.slug || (isCurrent ? p.slug : null) || opt.sku;
                   const livePrice = matched
-                    ? (matched.price == null ? "POA" : `$${Number(matched.price).toFixed(2).replace(/\.00$/, "")}`)
+                    ? (matched.price == null ? "POA" : `A$${Number(matched.price).toFixed(2).replace(/\.00$/, "")}`)
                     : null;
                   return (
                     <Link
@@ -747,9 +754,9 @@ export default function ProductDetail() {
               ) : (
                 <div className="mt-3 flex flex-wrap items-stretch gap-2">
                   <span className="flex items-center rounded border border-line-dark bg-white">
-                    <button onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2.5 hover:bg-mist" aria-label="Decrease"><Minus size={15} /></button>
+                    <button onClick={() => setQty(Math.max(1, qty - 1))} className="px-3 py-2.5 hover:bg-mist" aria-label={`Decrease quantity for ${p.name}`}><Minus size={15} /></button>
                     <span className="tabular w-8 text-center text-sm font-extrabold">{qty}</span>
-                    <button onClick={() => setQty(qty + 1)} className="px-3 py-2.5 hover:bg-mist" aria-label="Increase"><Plus size={15} /></button>
+                    <button onClick={() => setQty(qty + 1)} className="px-3 py-2.5 hover:bg-mist" aria-label={`Increase quantity for ${p.name}`}><Plus size={15} /></button>
                   </span>
                   <button onClick={() => add(p, qty)} className="flex-1 rounded bg-gold px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-navy hover:text-white">Add to Cart</button>
                 </div>
@@ -790,6 +797,8 @@ export default function ProductDetail() {
                       <img
                         src="/images/badges/australian-standard-certified.png"
                         alt="Australian Standard Certified"
+                        width={80}
+                        height={80}
                         className="h-full w-full object-contain"
                       />
                     </div>
@@ -921,6 +930,8 @@ export default function ProductDetail() {
                     <img
                       src="/images/badges/australian-standard-certified.png"
                       alt="Australian Standard"
+                      width={56}
+                      height={56}
                       className="h-14 w-14 object-contain rounded-lg border border-slate-200 p-1 bg-white shrink-0 shadow-xs"
                     />
                     <div className="min-w-0 flex-1">
