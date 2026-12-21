@@ -26,7 +26,7 @@ export const DEFAULT_CATEGORIES = [
     slug: 'trailer-parts',
     count: 114,
     productCount: 114,
-    tag: 'From $3.40',
+    tag: 'From A$3.40',
     blurb: 'Door gear, hinges, tracks, seals, latches, safety signs and heavy hardware for Aussie trailers.',
     imageUrl: '/images/web/trailer-parts-category.webp',
     image: { url: '/images/web/trailer-parts-category.webp' }
@@ -37,7 +37,7 @@ export const DEFAULT_CATEGORIES = [
     slug: 'accessories',
     count: 16,
     productCount: 16,
-    tag: 'From $3.90',
+    tag: 'From A$3.90',
     blurb: 'Rubber buffers, steel toolboxes, chrome wheel nut covers, composite body panels and commercial vehicle accessories.',
     imageUrl: 'https://res.cloudinary.com/yltvvyl6/image/upload/v1791476759/aurex_truck_parts/categories/ACCESSORIES-CAT.jpg',
     image: { url: 'https://res.cloudinary.com/yltvvyl6/image/upload/v1791476759/aurex_truck_parts/categories/ACCESSORIES-CAT.jpg' }

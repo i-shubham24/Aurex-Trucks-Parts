@@ -12,7 +12,7 @@ export default function SafeImage({
   cdnWidth,
   ...props
 }) {
-  const safeAlt = (alt && alt.trim()) || "Aurex commercial truck and trailer parts";
+  const safeAlt = alt === "" ? "" : (alt && alt.trim()) || "Aurex commercial truck and trailer parts";
   const [imgSrc, setImgSrc] = useState(src);
   const [failed, setFailed] = useState(false);
 

@@ -84,7 +84,7 @@ export default function NewsIndex() {
                       <span className="block shrink-0 overflow-hidden bg-mist">
                         <SafeImage
                           src={img}
-                          alt={n.title}
+                          alt=""
                           loading="lazy"
                           className="aspect-[16/9] w-full object-cover"
                           fallbackIconSize={24}

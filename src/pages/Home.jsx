@@ -719,25 +719,9 @@ function HomeIntro() {
   );
 }
 
-/* FAQPage markup mirrors the visible FAQ word for word, and only on the page that shows it.
-   Rendered outside the lazy section so crawlers get it without scrolling. */
-function FaqSchema() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />;
-}
-
 export default function Home() {
   return (
     <main>
-      <FaqSchema />
       <Hero />
       <Tiles />
       <Arrivals />

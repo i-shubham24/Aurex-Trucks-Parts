@@ -1,20 +1,51 @@
 import { blogImage } from "../data/images";
 import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { NEWS } from "../data/content";
+import { EXPANDED_ARTICLE_SLUGS, NEWS } from "../data/content";
 import { GUIDES } from "../data/guides";
 import SafeImage from "../components/SafeImage";
 import { useBlog, useBlogs } from "../hooks/api/useBlogs";
 import { GuideCard } from "./Guides";
+import { EDITORIAL_REFERENCES } from "../data/editorialReferences";
 
 export default function Article() {
   const { slug } = useParams();
+  const [staticArticleResult, setStaticArticleResult] = useState({ slug: null, article: null, error: false });
 
   const { data: blogData, isLoading: blogLoading } = useBlog(slug);
   const { data: allBlogsData } = useBlogs({ limit: 100 });
 
-  // Fallback to static NEWS if API didn't return or while transitioning
-  const post = blogData?.blog || NEWS.find((n) => n.slug === slug);
+  const staticMetadata = NEWS.find((n) => n.slug === slug);
+  const editorialReferences = EDITORIAL_REFERENCES[slug] || [];
+  useEffect(() => {
+    let active = true;
+    if (!staticMetadata) return () => { active = false; };
+    import("../data/articleBodies.js").then(({ NEWS: articles }) => {
+      if (active) setStaticArticleResult({ slug, article: articles.find((article) => article.slug === slug) || null, error: false });
+    }).catch((error) => {
+      console.error("Could not load the article body.", error);
+      if (active) setStaticArticleResult({ slug, article: null, error: true });
+    });
+    return () => {
+      active = false;
+    };
+  }, [slug, staticMetadata]);
+
+  const staticArticle = staticArticleResult.slug === slug ? staticArticleResult.article : null;
+  const staticArticleError = staticArticleResult.slug === slug && staticArticleResult.error;
+  const preferExpandedLocalBody = EXPANDED_ARTICLE_SLUGS.has(slug) && staticArticle?.body?.length > 0;
+  const post = blogData?.blog
+    ? {
+        ...staticArticle,
+        ...blogData.blog,
+        ...(preferExpandedLocalBody
+          ? { body: staticArticle.body }
+          : !blogData.blog.body?.length && staticArticle?.body
+            ? { body: staticArticle.body }
+            : {}),
+      }
+    : staticArticle || staticMetadata;
 
   const nonGuideBlogs = (allBlogsData?.blogs || []).filter((b) => b.type !== "GUIDE");
   const others = (nonGuideBlogs.length > 0 ? nonGuideBlogs : NEWS)
@@ -45,6 +76,15 @@ export default function Article() {
   }
 
   const imageSrc = blogImage(post);
+  const parsedDate = post.date ? new Date(`${post.date} 12:00 UTC`) : null;
+  const publishedDate = post.publishedAt
+    ? String(post.publishedAt).slice(0, 10)
+    : parsedDate && !Number.isNaN(parsedDate.getTime())
+      ? parsedDate.toISOString().slice(0, 10)
+      : "";
+  const visibleDate = publishedDate
+    ? new Date(`${publishedDate}T00:00:00`).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })
+    : post.date;
 
   return (
     <main>
@@ -54,16 +94,17 @@ export default function Article() {
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-primary">{post.tag}</span>
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{post.date}</span>
+          {visibleDate && <time dateTime={publishedDate || undefined} className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-faint">{visibleDate}</time>}
         </div>
         <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight md:text-[40px]">{post.title}</h1>
         <p className="mt-2 text-[15px] leading-7 text-steel">{post.excerpt}</p>
         {imageSrc && (
           <div className="card-zoom mt-5 overflow-hidden rounded-md border border-line">
-            <SafeImage src={imageSrc} alt={post.title} className="aspect-[16/8] w-full object-cover" />
+            <SafeImage src={imageSrc} alt="" width="1200" height="600" loading="eager" fetchPriority="high" className="aspect-[16/8] w-full object-cover" />
           </div>
         )}
         <div className="mt-6 space-y-5">
+          {staticArticleError && <p role="alert" className="text-sm font-semibold text-red-600">The article body could not be loaded. Please refresh the page.</p>}
           {Array.isArray(post.body) && post.body.length > 0 ? (
             post.body.map((b, k) => (
               <section key={k}>
@@ -85,6 +126,22 @@ export default function Article() {
             <div className="text-[15px] leading-7 text-steel whitespace-pre-line">{post.content}</div>
           ) : null}
         </div>
+        {editorialReferences.length > 0 && (
+          <section className="mt-8 border-t border-line pt-4 text-sm text-steel">
+            <h2 className="font-extrabold text-ink">References and related parts</h2>
+            <ul className="mt-2 space-y-1">
+              {editorialReferences.map((reference) => (
+                <li key={reference.href}>
+                  {reference.external ? (
+                    <a href={reference.href} target="_blank" rel="noopener noreferrer" className="text-navy underline">{reference.label}</a>
+                  ) : (
+                    <Link to={reference.href} className="text-navy underline">{reference.label}</Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-md bg-ink p-5 text-white">
           <p className="text-[15px] font-extrabold">Talk specs with the counter?</p>
           <Link
@@ -109,7 +166,7 @@ export default function Article() {
               >
                 {cardImg && (
                   <span className="block overflow-hidden bg-mist">
-                    <img src={cardImg} alt={n.title} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                    <img src={cardImg} alt="" width="640" height="360" loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" />
                   </span>
                 )}
                 <span className="block p-4">

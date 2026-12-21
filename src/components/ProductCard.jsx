@@ -105,7 +105,7 @@ function CompareBtn({ p }) {
   return (
     <button
       onClick={() => toggleCompare(p.sku)}
-      aria-label="Compare"
+      aria-label={`Compare ${p.name} (part ${p.sku})`}
       title={on ? "Remove from compare" : "Add to compare"}
       className={`grid h-8 w-8 shrink-0 place-items-center rounded-md border transition-colors ${
         on
@@ -173,6 +173,7 @@ export default function ProductCard({ p, joined }) {
     >
       <Link
         to={targetUrl}
+        aria-label={`View ${p.name} (part ${p.sku})`}
         className={`relative block aspect-[4/3] overflow-hidden bg-white ${
           joined ? "" : "rounded-t-[5px]"
         }`}
@@ -188,7 +189,7 @@ export default function ProductCard({ p, joined }) {
             <span
               role="button"
               tabIndex={0}
-              aria-label={`Quick add ${p.name} to cart`}
+              aria-label={`Quick add ${p.name} (part ${p.sku}) to cart`}
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -213,7 +214,7 @@ export default function ProductCard({ p, joined }) {
             </span>
             <button
               type="button"
-              aria-label={isTailLift ? `Tail lift enquiry for ${p.name}` : `Direct Gmail enquiry for ${p.name}`}
+              aria-label={isTailLift ? `Tail lift enquiry for ${p.name} (part ${p.sku})` : `Direct Gmail enquiry for ${p.name} (part ${p.sku})`}
               title={isTailLift ? "Open Tail Lift Dedicated Enquiry Form" : "Direct Email Enquiry via Gmail (info@aurextruckparts.com.au)"}
               onClick={handleEnquiryClick}
               className="pointer-events-auto grid h-9 w-9 place-items-center rounded-md bg-white text-ink shadow transition-colors hover:bg-gold md:h-7 md:w-7"
@@ -228,7 +229,7 @@ export default function ProductCard({ p, joined }) {
         <p className="font-mono text-[11px] uppercase tracking-wide text-faint">
           {p.sub} . {p.sku}
         </p>
-        <Link to={targetUrl}>
+        <Link to={targetUrl} aria-label={`${p.name} (part ${p.sku})`}>
           <h3 className="mt-1 line-clamp-2 min-h-11 text-[15px] font-extrabold leading-snug text-ink transition-colors group-hover:text-navy hover:text-navy">
             {p.name}
           </h3>
