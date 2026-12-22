@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Phone,
   Mail,
@@ -16,6 +17,7 @@ import {
   FileText,
   Clock,
   Sparkles,
+  RefreshCw,
   X,
   ChevronRight,
   UserCheck,
@@ -23,6 +25,7 @@ import {
 import { useSite } from "../../store/site";
 import { AdminTitle, Empty } from "./AdminLayout";
 import { api, API_ON } from "../../lib/api";
+import { ADMIN_QUERY_KEYS, useAdminEnquiries } from "../../hooks/api/useAdminData";
 import { useNotification } from "../../store/notification";
 import SafeImage from "../../components/SafeImage";
 import { imgFor } from "../../data/images";
@@ -54,8 +57,18 @@ const getProductImage = (e) => {
 export default function Enquiries() {
   const { enquiries: siteEnquiries, setEnquiryStatus: updateSiteEnquiry } = useSite();
   const { notify } = useNotification();
-  const [list, setList] = useState(siteEnquiries);
-  const [loading, setLoading] = useState(false);
+  const queryClient = useQueryClient();
+  const { data: remoteEnquiries, isLoading, isFetching, error: enquiriesError, refetch } = useAdminEnquiries({
+    enabled: API_ON,
+  });
+  const list = API_ON ? (remoteEnquiries || []) : siteEnquiries;
+  const loading = API_ON && isLoading && !remoteEnquiries;
+  const setList = (updater) => {
+    queryClient.setQueryData(ADMIN_QUERY_KEYS.enquiries(), (prev = []) =>
+      typeof updater === "function" ? updater(prev) : updater
+    );
+    queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.dashboard() });
+  };
   const [activeTab, setActiveTab] = useState("ALL"); // ALL, TAIL_LIFT, GENERAL
   const [statusFilter, setStatusFilter] = useState("ALL"); // ALL, New, Replied, Quoted, Closed
   const [searchQuery, setSearchQuery] = useState("");
@@ -65,28 +78,7 @@ export default function Enquiries() {
   const modalProductImg = selectedEnquiry ? getProductImage(selectedEnquiry) : null;
   const selectedEnquirySku = selectedEnquiry ? extractSku(selectedEnquiry) : null;
 
-  const fetchEnquiries = () => {
-    if (API_ON) {
-      setLoading(true);
-      api.get("/enquiries")
-        .then((res) => {
-          const items = res?.items || res?.data?.items || [];
-          if (Array.isArray(items)) {
-            setList(items.map((e) => ({ ...e, id: e.ref || e.id || e.enquiryNumber, at: e.createdAt })));
-          }
-        })
-        .catch((err) => {
-          console.error("Failed to load enquiries:", err);
-        })
-        .finally(() => setLoading(false));
-    } else {
-      setList(siteEnquiries);
-    }
-  };
-
-  useEffect(() => {
-    fetchEnquiries();
-  }, []);
+  const fetchEnquiries = () => refetch();
 
   // The API stores enquiry status as free text ("New" by default) and these labels are what
   // existing records hold. Its QUOTE_SENT value only triggers the quote email, which needs a
@@ -239,9 +231,14 @@ export default function Enquiries() {
       </div>
 
       {/* Main List: Small / Compact Rows with Main Line */}
-      {loading && list.length === 0 ? (
+      {loading ? (
         <div className="mt-6 rounded-xl border border-line bg-white p-12 text-center">
           <p className="text-sm font-bold text-steel">Loading customer enquiries…</p>
+        </div>
+      ) : API_ON && !remoteEnquiries && enquiriesError ? (
+        <div className="mt-6 flex flex-col items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-8 text-center">
+          <p className="text-sm font-bold text-red-700">{enquiriesError?.message || "Failed to load enquiries."}</p>
+          <button onClick={() => refetch()} className="rounded-lg border border-red-300 bg-white px-4 py-1.5 text-xs font-bold text-red-700">Retry</button>
         </div>
       ) : filteredList.length === 0 ? (
         <div className="mt-4">

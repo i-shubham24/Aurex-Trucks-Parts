@@ -1,63 +1,45 @@
-import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Download, RefreshCw, ShoppingCart, Package, Users, DollarSign, AlertTriangle, ArrowRight, Loader2, CheckCircle2 } from "lucide-react";
 import { formatAUD } from "../../data/products";
 import { AdminTitle, Stat, td, th } from "./AdminLayout";
-import { getAdminDashboardStatsApi } from "../../api/endpoints/admin.api";
+import { useAdminDashboardStats } from "../../hooks/api/useAdminData";
 import { useNotification } from "../../store/notification";
+
+const EMPTY_STATS = {
+  revenue: 0,
+  orders: 0,
+  products: 0,
+  customers: 0,
+  tradeCustomers: 0,
+  openQuotes: 0,
+  lowStockProducts: 0,
+  recentOrders: [],
+  recentQuotes: [],
+};
 
 export default function Dashboard() {
   const { notify } = useNotification();
-  const [stats, setStats] = useState({
-    revenue: 0,
-    orders: 0,
-    products: 0,
-    customers: 0,
-    tradeCustomers: 0,
-    openQuotes: 0,
-    lowStockProducts: 0,
-    recentOrders: [],
-    recentQuotes: [],
-  });
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [loadError, setLoadError] = useState("");
-  const hasLoadedRef = useRef(false);
+  const { data, isLoading, isFetching, error, refetch } = useAdminDashboardStats();
+  const stats = data || EMPTY_STATS;
+  const loading = isLoading && !data;
+  const refreshing = isFetching && Boolean(data);
+  const loadError = !data && error ? (error?.message || "Could not retrieve live dashboard stats.") : "";
 
-  const loadStats = async (isManual = false) => {
-    if (isManual) setRefreshing(true);
+  const loadStats = async () => {
     try {
-      const data = await getAdminDashboardStatsApi();
-      setStats(data);
-      hasLoadedRef.current = true;
-      setLoadError("");
-      if (isManual) {
-        notify.success({
-          title: "Dashboard Refreshed",
-          message: "Live sales and catalogue metrics updated.",
-        });
-      }
+      const res = await refetch();
+      if (res.error) throw res.error;
+      notify.success({
+        title: "Dashboard Refreshed",
+        message: "Live sales and catalogue metrics updated.",
+      });
     } catch (err) {
-      console.error("[admin-dashboard] Error loading stats:", err);
-      // Never show zeros as if they were real figures: until one load succeeds, show the error.
-      if (!hasLoadedRef.current) {
-        setLoadError(err?.message || "Could not retrieve live dashboard stats.");
-      }
-      if (isManual) {
-        notify.error({
-          title: "Refresh Failed",
-          message: err.message || "Could not retrieve live dashboard stats.",
-        });
-      }
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
+      notify.error({
+        title: "Refresh Failed",
+        message: err?.message || "Could not retrieve live dashboard stats.",
+      });
     }
   };
-
-  useEffect(() => {
-    loadStats();
-  }, []);
 
   const csvCell = (v) => {
     const s = String(v ?? "");

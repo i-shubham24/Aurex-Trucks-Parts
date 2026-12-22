@@ -15,7 +15,7 @@ const TEMP_SESSION_KEY = "aurex_session_temp";
 const USER_KEY = "aurex_user";
 
 /* Staff access comes from the role the server issued, never from the email address. */
-const STAFF_ROLES = ["SUPER_ADMIN", "ADMIN", "admin"];
+const STAFF_ROLES = ["SUPER_ADMIN", "ADMIN", "SALES_REP", "WAREHOUSE_MANAGER", "admin"];
 const withRole = (u) => ({ ...u, isAdmin: Boolean(u?.isAdmin) || STAFF_ROLES.includes(u?.role) });
 
 /* Drop everything this device remembers about the signed-in account. */
@@ -131,7 +131,9 @@ function ApiAuthProvider({ children }) {
               const fullUser = withRole(me);
               setUser(fullUser);
               write(USER_KEY, fullUser);
-              await loadMyOrders();
+              if (!window.location.pathname.startsWith("/admin")) {
+                await loadMyOrders();
+              }
             }
           } catch {
             // If token rejected, try refreshing once
@@ -143,7 +145,9 @@ function ApiAuthProvider({ children }) {
                   const fullUser2 = withRole(me2);
                   setUser(fullUser2);
                   write(USER_KEY, fullUser2);
-                  await loadMyOrders();
+                  if (!window.location.pathname.startsWith("/admin")) {
+                    await loadMyOrders();
+                  }
                 }
               } catch {}
             }

@@ -110,7 +110,7 @@ export function refreshSession() {
 export const apiClient = axios.create({
   baseURL: BASE_API_URL,
   withCredentials: true,
-  timeout: 15000,
+  timeout: 25000,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',

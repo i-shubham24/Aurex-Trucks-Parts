@@ -1,17 +1,18 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Search, RefreshCw, Loader2, CheckCircle2, Clock, Truck, XCircle, Printer, ExternalLink, AlertCircle, FileDown, Package } from "lucide-react";
 import { formatAUD } from "../../data/products";
 import { ORDER_STATUSES } from "../../utils/orders";
 import { downloadInvoice } from "../../utils/invoice";
 import { AdminTitle, Empty, Modal } from "./AdminLayout";
 import {
-  getAdminOrdersApi,
   updateAdminOrderStatusApi,
   getOrderTransdirectQuotesApi,
   bookOrderTransdirectApi,
   refreshOrderTransdirectApi,
   downloadOrderTransdirectLabelApi,
 } from "../../api/endpoints/admin.api";
+import { ADMIN_QUERY_KEYS, useAdminOrders } from "../../hooks/api/useAdminData";
 import { useNotification } from "../../store/notification";
 
 const STATUS_FILTERS = [
@@ -57,8 +58,18 @@ const shippingLabelOf = (order) =>
 
 export default function Orders() {
   const { notify } = useNotification();
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
+  const { data: ordersData, isLoading, isFetching, error: ordersError, refetch } = useAdminOrders();
+  const orders = ordersData?.orders || [];
+  const loading = isLoading && !ordersData;
+  const setOrders = (updater) => {
+    queryClient.setQueryData(ADMIN_QUERY_KEYS.orders(), (prev) => {
+      const prevOrders = prev?.orders || [];
+      const nextOrders = typeof updater === "function" ? updater(prevOrders) : updater;
+      return { ...(prev || {}), orders: nextOrders, total: nextOrders.length };
+    });
+    queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.dashboard() });
+  };
   const [q, setQ] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -80,24 +91,17 @@ export default function Orders() {
   const [tdError, setTdError] = useState("");
 
   const loadOrders = async () => {
-    setLoading(true);
     try {
-      const data = await getAdminOrdersApi();
-      setOrders(data.orders || []);
+      const res = await refetch();
+      if (res.error) throw res.error;
     } catch (err) {
       console.error("[admin-orders] Error loading orders:", err);
       notify.error({
         title: "Could not load orders",
-        message: err.message || "Failed to fetch orders from backend.",
+        message: err?.message || "Failed to fetch orders from backend.",
       });
-    } finally {
-      setLoading(false);
     }
   };
-
-  useEffect(() => {
-    loadOrders();
-  }, []);
 
   const statusCounts = useMemo(() => {
     const counts = { All: orders.length };
@@ -320,11 +324,11 @@ export default function Orders() {
         right={
           <button
             onClick={loadOrders}
-            disabled={loading}
+            disabled={isFetching}
             className="flex items-center gap-1.5 rounded-lg border border-line-dark bg-white px-3.5 py-2 text-xs font-bold text-steel hover:border-navy hover:text-navy disabled:opacity-50"
           >
-            <RefreshCw size={14} className={loading ? "animate-spin text-navy" : ""} />
-            <span>Refresh</span>
+            <RefreshCw size={14} className={isFetching ? "animate-spin text-navy" : ""} />
+            <span>{isFetching ? "Updating…" : "Refresh"}</span>
           </button>
         }
       />
@@ -382,6 +386,12 @@ export default function Orders() {
         <div className="flex min-h-[40vh] items-center justify-center gap-2 rounded-2xl border border-line bg-white p-12 text-sm font-semibold text-steel">
           <Loader2 className="animate-spin text-navy" size={20} />
           <span>Retrieving sales orders…</span>
+        </div>
+      ) : !ordersData && ordersError ? (
+        <div className="flex min-h-[30vh] flex-col items-center justify-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-10 text-center">
+          <AlertCircle className="text-red-600" size={22} />
+          <p className="text-sm font-bold text-red-700">{ordersError?.message || "Failed to load sales orders."}</p>
+          <button onClick={loadOrders} className="rounded-lg border border-red-300 bg-white px-4 py-1.5 text-xs font-bold text-red-700 hover:border-red-500">Retry</button>
         </div>
       ) : filtered.length === 0 ? (
         <Empty text="No customer orders match this filter." />

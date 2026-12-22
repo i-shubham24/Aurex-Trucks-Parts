@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Menu, Package, ShoppingCart, Tags, Users, MailQuestion, Settings, X, LogOut, Mail, Lock, Eye, EyeOff, Newspaper, Star } from "lucide-react";
+import { LayoutDashboard, Menu, Package, ShoppingCart, Tags, Tag, Users, MailQuestion, Settings, X, LogOut, Mail, Lock, Eye, EyeOff, Newspaper, Star } from "lucide-react";
 import { useAuth } from "../../store/auth";
 
 const GROUPS = [
@@ -11,6 +11,7 @@ const GROUPS = [
       { to: "/admin/orders", label: "Orders", Icon: ShoppingCart },
       { to: "/admin/enquiries", label: "Enquiries", Icon: MailQuestion },
       { to: "/admin/customers", label: "Customers", Icon: Users },
+      { to: "/admin/marketing", label: "Coupons & Offers", Icon: Tag },
     ],
   },
   {

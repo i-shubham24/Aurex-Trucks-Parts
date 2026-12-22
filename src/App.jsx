@@ -15,7 +15,6 @@ const CartDrawer = lazy(() => import("./components/CartDrawer"));
 const CompareTray = lazy(() => import("./components/CompareTray"));
 const AuthModal = lazy(() => import("./components/AuthModal"));
 const RatingPromptModal = lazy(() => import("./components/RatingPromptModal"));
-// Promo popup paused per user request; AUREX10 coupon remains active in CartDrawer and Checkout.
 import Home from "./pages/Home";
 
 /* Everything except the landing page loads on demand. */
@@ -47,6 +46,7 @@ const AdminBlogEditor = lazy(() => import("./pages/admin/BlogEditor"));
 const AdminReviews = lazy(() => import("./pages/admin/Reviews"));
 const AdminCustomers = lazy(() => import("./pages/admin/Customers"));
 const AdminEnquiries = lazy(() => import("./pages/admin/Enquiries"));
+const AdminMarketing = lazy(() => import("./pages/admin/Marketing"));
 const AdminSettings = lazy(() => import("./pages/admin/Settings"));
 
 const PageFallback = () => <div className="min-h-[60vh]" aria-busy="true" />;
@@ -166,7 +166,7 @@ function Shell() {
             <Route path="blogs/new" element={<AdminBlogEditor />} />
             <Route path="blogs/edit/:id" element={<AdminBlogEditor />} />
             <Route path="reviews" element={<AdminReviews />} />
-            <Route path="marketing" element={<Navigate to="/admin" replace />} />
+            <Route path="marketing" element={<AdminMarketing />} />
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Routes>
