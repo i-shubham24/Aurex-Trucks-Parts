@@ -522,7 +522,7 @@ export default function ProductDetail() {
           )}
 
           <div className="grid grid-cols-3 gap-px overflow-hidden rounded-md border border-line bg-line text-center text-[12px] font-semibold">
-            {[["ADR Checked", "Fitment Matched"], ["Ships Aus-Wide", "Ex Campbellfield"], ["Fleet Warranty", "12 Mo Commercial"]].map(([t, d]) => (
+            {[["ADR Checked", "Fitment Matched"], p.pickupOnly ? ["Pick Up VIC", "Campbellfield"] : ["Ships Aus-Wide", "Ex Campbellfield"], ["Fleet Warranty", "12 Mo Commercial"]].map(([t, d]) => (
               <div key={t} className="bg-white px-2 py-2.5">
                 <p className="font-bold text-ink">{t}</p>
                 <p className="mt-0.5 text-[11px] text-steel">{d}</p>
@@ -713,7 +713,17 @@ export default function ProductDetail() {
                 </div>
                 <p className="text-right font-mono text-[11px] leading-4 text-faint">{(p.status || "In stock VIC").toUpperCase()}{p.lead ? <><br />{p.lead.toUpperCase()}</> : null}</p>
               </div>
-              <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-steel"><Truck size={14} className="text-green-600" /> Shipped from Campbellfield VIC. Freight calculated at checkout.</p>
+              <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-steel">
+                <Truck size={14} className={p.pickupOnly ? "text-amber-600" : "text-green-600"} />
+                {p.pickupOnly ? (
+                  <span>
+                    Pick up only from Campbellfield VIC. Need delivery?{" "}
+                    <Link to="/contact" className="font-semibold text-navy underline hover:text-ink">Request a freight quote</Link>.
+                  </span>
+                ) : (
+                  "Shipped from Campbellfield VIC. Freight calculated at checkout."
+                )}
+              </p>
               {inCart ? (
                 <div className="mt-3 flex flex-wrap items-stretch gap-2">
                   <div className="flex flex-1 items-center justify-between rounded-md border-2 border-emerald-600 bg-emerald-50/50 px-3 py-1.5 shadow-xs">
@@ -960,7 +970,19 @@ export default function ProductDetail() {
               <p>Check measurements against your old part, or send our VIC desk your VIN through the <Link className="font-bold text-navy underline" to="/contact">contact form</Link>.</p>
             </div>
           )}
-          {tab === "freight" && <p className="max-w-3xl text-sm leading-6 text-steel">Shipped from Campbellfield VIC. Live road and express freight rates are calculated at checkout by item weight, dimensions and destination postcode, or choose free Click & Collect from Campbellfield VIC. Unused parts in original packaging can be returned within 30 days, see our <Link className="font-bold text-navy underline" to="/returns">returns policy</Link>.</p>}
+          {tab === "freight" && (
+            <p className="max-w-3xl text-sm leading-6 text-steel">
+              {p.pickupOnly ? (
+                <>
+                  This part is available for free Click &amp; Collect from 77 Capital Link Drive, Campbellfield VIC 3061 (standard online courier checkout is disabled). If you require regional or interstate delivery, <Link className="font-bold text-navy underline" to="/contact">request a custom freight quote</Link>. Unused parts in original packaging can be returned within 30 days, see our <Link className="font-bold text-navy underline" to="/returns">returns policy</Link>.
+                </>
+              ) : (
+                <>
+                  Shipped from Campbellfield VIC. Live road and express freight rates are calculated at checkout by item weight, dimensions and destination postcode, or choose free Click &amp; Collect from Campbellfield VIC. Unused parts in original packaging can be returned within 30 days, see our <Link className="font-bold text-navy underline" to="/returns">returns policy</Link>.
+                </>
+              )}
+            </p>
+          )}
           {tab === "reviews" && (
             <div className="space-y-6">
               {/* Ratings Summary Bar */}
@@ -1003,7 +1025,8 @@ export default function ProductDetail() {
                               <CheckCircle2 size={11} /> Verified Buyer
                             </span>
                           )}
-                          {rev.reviewerRole && (
+                          {rev.reviewerRole &&
+                            !(rev.isVerifiedPurchase && /^verified buyer$/i.test(String(rev.reviewerRole).trim())) && (
                             <span className="text-xs text-faint hidden sm:inline">• {rev.reviewerRole}</span>
                           )}
                         </div>

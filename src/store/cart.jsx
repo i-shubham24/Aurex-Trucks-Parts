@@ -255,10 +255,18 @@ export function CartProvider({ children }) {
       const weightKg = Number(product.dimensions?.weightKg ?? product.weightKg) || 1;
       const lengthCm = Number(product.dimensions?.lengthCm ?? product.lengthCm) || 0;
       const shippingClass = product.shippingClass || undefined;
+      const pickupOnly = Boolean(product.pickupOnly);
       if (found) {
         return prev.map((l) =>
           l.sku === sku
-            ? { ...l, qty: Math.min(99, l.qty + qty), weightKg: l.weightKg ?? weightKg, lengthCm: l.lengthCm ?? lengthCm, shippingClass: l.shippingClass ?? shippingClass }
+            ? {
+                ...l,
+                qty: Math.min(99, l.qty + qty),
+                weightKg: l.weightKg ?? weightKg,
+                lengthCm: l.lengthCm ?? lengthCm,
+                shippingClass: l.shippingClass ?? shippingClass,
+                pickupOnly: typeof l.pickupOnly === "boolean" ? l.pickupOnly : pickupOnly,
+              }
             : l
         );
       }
@@ -275,6 +283,7 @@ export function CartProvider({ children }) {
           weightKg,
           lengthCm,
           shippingClass,
+          pickupOnly,
           selectedFitment,
           image:
             product.imageUrl ||

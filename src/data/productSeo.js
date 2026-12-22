@@ -30,87 +30,87 @@ export const PRODUCT_SEO = {
   },
   "ATP-ACC-06": {
     "metaTitle": "FRP Honeycomb Side Panel 4300x2300x20mm | Aurex",
-    "metaDescription": "Enquire on 4300x2300x20mm FRP honeycomb side panels with PP core and white gelcoat skins for dry freight pantech bodies at Aurex Australia.",
+    "metaDescription": "Enquire: 4300x2300x20mm FRP honeycomb side panels with PP core & white gelcoat skins for dry freight pantech bodies. Campbellfield VIC pickup; quote freight.",
     "keywords": "FRP Honeycomb Side Panel 4300x2300x20mm, ATP-ACC-06, FRP Honeycomb Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-07": {
     "metaTitle": "FRP Honeycomb Front Panel 2400x2300x20mm | Aurex",
-    "metaDescription": "Request a quote on 2400x2300x20mm FRP honeycomb front bulkhead panels for rigid truck bodies and vans. Commercial supply from Aurex Australia.",
+    "metaDescription": "Request a quote on 2400x2300x20mm FRP honeycomb front bulkhead panels for rigid truck bodies and vans. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "FRP Honeycomb Front Panel 2400x2300x20mm, ATP-ACC-07, FRP Honeycomb Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-08": {
     "metaTitle": "FRP Honeycomb Door Panel 2400x1200x20mm | Aurex",
-    "metaDescription": "Enquire on 2400x1200x20mm lightweight FRP honeycomb rear barn and side door panels for commercial trucks and vans at Aurex Truck Parts Australia.",
+    "metaDescription": "Enquire on 2400x1200x20mm lightweight FRP honeycomb rear barn and side door panels for commercial trucks and vans. Campbellfield VIC pickup; quote freight.",
     "keywords": "FRP Honeycomb Door Panel 2400x1200x20mm, ATP-ACC-08, FRP Honeycomb Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-09": {
     "metaTitle": "FRP Honeycomb Door Panel 2800x1200x20mm | Aurex",
-    "metaDescription": "Request a quote on 2800x1200x20mm FRP honeycomb door panels for tall semi-trailers, drop-decks and high-cube pantechs at Aurex Australia.",
+    "metaDescription": "Request a quote on 2800x1200x20mm FRP honeycomb door panels for tall semi-trailers, drop-decks and high-cube pantechs. Campbellfield VIC pickup; quote freight.",
     "keywords": "FRP Honeycomb Door Panel 2800x1200x20mm, ATP-ACC-09, FRP Honeycomb Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-10": {
     "metaTitle": "FRP Honeycomb Door Panel 3200x1200x20mm | Aurex",
-    "metaDescription": "Enquire on 3200x1200x20mm full-height FRP honeycomb rear door panels for linehaul pantechs and mega-trailers from Aurex Truck Parts Australia.",
+    "metaDescription": "Enquire on 3200x1200x20mm full-height FRP honeycomb rear door panels for linehaul pantechs and mega-trailers. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "FRP Honeycomb Door Panel 3200x1200x20mm, ATP-ACC-10, FRP Honeycomb Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-11": {
     "metaTitle": "FRP Plywood Door Panel 2400x1200x20mm | Aurex",
-    "metaDescription": "Enquire on 2400x1200x20mm solid FRP plywood door panels for heavy hinge and latch screw holding on distribution trucks at Aurex Australia.",
+    "metaDescription": "Enquire on 2400x1200x20mm solid FRP plywood door panels for heavy hinge and latch screw holding on distribution trucks. Campbellfield VIC pickup; quote freight.",
     "keywords": "FRP Plywood Door Panel 2400x1200x20mm, ATP-ACC-11, FRP Plywood Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-12": {
     "metaTitle": "FRP Plywood Door Panel 2800x1200x20mm | Aurex",
-    "metaDescription": "Request a quote on 2800x1200x20mm structural FRP plywood rear door panels for high-cube trailers and fleet vehicles at Aurex Truck Parts Australia.",
+    "metaDescription": "Request a quote on 2800x1200x20mm structural FRP plywood rear door panels for high-cube trailers and fleet vehicles. Campbellfield VIC pickup; quote freight.",
     "keywords": "FRP Plywood Door Panel 2800x1200x20mm, ATP-ACC-12, FRP Plywood Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-13": {
     "metaTitle": "FRP Plywood Door Panel 3200x1200x20mm | Aurex",
-    "metaDescription": "Enquire on 3200x1200x20mm heavy-duty FRP plywood barn door panels for linehaul semi-trailers, B-doubles and road trains at Aurex Australia.",
+    "metaDescription": "Enquire: 3200x1200x20mm heavy-duty FRP plywood barn door panels for linehaul semi-trailers, B-doubles & road trains. Campbellfield VIC pickup; quote freight.",
     "keywords": "FRP Plywood Door Panel 3200x1200x20mm, ATP-ACC-13, FRP Plywood Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-14": {
     "metaTitle": "30mm Insulated XPS Panel 2800x1200mm | Aurex",
-    "metaDescription": "Enquire on 2800x1200x30mm closed-cell XPS insulated composite panels with food-grade FRP skins for refrigerated truck bodies at Aurex Australia.",
+    "metaDescription": "Enquire: 2800x1200x30mm closed-cell XPS insulated composite panels with food-grade FRP skins for refrigerated truck bodies. Pickup in Campbellfield VIC.",
     "keywords": "Insulated XPS Composite Panel 2800x1200x30mm, ATP-ACC-14, XPS Insulated Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-15": {
     "metaTitle": "30mm Insulated XPS Panel 3200x1200mm | Aurex",
-    "metaDescription": "Request a quote on 3200x1200x30mm XPS thermal composite panels for refrigerated semi-trailers and cold-chain pantechs at Aurex Australia.",
+    "metaDescription": "Request a quote on 3200x1200x30mm XPS thermal composite panels for refrigerated semi-trailers and cold-chain pantechs. Campbellfield VIC pickup; quote freight.",
     "keywords": "Insulated XPS Composite Panel 3200x1200x30mm, ATP-ACC-15, XPS Insulated Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-16": {
     "metaTitle": "Raw-Edge FRP Honeycomb Panel 4300x2300mm | Aurex",
-    "metaDescription": "Enquire on 4300x2300x20mm raw-edge FRP honeycomb side panels for custom truck bodybuilders and conversions at Aurex Truck Parts Australia.",
+    "metaDescription": "Enquire on 4300x2300x20mm raw-edge FRP honeycomb side panels for custom truck bodybuilders and conversions. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "FRP Honeycomb Side Panel 4300x2300x20mm (Industrial Raw Edge), ATP-ACC-16, FRP Honeycomb Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-TL-01": {
     "metaTitle": "2T Aluminium Hydraulic Tail Lift 2450x2400mm | Buy Now",
-    "metaDescription": "Buy a 2-tonne aluminium hydraulic truck tail lift, 2450 x 2400mm platform and 24V system. Shop this commercial vehicle lifting solution at Aurex Australia.",
+    "metaDescription": "2-tonne aluminium hydraulic truck tail lift, 2450 x 2400mm platform and 24V system. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Hydraulic Tail Lift 2T Aluminium W2450xH2400 24V, ATP-TL-01, Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift Australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield, fleet truck parts supplier"
   },
   "ATP-TL-02": {
     "metaTitle": "2T Aluminium Hydraulic Tail Lift 2450x2200mm | Buy Now",
-    "metaDescription": "Shop a 2-tonne aluminium hydraulic truck tail lift with a 2450 x 2200mm platform and 24V system. Buy online from Aurex Truck Parts Australia.",
+    "metaDescription": "2-tonne aluminium hydraulic truck tail lift with a 2450 x 2200mm platform and 24V system. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Hydraulic Tail Lift 2T Aluminium W2450xH2200 24V, ATP-TL-02, Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift Australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield, fleet truck parts supplier"
   },
   "ATP-TL-03": {
     "metaTitle": "2T Aluminium Hydraulic Tail Lift 2450x2600mm | Buy Now",
-    "metaDescription": "Buy a 2-tonne aluminium hydraulic tail lift with a 2450 x 2600mm platform and 24V system. Find truck lifting equipment at Aurex Truck Parts Australia.",
+    "metaDescription": "2-tonne aluminium hydraulic tail lift with a 2450 x 2600mm platform and 24V system. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Hydraulic Tail Lift 2T Aluminium W2450xH2600 24V, ATP-TL-03, Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift Australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield, fleet truck parts supplier"
   },
   "ATP-TL-04": {
     "metaTitle": "1.5T Aluminium Hydraulic Tail Lift 2450x2400mm | Shop Now",
-    "metaDescription": "Shop a 1.5-tonne aluminium hydraulic truck tail lift with a 2450 x 2400mm platform and 24V system. Buy from Aurex Truck Parts Australia.",
+    "metaDescription": "1.5-tonne aluminium hydraulic truck tail lift with a 2450 x 2400mm platform and 24V system. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Hydraulic Tail Lift 1.5T Aluminium W2450xH2400 24V, ATP-TL-04, Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift Australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield, fleet truck parts supplier"
   },
   "ATP-TL-05": {
     "metaTitle": "3T Steel Hydraulic Tail Lift 2450x2600mm | Buy Now",
-    "metaDescription": "Buy a 3-tonne steel hydraulic truck tail lift with a 2450 x 2600mm platform and 24V system. Shop heavy-duty lifting equipment at Aurex Australia.",
+    "metaDescription": "3-tonne steel hydraulic truck tail lift with a 2450 x 2600mm platform and 24V system. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Hydraulic Tail Lift 3T Steel W2450xH2600 24V, ATP-TL-05, Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift Australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield, fleet truck parts supplier"
   },
   "ATP-TL-06": {
     "metaTitle": "12V 2.2kW Hydraulic Power Unit with Accessories | Buy Now",
-    "metaDescription": "Shop a 12V 2.2kW hydraulic power unit supplied with accessories. Buy hydraulic truck equipment and components online from Aurex Truck Parts Australia.",
+    "metaDescription": "12V 2.2kW hydraulic power unit supplied with accessories. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Hydraulic Power Unit 12V 2.2kW c/w Accessories, ATP-TL-06, Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift Australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield, fleet truck parts supplier"
   },
   "ATP-TP-01": {
@@ -145,27 +145,27 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-07": {
     "metaTitle": "Steel Q Track 4.5m Australia | Shop Now at Aurex",
-    "metaDescription": "Buy a 4.5m steel Q track for truck curtains and load restraint in Australia. Shop durable commercial trailer track fittings online at Aurex Truck Parts!",
+    "metaDescription": "4.5m steel Q track for truck curtains and load restraint in Australia. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Steel Q Track 4.5m, ATP-TP-07, Tracks, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-08": {
     "metaTitle": "304 Stainless Steel Q Track 4.5m Australia | Buy Now",
-    "metaDescription": "Shop 4.5m 304 stainless steel Q track for truck curtains, marine use and washdown trailers. Buy trailer fittings online at Aurex Australia!",
+    "metaDescription": "4.5m 304 stainless steel Q track for truck curtains, marine use and washdown trailers. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "304 Stainless Steel Q Track 4.5m, ATP-TP-08, Tracks, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-09": {
     "metaTitle": "Steel F Track 3050x132x2mm Australia | Shop Now",
-    "metaDescription": "Buy a 3050x132x2mm steel F track for commercial truck curtains and trailer decks in Australia. Shop quality truck body fittings online at Aurex!",
+    "metaDescription": "3050x132x2mm steel F track for commercial truck curtains and trailer decks in Australia. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Steel F Track 3050x132x2mm, ATP-TP-09, Tracks, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-10": {
     "metaTitle": "Zinc Plated Slide Post Base Column Australia | Buy Now",
-    "metaDescription": "Buy a zinc-plated slide post base iron column for truck bodies and curtainsiders. Shop commercial truck body structural parts at Aurex Australia.",
+    "metaDescription": "Zinc-plated slide post base iron column for truck bodies and curtainsiders. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Slide Post Base: Zinc Plated, ATP-TP-10, Structure, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-100": {
     "metaTitle": "2-Step Zinc Slide-Out Step Ladder 640x390 | Buy Now",
-    "metaDescription": "Shop a 640x390mm 2-step hot-dip zinc-plated retractable underbody chassis access ladder for trucks and tippers. Buy online at Aurex Australia.",
+    "metaDescription": "640x390mm 2-step hot-dip zinc-plated retractable underbody chassis access ladder for trucks and tippers. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Slide-Out Step Ladder 2-Step - 640x390mm, ATP-TP-100, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-101": {
@@ -185,22 +185,22 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-104": {
     "metaTitle": "3.0m Strip Brush with Aluminium F-Clip | Buy Now",
-    "metaDescription": "Shop a 3.0m x 75mm hard polypropylene spray suppressant strip brush with anodised F-clip aluminium holder. Buy online at Aurex Australia.",
+    "metaDescription": "3.0m x 75mm hard polypropylene spray suppressant strip brush with anodised F-clip aluminium holder. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Hard Polypropylene Strip Brush 3.0M with F-Clip Aluminium Holder, ATP-TP-104, Spray Suppressant, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-105": {
     "metaTitle": "30mm 3-Way Tipper Tailgate Hinge Kit | Buy Now",
-    "metaDescription": "Buy a 30mm pin forged steel 3-way tipper tailgate pivot and side-swing hinge kit with greasable bushings for tipping bodies. Shop Aurex Australia.",
+    "metaDescription": "30mm pin forged steel 3-way tipper tailgate pivot and side-swing hinge kit with greasable bushings for tipping bodies. Campbellfield VIC pickup; quote freight.",
     "keywords": "GL-25300 3-Way Tailgate Hinge Side Swing Gate Tipper Kit 30mm, ATP-TP-105, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-106": {
     "metaTitle": "40mm 3-Way Tipper Tailgate Hinge Kit | Buy Now",
-    "metaDescription": "Shop a 40mm pin heavy-duty forged steel 3-way tipper tailgate pivot and side-swing hinge kit for commercial tipper trucks. Buy at Aurex Australia.",
+    "metaDescription": "40mm pin heavy-duty forged steel 3-way tipper tailgate pivot and side-swing hinge kit for commercial tipper trucks. Campbellfield VIC pickup; quote freight.",
     "keywords": "GL-25300 3-Way Tailgate Hinge Side Swing Gate Tipper Kit 40mm, ATP-TP-106, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-107": {
     "metaTitle": "50mm 3-Way Tipper Tailgate Hinge Kit | Buy Now",
-    "metaDescription": "Buy a 50mm pin severe-duty forged steel 3-way tipper tailgate hinge kit engineered for rock, quarry and bulk tippers. Shop at Aurex Australia.",
+    "metaDescription": "50mm pin severe-duty forged steel 3-way tipper tailgate hinge kit engineered for rock, quarry and bulk tippers. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "GL-25300 3-Way Tailgate Hinge Side Swing Gate Tipper Kit 50mm, ATP-TP-107, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-108": {
@@ -215,7 +215,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-11": {
     "metaTitle": "Canvas Support Stand 1995mm Australia | Buy Now",
-    "metaDescription": "Buy a 1995mm steel canvas support stand for tautliner bodies. UV-resistant black powder-coated finish, 1600mm height. Shop online at Aurex Australia.",
+    "metaDescription": "1995mm steel canvas support stand for tautliner bodies. UV-resistant black powder-coated finish, 1600mm height. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Heavy-Duty Canvas Support Stand 1995mm Width, ATP-TP-11, Canvas Stands, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-110": {
@@ -270,7 +270,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-12": {
     "metaTitle": "Canvas Support Stand 2045mm Australia | Buy Now",
-    "metaDescription": "Shop a 2045mm steel canvas support stand for tautliner bodies. UV-resistant black powder-coated finish, 1600mm height. Buy online at Aurex Australia.",
+    "metaDescription": "2045mm steel canvas support stand for tautliner bodies. UV-resistant black powder-coated finish, 1600mm height. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Heavy-Duty Canvas Support Stand 2045mm Width, ATP-TP-12, Canvas Stands, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-120": {
@@ -285,7 +285,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-13": {
     "metaTitle": "Canvas Support Stand 1250mm Australia | Buy Now",
-    "metaDescription": "Buy a 1250mm steel canvas support stand for tautliner bodies. UV-resistant black powder-coated finish, 1600mm height. Shop online at Aurex Australia.",
+    "metaDescription": "1250mm steel canvas support stand for tautliner bodies. UV-resistant black powder-coated finish, 1600mm height. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Heavy-Duty Canvas Support Stand 1250mm Width, ATP-TP-13, Canvas Stands, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-130": {
@@ -380,7 +380,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-26": {
     "metaTitle": "85mm F-Track Safety End Cap | Buy Now Australia",
-    "metaDescription": "Protect 85mm F-track ends with a black impact-resistant nylon safety cap to help prevent cargo snagging and edge injuries. Shop Aurex Australia.",
+    "metaDescription": "Protect 85mm F-track ends with a black impact-resistant nylon safety cap to prevent cargo snagging & edge injuries. Campbellfield VIC pickup; quote freight.",
     "keywords": "Cargo F-Track Safety End Cap (Suits 85mm Track Profile), ATP-TP-26, Cargo Control, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-27": {
@@ -395,12 +395,12 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-29": {
     "metaTitle": "20mm x 5m PVC Truck Door Seal | Buy Now Australia",
-    "metaDescription": "Buy a flexible 20mm x 5m co-extruded PVC door seal with sealing flap for pantech, van and trailer doors. Shop online at Aurex Australia.",
+    "metaDescription": "Flexible 20mm x 5m co-extruded PVC door seal with sealing flap for pantech, van and trailer doors. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "PVC Door Seal 20mm x 5M, ATP-TP-29, Door Seals, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-30": {
     "metaTitle": "25mm x 5m PVC Truck Door Seal | Buy Now Australia",
-    "metaDescription": "Shop a heavy-duty 25mm x 5m flexible PVC door seal with dual sealing lip for pantech, van and refrigerated doors. Buy online at Aurex Australia.",
+    "metaDescription": "Heavy-duty 25mm x 5m flexible PVC door seal with dual sealing lip for pantech, van and refrigerated doors. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "PVC Door Seal 25mm x 5M, ATP-TP-30, Door Seals, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-31": {
@@ -410,32 +410,32 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-32": {
     "metaTitle": "55mm x 4.2m PVC Door Seal | Buy Now Australia",
-    "metaDescription": "Shop a 55mm x 4.2m wide-flange PVC door seal with dual wiper lip for commercial trailer, refrigerated and pantech doors. Buy online at Aurex Australia.",
+    "metaDescription": "55mm x 4.2m wide-flange PVC door seal with dual wiper lip for commercial trailer, refrigerated and pantech doors. Campbellfield VIC pickup; quote freight.",
     "keywords": "PVC Door Seal 55mm x 4.2M, ATP-TP-32, Door Seals, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-33": {
     "metaTitle": "85mm PVC Truck Door Seal | Aurex Australia",
-    "metaDescription": "Buy an 85mm x 5m extra-wide multi-chamber PVC door seal for wide-gap trailer and pantech doors. Shop online at Aurex Truck Parts Australia.",
+    "metaDescription": "85mm x 5m extra-wide multi-chamber PVC door seal for wide-gap trailer and pantech doors. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "PVC Door Seal 85mm x 5M, ATP-TP-33, Door Seals, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-34": {
     "metaTitle": "25x30mm J-Profile PVC Door Seal | Aurex Australia",
-    "metaDescription": "Shop a 25x30mm J-profile PVC door seal with internal gripping spine for commercial truck bodies and trailer doors. Buy online at Aurex Australia.",
+    "metaDescription": "25x30mm J-profile PVC door seal with internal gripping spine for commercial truck bodies and trailer doors. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Door Seal J-Profile 25x30mm x 5M, ATP-TP-34, Door Seals, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-35": {
     "metaTitle": "30x55mm EPDM Rubber Door Seal | Aurex Australia",
-    "metaDescription": "Buy a 30x55mm weatherproof EPDM rubber door seal with hollow bulb profile for commercial van, trailer and refrigerated body doors. Shop Aurex Australia.",
+    "metaDescription": "30x55mm weatherproof EPDM rubber door seal with hollow bulb profile for van, trailer & refrigerated body doors. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Rubber Door Seal 30x55mm, ATP-TP-35, Door Seals, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-36": {
     "metaTitle": "Grey PVC Door Seal Corner Tab | Aurex Australia",
-    "metaDescription": "Buy a 100x20mm grey rigid PVC corner tab for 90-degree truck and trailer door seal joints. Helps prevent water and dust ingress. Shop Aurex Australia.",
+    "metaDescription": "100x20mm grey rigid PVC corner tab for 90-degree truck & trailer door seal joints. Blocks water & dust ingress. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Door Seal Grey PVC Corner Tab, ATP-TP-36, Door Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-37": {
     "metaTitle": "Black Rubber Door Seal Corner Tab | Aurex Australia",
-    "metaDescription": "Shop a 100x20mm black EPDM rubber corner tab for 90-degree rubber door seal joints. Provides flexible, continuous sealing for truck and trailer doors.",
+    "metaDescription": "100x20mm black EPDM rubber corner tab for 90-degree rubber door seal joints. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Door Seal Black Rubber Corner Tab, ATP-TP-37, Door Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-42": {
@@ -470,17 +470,17 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-50": {
     "metaTitle": "Cargo O-Track 85mm x 3.0m Zinc Plated | Buy Now",
-    "metaDescription": "Buy an 85mm x 3.0m zinc-plated high-tensile steel O-track cargo restraint rail for pantechs and internal trailer walls. Shop Aurex Australia.",
+    "metaDescription": "85mm x 3.0m zinc-plated high-tensile steel O-track cargo restraint rail for pantechs and internal trailer walls. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Cargo \"O\" Track 85mm x 3M -Zinc Plated, ATP-TP-50, Tracks, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-52": {
     "metaTitle": "Cargo I-Track 132mm x 3.0m Zinc Plated | Buy Now",
-    "metaDescription": "Shop a 132mm x 3.0m zinc-plated structural steel I-track load restraint rail for vans, trailers and freight bodies. Buy online at Aurex Australia.",
+    "metaDescription": "132mm x 3.0m zinc-plated structural steel I-track load restraint rail for vans, trailers and freight bodies. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Cargo \"I\" Track Zinc Plated 132mm 3.0M, ATP-TP-52, Tracks, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-54": {
     "metaTitle": "Heavy Duty Cargo E-Track 3.0m x 132mm | Buy Now",
-    "metaDescription": "Buy a 3.0m x 132mm heavy-gauge 3.0mm galvanised E-track cargo restraint rail for commercial vans and trailers. Shop online at Aurex Australia.",
+    "metaDescription": "3.0m x 132mm heavy-gauge 3.0mm galvanised E-track cargo restraint rail for commercial vans and trailers. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Cargo \"E\" Track - Zinc Plated - 3.0M x 132mm, ATP-TP-54, Tracks, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-58": {
@@ -545,12 +545,12 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-71": {
     "metaTitle": "Curtain Truck Steel Side Gate 1220x1500mm | Buy Now",
-    "metaDescription": "Buy a 1220x1500mm RHS tubular steel painted side load restraint gate for curtainsiders, tautliners and semi-trailers. Shop Aurex Australia.",
+    "metaDescription": "1220x1500mm RHS tubular steel painted side load restraint gate for curtainsiders, tautliners and semi-trailers. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Steel Gate 1220x1500mm (Curtain Truck Side Gate), ATP-TP-71, Gates, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-72": {
     "metaTitle": "4-Inch Weld-On Truck Gate Pocket | Buy Now Australia",
-    "metaDescription": "Buy a 100x50mm (4-inch) 5mm mild steel weld-on coaming gate pocket for truck side rails and curtainsider posts. Shop online at Aurex Australia.",
+    "metaDescription": "100x50mm (4-inch) 5mm mild steel weld-on coaming gate pocket for truck side rails and curtainsider posts. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Weld-On Gate Pocket 4-Inch for Truck Bodies, ATP-TP-72, Gate Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-73": {
@@ -590,12 +590,12 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-80": {
     "metaTitle": "Side Guard Protection System 3500mm Pair | Buy Now",
-    "metaDescription": "Buy a complete 3500mm ADR 84/00 aluminium lateral side guard protection kit pair with brackets for rigid trucks. Shop online at Aurex Australia.",
+    "metaDescription": "Complete 3500mm ADR 84/00 aluminium lateral side guard protection kit pair with brackets for rigid trucks. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Side Guard Lateral Protection System 3500mm (Pair), ATP-TP-80, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-81": {
     "metaTitle": "Side Guard Protection System 6500mm Pair | Buy Now",
-    "metaDescription": "Shop a 6500mm ADR 84/00 aluminium lateral side guard protection system pair for semi-trailers and B-doubles. Buy online at Aurex Australia.",
+    "metaDescription": "6500mm ADR 84/00 aluminium lateral side guard protection system pair for semi-trailers and B-doubles. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Side Guard Lateral Protection System 6500mm (Pair), ATP-TP-81, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-82": {
@@ -605,47 +605,47 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-83": {
     "metaTitle": "Aluminium Side Guard Rail Tube 6.5m | Buy Now",
-    "metaDescription": "Buy a 6.5m (100x30mm) 6061-T6 extruded aluminium side guard lateral protection rail profile tube for trucks and trailers. Shop Aurex Australia.",
+    "metaDescription": "6.5m (100x30mm) 6061-T6 extruded aluminium side guard lateral protection rail profile tube for trucks and trailers. Campbellfield VIC pickup; quote freight.",
     "keywords": "Heavy Duty Aluminium Side Guard Lateral Protection Rail Profile Tube 6.5M, ATP-TP-83, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-84": {
     "metaTitle": "Aluminium Side Guard Rail End Cap 100x30 | Buy Now",
-    "metaDescription": "Shop a die-cast aluminium end cover cap to suit 100x30mm ADR 84/00 truck and trailer side guard rail tubes. Buy online at Aurex Australia.",
+    "metaDescription": "Die-cast aluminium end cover cap to suit 100x30mm ADR 84/00 truck and trailer side guard rail tubes. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Aluminium Side Guard Rail End Cover Cap (Suits 100x30mm Tube), ATP-TP-84, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-85": {
     "metaTitle": "Side Guard 90-Degree Aluminium Connector | Buy Now",
-    "metaDescription": "Buy a die-cast aluminium 90-degree curved corner joint connector for 100x30mm truck and trailer side guard rails. Shop online at Aurex Australia.",
+    "metaDescription": "Die-cast aluminium 90-degree curved corner joint connector for 100x30mm truck and trailer side guard rails. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Aluminium Side Guard 90 Degree Corner Joint Connector, ATP-TP-85, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-86": {
     "metaTitle": "Aluminium Guardrail Corner Cover Cap | Buy Now",
-    "metaDescription": "Shop a mill-finish die-cast aluminium corner cover cap for 90-degree truck and trailer lateral side guard joints. Buy online at Aurex Australia.",
+    "metaDescription": "Mill-finish die-cast aluminium corner cover cap for 90-degree truck and trailer lateral side guard joints. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Aluminium Guardrail Corner Cover Cap, ATP-TP-86, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-87": {
     "metaTitle": "Aluminium Roof Coil 0.8mm x 2515mm (Kg) | Buy Now",
-    "metaDescription": "Buy 0.8mm x 2515mm wide marine-grade 5052-H32 rolled aluminium seamless truck and pantech roof coil per kg. Shop online at Aurex Australia.",
+    "metaDescription": "0.8mm x 2515mm wide marine-grade 5052-H32 rolled aluminium seamless truck and pantech roof coil per kg. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Aluminium Roof Coil 0.8mm x 2515mm Wide (Per Kg), ATP-TP-87, Roof Coils, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-88": {
     "metaTitle": "Aluminium Top Rail Body Profile 5.0m | Buy Now",
-    "metaDescription": "Buy a 5.0m (44x147mm) 6061-T6 structural aluminium top perimeter roof coaming extrusion for dry freight and van bodies. Shop Aurex Australia.",
+    "metaDescription": "5.0m (44x147mm) 6061-T6 structural aluminium top perimeter roof coaming extrusion for dry freight and van bodies. Campbellfield VIC pickup; quote freight.",
     "keywords": "Aluminium Top Rail Body Profile 01 - 5.0 Metres, ATP-TP-88, Profiles, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-89": {
     "metaTitle": "Aluminium Intermediate Body Profile 4.3m | Buy Now",
-    "metaDescription": "Shop a 4.3m (60x112mm) structural aluminium intermediate wall post and panel joiner profile for commercial bodybuilders. Buy at Aurex Australia.",
+    "metaDescription": "4.3m (60x112mm) structural aluminium intermediate wall post and panel joiner profile for commercial bodybuilders. Campbellfield VIC pickup; quote freight.",
     "keywords": "Aluminium Intermediate Body Profile 02 - 4.3 Metres, ATP-TP-89, Profiles, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-90": {
     "metaTitle": "Aluminium Bottom Rail Side Coaming 4.3m | Buy Now",
-    "metaDescription": "Buy a 4.3m (210x43mm) 6061-T6 structural aluminium transport floor bottom side coaming rail for truck decks and pantechs. Shop Aurex Australia.",
+    "metaDescription": "4.3m (210x43mm) 6061-T6 structural aluminium transport floor bottom side coaming rail for truck decks and pantechs. Campbellfield VIC pickup; quote freight.",
     "keywords": "Aluminium Transport Bottom Rail Side Coaming 4.3M, ATP-TP-90, Profiles, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-91": {
     "metaTitle": "Aluminium Roof Bow Top Hat Profile 5.0m | Buy Now",
-    "metaDescription": "Shop a 5.0m (87x26mm) lightweight structural aluminium top-hat roof bow support extrusion for vans and tautliners. Buy online at Aurex Australia.",
+    "metaDescription": "5.0m (87x26mm) lightweight structural aluminium top-hat roof bow support extrusion for vans and tautliners. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Roof Bow Support - Aluminium Top Hat 5M, ATP-TP-91, Profiles, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-92": {
@@ -665,17 +665,17 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-97": {
     "metaTitle": "400mm Cast Alloy Tipper Grain Door | Buy Now",
-    "metaDescription": "Shop a 400x350mm cast marine aluminium grain discharge hatch door with cam lock and seal for tipper tailgates. Buy online at Aurex Australia.",
+    "metaDescription": "400x350mm cast marine aluminium grain discharge hatch door with cam lock and seal for tipper tailgates. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Alloy Grain Door 400mm Wide, ATP-TP-97, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-98": {
     "metaTitle": "7-Step Aluminium Tipper Access Ladder | Buy Now",
-    "metaDescription": "Buy a 2100x380mm 7-step structural aluminium tipper truck exterior ladder with non-slip rungs and pivoting brackets. Shop at Aurex Australia.",
+    "metaDescription": "2100x380mm 7-step structural aluminium tipper truck exterior ladder with non-slip rungs and pivoting brackets. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "7-Step Tipper Truck Ladder Aluminium, ATP-TP-98, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-99": {
     "metaTitle": "3-Step Zinc Slide-Out Step Ladder 745x345 | Buy Now",
-    "metaDescription": "Buy a 745x345mm 3-step hot-dip zinc-plated retractable underbody step ladder for tipper trucks and semi-trailers. Shop online at Aurex Australia.",
+    "metaDescription": "745x345mm 3-step hot-dip zinc-plated retractable underbody step ladder for tipper trucks and semi-trailers. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Slide-Out Step Ladder 3-Step Zinc Plated 745x345mm, ATP-TP-99, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   }
 };

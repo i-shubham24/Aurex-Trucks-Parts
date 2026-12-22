@@ -1,5 +1,6 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Plus,
   Search,
@@ -30,12 +31,12 @@ import { imgFor } from "../../data/images";
 import SafeImage from "../../components/SafeImage";
 import { AdminTitle, Empty, Modal } from "./AdminLayout";
 import {
-  getAdminProductsApi,
   createAdminProductApi,
   updateAdminProductApi,
   deleteAdminProductApi,
   uploadAdminImageApi,
 } from "../../api/endpoints/admin.api";
+import { ADMIN_QUERY_KEYS, useAdminProducts } from "../../hooks/api/useAdminData";
 import { useCategories } from "../../hooks/api/useCategories";
 import { useNotification } from "../../store/notification";
 
@@ -69,6 +70,7 @@ const blankForm = {
   widthCm: "",
   heightCm: "",
   shippingClass: "PARCEL",
+  pickupOnly: false,
   badge: "",
   isFeatured: false,
   isBestSeller: false,
@@ -85,9 +87,19 @@ const blankForm = {
 
 export default function Products() {
   const { notify } = useNotification();
+  const queryClient = useQueryClient();
   const { data: categories = [] } = useCategories();
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { data: productsData, isLoading, isFetching, refetch } = useAdminProducts();
+  const products = productsData?.products || [];
+  const loading = isLoading && !productsData;
+  const setProducts = (updater) => {
+    queryClient.setQueryData(ADMIN_QUERY_KEYS.products(), (prev) => {
+      const prevProducts = prev?.products || [];
+      const nextProducts = typeof updater === "function" ? updater(prevProducts) : updater;
+      return { ...(prev || {}), products: nextProducts, total: nextProducts.length };
+    });
+    queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.dashboard() });
+  };
   const [togglingId, setTogglingId] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null); // null | product to delete
   const [deleting, setDeleting] = useState(false);
@@ -105,24 +117,17 @@ export default function Products() {
   const openedStockRef = useRef(null);
 
   const loadProducts = async () => {
-    setLoading(true);
     try {
-      const data = await getAdminProductsApi();
-      setProducts(data.products || []);
+      const res = await refetch();
+      if (res.error) throw res.error;
     } catch (err) {
       console.error("[admin-products] Error loading products:", err);
       notify.error({
         title: "Could not load products",
-        message: err.message || "Failed to fetch catalogue from backend.",
+        message: err?.message || "Failed to fetch catalogue from backend.",
       });
-    } finally {
-      setLoading(false);
     }
   };
-
-  useEffect(() => {
-    loadProducts();
-  }, []);
 
   const toggleProductVisibility = async (p) => {
     const isCurrentlyVisible = p.isVisible !== false && p.publicationStatus !== "DRAFT";
@@ -250,6 +255,7 @@ export default function Products() {
       widthCm: p.dimensions?.widthCm ? String(p.dimensions.widthCm) : "",
       heightCm: p.dimensions?.heightCm ? String(p.dimensions.heightCm) : "",
       shippingClass: p.shippingClass || "PARCEL",
+      pickupOnly: Boolean(p.pickupOnly),
       badge: p.badge || "",
       isFeatured: Boolean(p.isFeatured),
       isBestSeller: Boolean(p.isBestSeller),
@@ -394,6 +400,7 @@ export default function Products() {
         heightCm: Number(form.heightCm) >= 0 ? Number(form.heightCm) : 0,
       },
       shippingClass: form.shippingClass || "PARCEL",
+      pickupOnly: Boolean(form.pickupOnly),
       badge: form.badge.trim(),
       isFeatured: Boolean(form.isFeatured),
       isBestSeller: Boolean(form.isBestSeller),
@@ -471,11 +478,11 @@ export default function Products() {
           <div className="flex items-center gap-2">
             <button
               onClick={loadProducts}
-              disabled={loading}
+              disabled={isFetching}
               className="flex items-center gap-1.5 rounded-lg border border-line-dark bg-white px-3.5 py-2 text-xs font-bold text-steel hover:border-navy hover:text-navy disabled:opacity-50"
             >
-              <RefreshCw size={14} className={loading ? "animate-spin text-navy" : ""} />
-              <span>Refresh</span>
+              <RefreshCw size={14} className={isFetching ? "animate-spin text-navy" : ""} />
+              <span>{isFetching ? "Updating…" : "Refresh"}</span>
             </button>
             <button
               onClick={openAdd}
@@ -1223,6 +1230,18 @@ export default function Products() {
                         </select>
                       </label>
                     </div>
+                    <label className="mt-3 flex cursor-pointer items-start gap-2 rounded border border-amber-300/70 bg-amber-50/70 p-2.5 text-xs text-ink">
+                      <input
+                        type="checkbox"
+                        checked={Boolean(form.pickupOnly)}
+                        onChange={(e) => setForm({ ...form, pickupOnly: e.target.checked })}
+                        className="mt-0.5 h-4 w-4 accent-navy"
+                      />
+                      <span>
+                        <strong className="block font-bold">Pickup Only (Skip Transdirect API)</strong>
+                        <span className="text-[11px] text-steel">When in cart, restricts checkout to free Click &amp; Collect in Campbellfield VIC (customers can still request a custom freight quote).</span>
+                      </span>
+                    </label>
                   </div>
                 </div>
               </div>

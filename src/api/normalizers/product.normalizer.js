@@ -76,6 +76,7 @@ export function normalizeProduct(p) {
       weightKg: Number(p.dimensions?.weightKg) || 1.0,
     },
     shippingClass: p.shippingClass || 'PARCEL',
+    pickupOnly: Boolean(p.pickupOnly),
     isFeatured: Boolean(p.isFeatured),
     isBestSeller: Boolean(p.isBestSeller),
     seo: p.seo || null,

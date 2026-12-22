@@ -35,6 +35,7 @@ export function normalizeCartLine(item) {
     weightKg: item.weightKgSnapshot || prod.dimensions?.weightKg || 1,
     lengthCm: Number(prod.dimensions?.lengthCm) || 0,
     shippingClass: prod.shippingClass || undefined,
+    pickupOnly: Boolean(prod.pickupOnly),
     selectedFitment: item.selectedFitment || null,
     maxStock: prod.inventory?.stock,
     rawProduct: prod,

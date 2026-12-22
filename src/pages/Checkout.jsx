@@ -455,7 +455,8 @@ export default function Checkout() {
     }
   }, [exactLocality, form.state]);
 
-  const canQuoteLive = API_ON && lines.length > 0 && (addrStatus === "ok" || addrStatus === "unverified");
+  const hasLocalPickupOnly = lines.some((l) => Boolean(l.pickupOnly || l.rawProduct?.pickupOnly));
+  const canQuoteLive = API_ON && lines.length > 0 && !hasLocalPickupOnly && (addrStatus === "ok" || addrStatus === "unverified");
 
   const {
     data: liveFreight,
@@ -491,14 +492,24 @@ export default function Checkout() {
   // Also "calculating" while the cart has changed but its new quote has not been asked for yet:
   // the quote on screen is for the old quantities, so it must not be shown or paid as current.
   const freightFetching = freightQuoteFetching || (canQuoteLive && quoteItems.key !== itemsFingerprint);
-  const liveTiers = liveFreight?.tiers || liveFreight?.data?.tiers || null;
+  const serverPickupOnly = Boolean(liveFreight?.pickupOnly || liveFreight?.data?.pickupOnly);
+  const hasPickupOnlyItem = hasLocalPickupOnly || serverPickupOnly;
+  const liveTiers = hasPickupOnlyItem ? null : (liveFreight?.tiers || liveFreight?.data?.tiers || null);
   const destLabel = canQuoteLive ? `${debouncedDest.suburb.trim().toUpperCase()} ${debouncedDest.state} ${debouncedDest.postcode}` : "";
   // Live quotes came back but no courier beats Standard on speed, so there is no Express tier.
-  const expressUnavailable = Boolean(liveTiers?.standard) && !liveTiers?.express;
+  const expressUnavailable = !hasPickupOnlyItem && Boolean(liveTiers?.standard) && !liveTiers?.express;
   // Delivery is only sold at a live courier price (no flat-fee fallback): if no courier prices this
   // address, delivery shows as unavailable and the order can't be placed as delivery.
-  const deliveryBlocked = canQuoteLive && !freightFetching && (freightError || (Boolean(liveFreight) && !liveTiers));
+  const deliveryBlocked = !hasPickupOnlyItem && canQuoteLive && !freightFetching && (freightError || (Boolean(liveFreight) && !liveTiers));
   const shipWeightKg = Number(liveFreight?.totalWeightKg ?? liveFreight?.data?.totalWeightKg) || 0;
+
+  // Any pickupOnly product in the cart disables courier delivery for the whole order and selects Click & Collect.
+  useEffect(() => {
+    if (hasPickupOnlyItem && ship !== PICKUP) {
+      shipChosenRef.current = false;
+      setShip(PICKUP);
+    }
+  }, [hasPickupOnlyItem, ship]);
 
   useEffect(() => {
     if (!deliveryBlocked && expressUnavailable && ship === "Express priority") setShip("Standard road");
@@ -507,10 +518,10 @@ export default function Checkout() {
   // The customer filled an address and a live price came back: offer delivery as the choice,
   // unless they already picked a method themselves.
   useEffect(() => {
-    if (!shipChosenRef.current && ship === PICKUP && canQuoteLive && !freightFetching && liveTiers?.standard) {
+    if (!hasPickupOnlyItem && !shipChosenRef.current && ship === PICKUP && canQuoteLive && !freightFetching && liveTiers?.standard) {
       setShip("Standard road");
     }
-  }, [ship, canQuoteLive, freightFetching, liveTiers]);
+  }, [hasPickupOnlyItem, ship, canQuoteLive, freightFetching, liveTiers]);
 
   const blockedDesc = freightError
     ? "We couldn't reach the courier system just now. Try again in a moment, or choose Click & Collect."
@@ -565,8 +576,9 @@ export default function Checkout() {
   ];
 
   const shipOpt = SHIP.find((s) => s.id === ship) || SHIP[0];
-  // Delivery options appear once there is an address to price them for (or the customer already chose one).
-  const showDelivery = canQuoteLive || ship !== PICKUP;
+  // Delivery options appear once there is an address to price them for (or the customer already chose one),
+  // unless the cart contains a pickup-only item.
+  const showDelivery = !hasPickupOnlyItem && (canQuoteLive || ship !== PICKUP);
   // Heavy/bulky items require a live quote and never fall back to the small-parcel flat fee.
   const isHeavyCart =
     lines.some((l) => {
@@ -626,53 +638,27 @@ export default function Checkout() {
     setCouponLoading(true);
     setCouponErr("");
     try {
-      if (API_ON) {
-        try {
-          const res = await api.post("/coupons/validate", { code, cartSubtotal: totals.subtotal });
-          if (res?.data?.coupon || res?.coupon) {
-            const coup = res?.data?.coupon || res?.coupon;
-            setAppliedCoupon(coup);
-            setCouponInput(coup.code);
-            localStorage.setItem("aurex_applied_coupon", coup.code);
-            if (!silent) {
-              notify.info({
-                kicker: "COUPON APPLIED",
-                title: "10% Discount Applied",
-                message: `Coupon ${coup.code} applied! 10% off your parts.`,
-                duration: 4000
-              });
-            }
-            return;
-          }
-        } catch (apiErr) {
-          if (code === "AUREX10") {
-            const fallback = { code, discountType: "PERCENTAGE", discountValue: 10, description: "10% off all truck and trailer parts" };
-            setAppliedCoupon(fallback);
-            setCouponInput(code);
-            localStorage.setItem("aurex_applied_coupon", code);
-            if (!silent) {
-              notify.info({
-                kicker: "COUPON APPLIED",
-                title: "10% Discount Applied",
-                message: `Coupon ${code} applied! 10% off your parts.`,
-                duration: 4000
-              });
-            }
-            return;
-          }
-          throw apiErr;
-        }
-      } else {
-        if (code === "AUREX10") {
-          const fallback = { code, discountType: "PERCENTAGE", discountValue: 10, description: "10% off all truck and trailer parts" };
-          setAppliedCoupon(fallback);
-          setCouponInput(code);
-          localStorage.setItem("aurex_applied_coupon", code);
-          return;
-        }
-        throw new Error("Invalid or expired coupon code");
+      const res = await api.post("/coupons/validate", { code, cartSubtotal: totals.subtotal });
+      const coup = res?.data?.coupon || res?.coupon;
+      if (!coup) throw new Error("Invalid or expired coupon code");
+      setAppliedCoupon(coup);
+      setCouponInput(coup.code);
+      localStorage.setItem("aurex_applied_coupon", coup.code);
+      if (!silent) {
+        const discountText =
+          coup.discountType === "FIXED" ? `$${coup.discountValue} off` : `${coup.discountValue}% off`;
+        notify.info({
+          kicker: "COUPON APPLIED",
+          title: "Promo Code Applied",
+          message: `Coupon ${coup.code} applied (${discountText}).`,
+          duration: 4000,
+        });
       }
     } catch (err) {
+      if (silent) {
+        localStorage.removeItem("aurex_applied_coupon");
+        return;
+      }
       setCouponErr(err.message || "Invalid or expired coupon code");
     } finally {
       setCouponLoading(false);
@@ -1046,8 +1032,16 @@ export default function Checkout() {
             ) : (
               <div>
                 <p className="mb-3 text-xs text-steel">
-                  <span className="font-bold text-ink">Delivery address.</span> Fill it in to see courier prices. Collecting from
-                  Campbellfield? You can leave it blank.
+                  {hasPickupOnlyItem ? (
+                    <>
+                      <span className="font-bold text-ink">Pickup-only cart.</span> This order collects free from Campbellfield VIC — delivery address is optional.
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-bold text-ink">Delivery address.</span> Fill it in to see courier prices. Collecting from
+                      Campbellfield? You can leave it blank.
+                    </>
+                  )}
                 </p>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-6">
                   <Field
@@ -1245,18 +1239,30 @@ export default function Checkout() {
               })}
 
               {!showDelivery && (
-                <div className="flex items-start gap-3.5 rounded-lg border border-dashed border-line-dark p-4">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-mist text-faint">
+                <div className={`flex items-start gap-3.5 rounded-lg border p-4 ${hasPickupOnlyItem ? "border-amber-300 bg-amber-50/70" : "border-dashed border-line-dark"}`}>
+                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${hasPickupOnlyItem ? "bg-amber-100 text-amber-800" : "bg-mist text-faint"}`}>
                     <Truck size={18} />
                   </span>
                   <div>
-                    <p className="text-sm font-extrabold text-steel">Delivery Australia-wide</p>
-                    <p className="mt-1 text-xs text-faint">
-                      {addrStatus === "mismatch"
-                        ? "Fix the suburb or postcode above to see live courier prices."
-                        : addrStatus === "checking"
-                        ? "Checking your address…"
-                        : "Enter your suburb and postcode above to see live courier prices."}
+                    <p className={`text-sm font-extrabold ${hasPickupOnlyItem ? "text-amber-950" : "text-steel"}`}>
+                      {hasPickupOnlyItem ? "Pickup Only — No Online Courier Delivery" : "Delivery Australia-wide"}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-steel">
+                      {hasPickupOnlyItem ? (
+                        <>
+                          Your cart contains pickup-only item(s) for collection from Campbellfield VIC. Standard courier options are disabled for the order — remove those item(s) to quote delivery, or{" "}
+                          <Link to="/contact" className="font-bold text-navy underline hover:text-ink">
+                            ask our team for a custom freight quote
+                          </Link>
+                          .
+                        </>
+                      ) : addrStatus === "mismatch" ? (
+                        "Fix the suburb or postcode above to see live courier prices."
+                      ) : addrStatus === "checking" ? (
+                        "Checking your address…"
+                      ) : (
+                        "Enter your suburb and postcode above to see live courier prices."
+                      )}
                     </p>
                   </div>
                 </div>
@@ -1478,7 +1484,12 @@ export default function Checkout() {
               <div className="flex items-center justify-between rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs">
                 <div className="flex items-center gap-1.5 font-bold text-emerald-800">
                   <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-mono tracking-wide text-emerald-900">{appliedCoupon.code}</span>
-                  <span className="font-medium text-emerald-700">10% off applied</span>
+                  <span className="font-medium text-emerald-700">
+                    {appliedCoupon.discountType === "FIXED"
+                      ? `$${appliedCoupon.discountValue} off`
+                      : `${appliedCoupon.discountValue}% off`}{" "}
+                    applied
+                  </span>
                 </div>
                 <button
                   type="button"
@@ -1498,7 +1509,7 @@ export default function Checkout() {
                     type="text"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                    placeholder="e.g. AUREX10"
+                    placeholder="Enter promo code"
                     aria-label="Promo code"
                     className="h-9 w-full rounded-md border border-line-dark bg-white px-2.5 font-mono text-xs font-bold uppercase tracking-wider outline-none focus:border-navy"
                   />
@@ -1512,18 +1523,6 @@ export default function Checkout() {
                   </button>
                 </div>
                 {couponErr && <p className="mt-1 text-[11px] font-semibold text-red-600">{couponErr}</p>}
-                <div className="mt-2 flex items-center justify-between rounded border border-amber-200/60 bg-amber-50/70 px-2.5 py-1.5 text-[11px]">
-                  <span className="flex items-center gap-1 font-medium text-amber-900">
-                    <Sparkles size={11} className="text-amber-600" /> 10% off: <strong className="font-mono text-slate-900">AUREX10</strong>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => applyCouponCode("AUREX10")}
-                    className="cursor-pointer font-bold text-amber-700 underline hover:text-amber-900"
-                  >
-                    Apply now
-                  </button>
-                </div>
               </div>
             )}
           </div>
