@@ -55,14 +55,15 @@ function isoDate(text) {
 
 /* Brings any description into DESC_MIN..DESC_MAX: a short one gets a closing sentence, a long one is cut at
    its last full sentence (or, failing that, its last whole word). */
-function fitDescription(text) {
+function fitDescription(text, { noShippingPadding = false } = {}) {
   let d = String(text || "").replace(/\s+/g, " ").trim();
   if (d.length > DESC_MAX) {
     const head = d.slice(0, DESC_MAX + 1);
     const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
     d = sentenceEnd + 1 >= DESC_MIN ? d.slice(0, sentenceEnd + 1) : `${d.slice(0, d.lastIndexOf(" ", DESC_MAX - 1)).replace(/[\s,;:.-]+$/, "")}…`;
   }
-  if (d.length < DESC_MIN) {
+  const skipShipping = noShippingPadding || (/campbellfield vic/i.test(d) && /pickup|pick up/i.test(d));
+  if (d.length < DESC_MIN && !skipShipping) {
     const pad = DESC_PADDING.find((p) => d.length + 1 + p.length <= DESC_MAX);
     if (pad) d = `${/[.!?…]$/.test(d) ? d : `${d}.`} ${pad}`;
   }
@@ -192,11 +193,15 @@ function productDescription(p) {
     { order: 3, options: p.price == null
       ? ["Price on application: send your vehicle details for a quote.", "Price on application, quoted to your vehicle.", "Price on application."]
       : [`A$${p.price.toFixed(2)} inc GST.`] },
-    { order: 4, options: inStock
-      ? ["In stock in Campbellfield VIC, shipped Australia-wide.", "In stock, shipped Australia-wide.", "Shipped Australia-wide."]
-      : ["Supplied from Campbellfield VIC, shipped Australia-wide.", "Shipped Australia-wide."] },
+    { order: 4, options: p.pickupOnly
+      ? (inStock
+        ? ["In stock in Campbellfield VIC. Pickup only; freight by quote.", "Pickup in Campbellfield VIC; delivery by quote."]
+        : ["Pickup in Campbellfield VIC; delivery by quote.", "Supplied from Campbellfield VIC."])
+      : (inStock
+        ? ["In stock in Campbellfield VIC, shipped Australia-wide.", "In stock, shipped Australia-wide.", "Shipped Australia-wide."]
+        : ["Supplied from Campbellfield VIC, shipped Australia-wide.", "Shipped Australia-wide."]) },
     { order: 1, options: [aboutSentence(p)] },
-    { order: 5, options: [p.price == null ? "Quotes within 4 business hours." : inStock ? "Shipped Australia-wide from Campbellfield VIC." : ""] },
+    { order: 5, options: [p.price == null ? "Quotes within 4 business hours." : (inStock && !p.pickupOnly) ? "Shipped Australia-wide from Campbellfield VIC." : ""] },
   ];
   const picked = [];
   let length = -1;
@@ -568,5 +573,13 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
     .filter((k) => !/same[- ]day/i.test(k))
     .join(",");
 
-  return { title, desc: fitDescription(desc), keywords, image: socialImage, robots, canonical: SITE + canonicalPath, schemas };
+  return {
+    title,
+    desc: fitDescription(desc, { noShippingPadding: Boolean(pm && product?.pickupOnly) }),
+    keywords,
+    image: socialImage,
+    robots,
+    canonical: SITE + canonicalPath,
+    schemas,
+  };
 }

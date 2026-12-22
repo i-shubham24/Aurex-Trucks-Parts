@@ -1,6 +1,6 @@
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Award, CheckCircle2, Minus, Plus, Ruler, ShieldCheck, Truck, ShoppingCart, ZoomIn, Star, Mail, Layers, Check, BookOpen } from "lucide-react";
+import { Award, CheckCircle2, Minus, Plus, Ruler, ShieldCheck, Store, Truck, ShoppingCart, ZoomIn, Star, Mail, Layers, Check, BookOpen } from "lucide-react";
 import { formatAUD } from "../data/products";
 import { useSite } from "../store/site";
 import { imgFor, productImages } from "../data/images";
@@ -714,14 +714,19 @@ export default function ProductDetail() {
                 <p className="text-right font-mono text-[11px] leading-4 text-faint">{(p.status || "In stock VIC").toUpperCase()}{p.lead ? <><br />{p.lead.toUpperCase()}</> : null}</p>
               </div>
               <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-steel">
-                <Truck size={14} className={p.pickupOnly ? "text-amber-600" : "text-green-600"} />
                 {p.pickupOnly ? (
-                  <span>
-                    Pick up only from Campbellfield VIC. Need delivery?{" "}
-                    <Link to="/contact" className="font-semibold text-navy underline hover:text-ink">Request a freight quote</Link>.
-                  </span>
+                  <>
+                    <Store size={14} className="text-amber-600" />
+                    <span>
+                      Pick up only from Campbellfield VIC. Need delivery?{" "}
+                      <Link to="/contact" className="font-semibold text-navy underline hover:text-ink">Request a freight quote</Link>.
+                    </span>
+                  </>
                 ) : (
-                  "Shipped from Campbellfield VIC. Freight calculated at checkout."
+                  <>
+                    <Truck size={14} className="text-green-600" />
+                    <span>Shipped from Campbellfield VIC. Freight calculated at checkout.</span>
+                  </>
                 )}
               </p>
               {inCart ? (
@@ -778,10 +783,32 @@ export default function ProductDetail() {
             <p className="flex items-start gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-green-600" /> {enquiry
               ? (isTailLift
                 ? "Send an enquiry with your truck and body details and we confirm fitment before quoting."
+                : p.pickupOnly
+                ? "Send an enquiry for pricing, fitment confirmation, Campbellfield VIC pickup or a custom freight quote."
                 : "Send an enquiry and we confirm fitment and price before you order.")
+              : p.pickupOnly
+              ? "Available for free Click & Collect from Campbellfield VIC. Need delivery? Ask us for a custom freight quote."
               : "Good match for this line. Add to cart and we double check before dispatch."}</p>
-            <p className="mt-2 flex items-start gap-2"><Truck size={16} className="mt-0.5 shrink-0 text-green-600" /> {p.status}.{p.lead ? ` ${p.lead}.` : ""}</p>
-            <p className="mt-2 border-t border-line pt-2 text-[13px] text-steel"><Link className="font-bold text-navy underline" to="/shipping">Shipping</Link> . <Link className="font-bold text-navy underline" to="/returns">Returns</Link> . <Link className="font-bold text-navy underline" to="/warranty">Warranty</Link></p>
+            <p className="mt-2 flex items-start gap-2">
+              {p.pickupOnly ? (
+                <Store size={16} className="mt-0.5 shrink-0 text-amber-600" />
+              ) : (
+                <Truck size={16} className="mt-0.5 shrink-0 text-green-600" />
+              )}
+              <span>
+                {p.status}.{p.lead ? ` ${p.lead}.` : ""}
+                {p.pickupOnly ? " Click & Collect only (Campbellfield VIC)." : ""}
+              </span>
+            </p>
+            <p className="mt-2 border-t border-line pt-2 text-[13px] text-steel">
+              {p.pickupOnly ? (
+                <Link className="font-bold text-navy underline" to="/contact">Custom Freight Quote</Link>
+              ) : (
+                <Link className="font-bold text-navy underline" to="/shipping">Shipping</Link>
+              )}{" "}
+              . <Link className="font-bold text-navy underline" to="/returns">Returns</Link> .{" "}
+              <Link className="font-bold text-navy underline" to="/warranty">Warranty</Link>
+            </p>
           </div>
         </div>
       </div>
@@ -791,7 +818,7 @@ export default function ProductDetail() {
             ["specs", "Technical Specs"],
             ...(p.dhollandiaSpecs ? [["characteristics", "Characteristics & Architecture"]] : []),
             ["fitment", "Fitment & Standards"],
-            ["freight", "Freight & Delivery"],
+            ["freight", p.pickupOnly ? "Pickup & Freight Quote" : "Freight & Delivery"],
             ["reviews", `Customer Reviews (${reviewCount})`],
           ].map(([t, label]) => (
             <button key={t} onClick={() => setTab(t)} className={`shrink-0 px-4 sm:px-5 py-3 text-xs sm:text-sm font-bold transition-colors ${tab === t ? "bg-white text-navy shadow-[inset_0_2px_0_#002049]" : "text-steel hover:text-ink"}`}>{label}</button>
