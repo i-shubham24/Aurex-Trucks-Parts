@@ -23,6 +23,51 @@
       "statusCode": 301
     },
     {
+      "source": "/about-us",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/blogs",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blogs/:slug",
+      "statusCode": 301
+    },
+    {
+      "source": "/products",
+      "destination": "/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/shop/tail-lifts",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/quote",
+      "destination": "/tail-lift-enquiry",
+      "statusCode": 301
+    },
+    {
+      "source": "/rfq",
+      "destination": "/tail-lift-enquiry",
+      "statusCode": 301
+    },
+    {
       "source": "/product/ATP-ACC-17",
       "destination": "/product/3m-class-1-aluminium-rear-marker-sign-road-train-510x250mm",
       "statusCode": 301
@@ -2140,7 +2185,24 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=2592000, stale-while-revalidate=31536000"
+          "value": "public, max-age=2592000, immutable"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon.*\\.png|apple-touch-icon\\.png|logo.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
         }
       ]
     }

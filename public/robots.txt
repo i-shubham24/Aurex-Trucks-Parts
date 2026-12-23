@@ -7,11 +7,19 @@ Allow: /blogs
 Allow: /guides
 Disallow: /admin/
 Disallow: /admin
+Disallow: /api/
 Disallow: /checkout
 Disallow: /order-success/
 Disallow: /reset
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /login
+Disallow: /signup
 Disallow: /orders
+Disallow: /account
 Disallow: /profile
+Disallow: /track
+Disallow: /thank-you
 
 # AI answer engines: fetch pages to quote and link them in answers
 User-agent: OAI-SearchBot
@@ -25,11 +33,19 @@ User-agent: MistralAI-User
 Allow: /
 Disallow: /admin/
 Disallow: /admin
+Disallow: /api/
 Disallow: /checkout
 Disallow: /order-success/
 Disallow: /reset
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /login
+Disallow: /signup
 Disallow: /orders
+Disallow: /account
 Disallow: /profile
+Disallow: /track
+Disallow: /thank-you
 
 # AI model training. Allowed so the models learn the brand and range;
 # change "Allow: /" to "Disallow: /" here to opt out (doesn't affect Google Search or AI Overviews).
@@ -42,11 +58,19 @@ User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /admin/
 Disallow: /admin
+Disallow: /api/
 Disallow: /checkout
 Disallow: /order-success/
 Disallow: /reset
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /login
+Disallow: /signup
 Disallow: /orders
+Disallow: /account
 Disallow: /profile
+Disallow: /track
+Disallow: /thank-you
 
 Sitemap: https://www.aurextruckparts.com.au/sitemap.xml
 Sitemap: https://www.aurextruckparts.com.au/sitemap-pages.xml

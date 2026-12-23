@@ -294,7 +294,7 @@ export default function Header() {
                             className="card-zoom overflow-hidden rounded-md border border-line bg-mist transition-colors hover:border-gold"
                           >
                             <span className="block aspect-[16/10] overflow-hidden bg-pale">
-                              {src && <img src={cld(src, 480)} alt={c.name} loading="lazy" decoding="async" className="h-full w-full object-cover" />}
+                              {src && <img src={cld(src, 480)} alt={c.name} width={480} height={300} loading="lazy" decoding="async" className="h-full w-full object-cover" />}
                             </span>
                             <span className="block px-3 py-2.5">
                               <span className="block text-[15px] font-extrabold leading-tight">{c.name}</span>

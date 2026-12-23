@@ -136,8 +136,14 @@ export default function Shop({ preset, subPreset }) {
     }, { replace: true });
   };
 
-  // Same params as SHOP_CATALOGUE_PARAMS when there is no category, so /shop picks up the boot prefetch.
-  const queryParams = {
+  // Stage 1: fast first-screen chunk (20 items) so initial cards render immediately instead of blank loading boxes.
+  // Stage 2: background-loads remaining catalogue (limit: 500) once Chunk 1 lands (or right away when searching/filtering).
+  const firstChunkParams = {
+    category: slug || undefined,
+    limit: 20,
+    page: 1,
+  };
+  const fullQueryParams = {
     category: slug || undefined,
     limit: 500,
   };
@@ -148,8 +154,38 @@ export default function Shop({ preset, subPreset }) {
     if (document.body) document.body.scrollTop = 0;
   }, [slug]);
 
-  const { data, isLoading: prodsLoading, isError: prodsError, refetch: refetchProducts, isFetching: prodsFetching } = useProducts(queryParams);
-  const rawProducts = data?.products || [];
+  const {
+    data: firstChunkData,
+    isLoading: firstChunkLoading,
+    isError: firstChunkError,
+    refetch: refetchFirstChunk,
+    isFetching: firstChunkFetching,
+  } = useProducts(firstChunkParams);
+
+  const needsFullCatalogue = Boolean(
+    firstChunkData?.products?.length || q.trim() || sub !== "All" || subPreset || avail !== "All" || sort !== "sku"
+  );
+
+  const {
+    data: fullData,
+    isLoading: fullLoading,
+    isError: fullError,
+    refetch: refetchFull,
+    isFetching: fullFetching,
+  } = useProducts(fullQueryParams, { enabled: needsFullCatalogue });
+
+  const rawProducts = useMemo(() => {
+    if (fullData?.products?.length) return fullData.products;
+    return firstChunkData?.products || [];
+  }, [fullData, firstChunkData]);
+
+  const prodsLoading = rawProducts.length === 0 && (firstChunkLoading || (needsFullCatalogue && fullLoading));
+  const prodsError = rawProducts.length === 0 && (firstChunkError || fullError);
+  const prodsFetching = firstChunkFetching || fullFetching;
+  const refetchProducts = () => {
+    refetchFirstChunk();
+    if (needsFullCatalogue) refetchFull();
+  };
 
   const subs = useMemo(
     () => ["All", ...new Set(rawProducts.filter((p) => p.sub).map((p) => p.sub))],
@@ -182,7 +218,7 @@ export default function Shop({ preset, subPreset }) {
     return list;
   }, [rawProducts, activeSub, avail, sort, q]);
 
-  const PAGE_CHUNK = 24;
+  const PAGE_CHUNK = 16;
   const [visibleCount, setVisibleCount] = useState(PAGE_CHUNK);
   const sentinelRef = useRef(null);
 
@@ -210,7 +246,7 @@ export default function Shop({ preset, subPreset }) {
 
   const hasMore = visibleCount < items.length;
 
-  const isLoading = catsLoading || prodsLoading;
+  const isLoading = prodsLoading && rawProducts.length === 0;
 
   // A failed category request is not proof the shelf doesn't exist.
   if (!catsLoading && !catsError && slug && !cat) {
@@ -348,8 +384,8 @@ export default function Shop({ preset, subPreset }) {
       ) : (
         <>
           <div className="mt-4 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
-            {visibleItems.map((p) => (
-              <ProductCard key={p.sku || p.id} p={p} joined />
+            {visibleItems.map((p, idx) => (
+              <ProductCard key={p.sku || p.id} p={p} joined eager={idx < 10} />
             ))}
           </div>
 

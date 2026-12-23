@@ -5,8 +5,13 @@ import { productImage } from "../data/images";
 import SafeImage from "./SafeImage";
 import { useCart, useCartActions } from "../store/cart";
 
-export function PartVisual({ p }) {
+export function PartVisual({ p, eager = false }) {
   const img = productImage(p);
+  const loadProps = {
+    loading: eager ? "eager" : "lazy",
+    decoding: "async",
+    ...(eager ? { fetchPriority: "high" } : {}),
+  };
   if (img) {
     const isTailLift = p.category === "tail-lifts" || p.categorySlug === "tail-lifts";
     const isPhotoCover = isTailLift || ['ATP-TP-87', 'ATP-TP-91'].includes(p.sku);
@@ -14,10 +19,12 @@ export function PartVisual({ p }) {
 
     if (isReducedProfile) {
       return (
-        <div className="flex h-full w-full items-center justify-center bg-white p-2 sm:p-2.5">
+        <div className="flex h-full w-full items-center justify-center bg-mist/30 p-2 sm:p-2.5">
           <SafeImage
             alt={p.name}
-            loading="lazy"
+            {...loadProps}
+            width={360}
+            height={270}
             src={img}
             cdnWidth={360}
             className="max-h-full max-w-full rounded-[3px] object-contain transition-transform duration-300 group-hover:scale-105"
@@ -31,19 +38,23 @@ export function PartVisual({ p }) {
       return (
         <SafeImage
           alt={p.name}
-          loading="lazy"
+          {...loadProps}
+          width={360}
+          height={270}
           src={img}
           cdnWidth={360}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       );
     }
-    // Hardware & trailer parts with white studio background
+    // Hardware & trailer parts with clean studio surface
     return (
-      <div className="flex h-full w-full items-center justify-center bg-white p-1">
+      <div className="flex h-full w-full items-center justify-center bg-mist/30 p-1">
         <SafeImage
           alt={p.name}
-          loading="lazy"
+          {...loadProps}
+          width={360}
+          height={270}
           src={img}
           cdnWidth={360}
           className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
@@ -118,7 +129,7 @@ function CompareBtn({ p }) {
   );
 }
 
-export default function ProductCard({ p, joined }) {
+export default function ProductCard({ p, joined, eager = false }) {
   const { add } = useCartActions();
   const navigate = useNavigate();
   const isTailLift = p.category === "tail-lifts" || p.categorySlug === "tail-lifts" || (p.sku && p.sku.startsWith("ATP-TL-"));
@@ -178,7 +189,7 @@ export default function ProductCard({ p, joined }) {
           joined ? "" : "rounded-t-[5px]"
         }`}
       >
-        <PartVisual p={p} />
+        <PartVisual p={p} eager={eager} />
 
         {/* hover quick-action bar */}
         {!enquiry ? (

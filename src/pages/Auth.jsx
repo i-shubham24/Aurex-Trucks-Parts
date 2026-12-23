@@ -156,7 +156,7 @@ export function AuthCard({ mode: initial = "login", onComplete }) {
   return (
     <div className="p-4 sm:p-5">
       <div className="mb-3 flex items-center gap-2.5 lg:hidden">
-        <img src="/logo-header.webp" alt="Aurex Truck Parts" className="h-9 w-auto" />
+        <img src="/logo-header.webp" alt="Aurex Truck Parts" width={371} height={288} decoding="async" className="h-9 w-auto" />
         <span className="h-7 w-px bg-line" aria-hidden="true" />
         <p className="text-[10px] font-bold uppercase leading-[1.5] tracking-[0.2em] text-navy">Trade<br />accounts</p>
       </div>
@@ -271,10 +271,10 @@ export function AuthCard({ mode: initial = "login", onComplete }) {
 export function BrandPanel() {
   return (
     <div className="relative hidden flex-col justify-between overflow-hidden bg-ink p-6 text-white lg:flex">
-      <img src="/images/web/hero-roadtrain.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-40" />
+      <img src="/images/web/hero-roadtrain.jpg" alt="" aria-hidden width={1280} height={720} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-40" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
       <div className="relative flex items-center gap-3">
-        <img src="/logo-header.webp" alt="Aurex Truck Parts" className="h-14 w-auto shrink-0 brightness-0 invert" />
+        <img src="/logo-header.webp" alt="Aurex Truck Parts" width={371} height={288} decoding="async" className="h-14 w-auto shrink-0 brightness-0 invert" />
         <span className="h-10 w-px shrink-0 bg-white/15" aria-hidden="true" />
         <p className="text-[11px] font-bold uppercase leading-[1.5] tracking-[0.2em] text-gold">Trade<br />accounts</p>
       </div>

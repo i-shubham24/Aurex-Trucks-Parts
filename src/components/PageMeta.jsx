@@ -45,10 +45,10 @@ export default function PageMeta() {
 
   useEffect(() => {
     let cancelled = false;
-    loadMeta().then(({ getPageMeta, SCHEMA_IDS }) => {
+    loadMeta().then(({ getPageMeta, SCHEMA_IDS, safeJsonLd }) => {
       if (cancelled) return;
       /* Same values the build-time prerender wrote into this page's raw HTML (see src/seo/meta.js). */
-      const { title, desc, keywords, image: pageImage, robots, canonical: canonicalUrl, schemas } =
+      const { title, desc, ogType, keywords, image: pageImage, robots, canonical: canonicalUrl, schemas } =
         getPageMeta(pathname, { product: metaProduct, productMissing, blog: metaBlog, blogMissing });
 
       // Title, Description & Keywords
@@ -66,6 +66,7 @@ export default function PageMeta() {
       }
       canon.setAttribute("href", canonicalUrl);
 
+      setMetaTag('meta[property="og:type"]', "content", ogType || "website");
       setMetaTag('meta[property="og:url"]', "content", canonicalUrl);
       setMetaTag('meta[property="og:title"]', "content", title);
       setMetaTag('meta[property="og:description"]', "content", desc);
@@ -87,7 +88,7 @@ export default function PageMeta() {
             scriptTag.type = "application/ld+json";
             document.head.appendChild(scriptTag);
           }
-          scriptTag.textContent = JSON.stringify(schema.data);
+          scriptTag.textContent = safeJsonLd(schema.data);
         } else if (scriptTag) {
           scriptTag.remove();
         }

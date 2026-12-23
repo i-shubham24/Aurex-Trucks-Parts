@@ -14,7 +14,7 @@
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { getPageMeta, SITE } from "../src/seo/meta.js";
+import { getPageMeta, safeJsonLd, SITE } from "../src/seo/meta.js";
 import { normalizeProduct } from "../src/api/normalizers/product.normalizer.js";
 import { normalizeCategory } from "../src/api/normalizers/category.normalizer.js";
 import { GUIDE_COVER, productImage } from "../src/data/images.js";
@@ -37,7 +37,7 @@ const esc = (value) =>
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
+const jsonLd = (obj) => safeJsonLd(obj);
 const priceText = (p) => {
   const formatted = formatAUD(p.price);
   return formatted === "Enquire Price" ? "Price on application: request a quote" : formatted;
@@ -85,12 +85,16 @@ function setTagContent(html, attr, key, value) {
   return html.replace(rx, (_, open, close) => `${open}${esc(value)}${close}`);
 }
 
+const IS_NON_PROD = Boolean(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production");
+
 function pageHtml(template, pathname, { product = null, blog = null, items = null, body, canonical = true }) {
   const meta = getPageMeta(pathname, { product, blog, items });
+  const robots = IS_NON_PROD ? "noindex, nofollow" : meta.robots;
   let html = template.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   html = setTagContent(html, "name", "description", meta.desc);
   if (meta.keywords) html = setTagContent(html, "name", "keywords", meta.keywords);
-  html = setTagContent(html, "name", "robots", meta.robots);
+  html = setTagContent(html, "name", "robots", robots);
+  html = setTagContent(html, "property", "og:type", meta.ogType || "website");
   html = setTagContent(html, "property", "og:title", meta.title);
   html = setTagContent(html, "property", "og:description", meta.desc);
   html = setTagContent(html, "property", "og:image", meta.image);
@@ -363,6 +367,7 @@ export async function prerender(outDir) {
   }
 
   await write(outDir, "/blogs", pageHtml(template, "/blogs", {
+    items: [...posts, ...guides.map((g) => ({ ...g, type: "GUIDE" }))],
     body: frame(categories, crumbs([["Home", "/"], ["Blogs"]]) + `<h1>Truck &amp; Trailer Parts Blogs &amp; Guides</h1>`
       + `<h2>Latest Weekly Blogs &amp; Counter Notes</h2>`
       + `<ul>${posts.map((n) => `<li><a href="/blogs/${encodeURIComponent(n.slug)}">${esc(n.title)}</a>${n.excerpt ? `: ${esc(n.excerpt)}` : ""}</li>`).join("")}</ul>`
@@ -469,5 +474,8 @@ export async function prerender(outDir) {
   // The app shell also serves new products and app-only routes, so it gets site-wide content only.
   await writeFile(path.join(outDir, "app.html"), withSnapshot(template, frame(categories, "")));
   await writeFile(path.join(outDir, "sitemap-pages.xml"), sitemapXml([...guideSitemapEntries(posts, guides), ...typePages]));
+  if (IS_NON_PROD) {
+    await writeFile(path.join(outDir, "robots.txt"), "User-agent: *\nDisallow: /\n");
+  }
   return count;
 }

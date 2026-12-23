@@ -191,6 +191,8 @@ function Tiles() {
                 <img
                   src={cld(imageSrc, 640)}
                   alt={c.name}
+                  width={400}
+                  height={250}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover"
@@ -213,9 +215,8 @@ const TABS = [
   { id: "tail-lifts", label: "Tail Lifts" },
 ];
 
-/* Category grids draw from a larger pool so they can show the range, not the first ten SKUs (which in
-   trailer parts are all rear marking plates). */
-const HOME_POOL = 60;
+/* Category grids fetch a compact initial pool for fast first-screen load while still mixing part types. */
+const HOME_POOL = 24;
 
 /* One of each part type, then a second of each, and so on, so a grid reads as a wide range rather than ten
    of one thing. Signage goes last: a row of red/yellow marker plates swamps everything around it. */
@@ -270,8 +271,8 @@ function Arrivals() {
         <ProductGridSkeleton count={10} />
       ) : items.length > 0 ? (
         <div className={`cap-6 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-5 transition-opacity duration-200 ${isLoading ? "opacity-75" : "opacity-100"}`}>
-          {items.map((p) => (
-            <ProductCard key={p.sku || p.id} p={p} bare joined badges={false} />
+          {items.map((p, idx) => (
+            <ProductCard key={p.sku || p.id} p={p} bare joined badges={false} eager={idx < 5} />
           ))}
         </div>
       ) : (
@@ -284,7 +285,7 @@ function Arrivals() {
 
 function LiftsBand() {
   const ref = useRef(null);
-  const { data, isLoading } = useProducts({ category: "tail-lifts", limit: HOME_POOL });
+  const { data, isLoading } = useProducts({ category: "tail-lifts", limit: 10 });
   const items = data?.products || [];
 
   return (
@@ -333,9 +334,9 @@ function LiftsBand() {
           </div>
         ) : (
           <div ref={ref} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1">
-            {items.map((p) => (
+            {items.map((p, idx) => (
               <div key={p.sku || p.id} className="w-[270px] shrink-0 snap-start md:w-[300px]">
-                <ProductCard key={p.sku || p.id} p={p} bare badges={false} />
+                <ProductCard key={p.sku || p.id} p={p} bare badges={false} eager={idx < 4} />
               </div>
             ))}
           </div>
@@ -433,7 +434,10 @@ function CounterBand() {
               <img
                 src={PHOTO.tradeCounter}
                 alt="Aurex Truck Parts Campbellfield Trade Counter and Warehouse"
+                width={800}
+                height={500}
                 loading="lazy"
+                decoding="async"
                 className="aspect-[16/10] w-full object-cover"
               />
               <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider">
@@ -609,7 +613,7 @@ function Reviews() {
           <p className="mt-3 flex items-center justify-center gap-2.5">
             <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-md bg-gold text-sm font-extrabold text-ink ring-2 ring-gold/60">
               {initials}
-              {r.img && <img src={r.img} alt={r.name} loading="lazy" onError={(e) => e.currentTarget.remove()} className="absolute inset-0 h-full w-full object-cover" />}
+              {r.img && <img src={r.img} alt={r.name} width={44} height={44} loading="lazy" decoding="async" onError={(e) => e.currentTarget.remove()} className="absolute inset-0 h-full w-full object-cover" />}
             </span>
             <span className="text-left"><span className="block text-sm font-bold text-white">{r.name}</span><span className="block text-xs text-gray-400">{r.role}</span></span>
           </p>
@@ -704,7 +708,7 @@ function HomeIntro() {
             <li key={to}>
               <Link to={to} className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-white transition-colors hover:border-gold">
                 <span className="block aspect-square overflow-hidden bg-white">
-                  <img src={imgFor(sku)} alt={label} loading="lazy" decoding="async" className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-105" />
+                  <img src={imgFor(sku)} alt={label} width={240} height={240} loading="lazy" decoding="async" className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-105" />
                 </span>
                 <span className="flex flex-1 items-center justify-between gap-1.5 border-t border-line px-3 py-2.5 text-[13px] font-extrabold leading-tight text-ink">
                   {label}

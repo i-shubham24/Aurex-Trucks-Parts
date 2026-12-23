@@ -25,8 +25,9 @@ function getCacheKey(params) {
   }
 }
 
-/* The full shop catalogue (Shop with no category, compare tray). */
+/* The full shop catalogue (compare tray / search), and the fast first-screen chunk for /shop. */
 export const SHOP_CATALOGUE_PARAMS = { limit: 500 };
+export const SHOP_FIRST_CHUNK_PARAMS = { limit: 20, page: 1 };
 
 const productsListQuery = (params) => {
   const isSearch = Boolean(params.search && params.search.length > 0);
@@ -49,7 +50,7 @@ const productsListQuery = (params) => {
  * useProducts(SHOP_CATALOGUE_PARAMS), so the page just picks the result up.
  */
 export function prefetchShopCatalogue(queryClient) {
-  const { queryKey, queryFn, staleTime, gcTime } = productsListQuery(SHOP_CATALOGUE_PARAMS);
+  const { queryKey, queryFn, staleTime, gcTime } = productsListQuery(SHOP_FIRST_CHUNK_PARAMS);
   return queryClient.prefetchQuery({ queryKey, queryFn, staleTime, gcTime });
 }
 

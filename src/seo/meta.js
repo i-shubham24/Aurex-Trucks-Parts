@@ -34,9 +34,16 @@ const CHAR_WIDTHS = {
 const titleWidth = (t) => [...t].reduce((w, c) => w + (CHAR_WIDTHS[c] ?? 556), 0) / 50;
 const titleFits = (t) => t.length <= TITLE_MAX && titleWidth(t) <= TITLE_PX_MAX;
 
-/* "Page | brand" with the longest form of the brand that still fits; a name too long for any keeps no suffix. */
+/* "Page | brand" with the longest form of the brand that still fits; never duplicates the brand name. */
 const BRAND_SUFFIXES = [` | ${BASE}`, " | Aurex Truck Parts", " | Aurex", ""];
-const branded = (name) => BRAND_SUFFIXES.map((s) => name + s).find(titleFits) || name;
+const branded = (name) => {
+  const clean = String(name || "").trim();
+  if (/aurex/i.test(clean)) return clean;
+  return BRAND_SUFFIXES.map((s) => clean + s).find(titleFits) || clean;
+};
+
+/** Serializes JSON-LD safely for <script type="application/ld+json"> by escaping `<` to prevent breakout. */
+export const safeJsonLd = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
 
 /* Closing sentences for a description that comes out short (a brief article excerpt, say), longest first. */
 const DESC_PADDING = [
@@ -243,6 +250,7 @@ export const SCHEMA_IDS = [
 export function getPageMeta(pathname, { product = null, productMissing = false, blog = null, blogMissing = false, items = null } = {}) {
   let title = branded("Shop Truck Parts");
   let desc = "Aurex Truck Parts Australia: tail lifts, trailer parts and truck accessories, stocked at our Campbellfield VIC trade counter and shipped Australia-wide.";
+  let ogType = "website";
   let image = DEFAULT_IMAGE;
   let socialImage = DEFAULT_IMAGE;
   let productSchema = null;
@@ -254,7 +262,8 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
   let organizationSchema = null;
   let websiteSchema = null;
   let thin = false; // a real page, but without enough of its own content to index
-  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const rawPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const path = /^\/product\//i.test(rawPath) ? rawPath : rawPath.toLowerCase();
   const shopMatch = path.match(/^\/shop(?:\/([^/]+))?(?:\/([^/]+))?$/);
   const guideMatch = path.match(/^\/guides(?:\/([^/]+))?$/);
   let keywords = (ROUTE_KEYWORDS.find(([rx]) => rx.test(path))?.[1]) || DEFAULT_KEYWORDS;
@@ -287,6 +296,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         "image": [image],
         "description": p.desc || desc,
         ...(p.sku ? { "sku": p.sku, "mpn": p.sku } : {}),
+        ...(p.gtin13 || p.barcode ? { "gtin13": String(p.gtin13 || p.barcode) } : { "identifier_exists": false }),
         "category": p.categorySlug || p.category || "Commercial Vehicle Parts",
         "brand": { "@id": ORGANIZATION_ID },
       };
@@ -322,7 +332,9 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "shippingDetails": {
             "@type": "OfferShippingDetails",
             "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU" },
-            "description": "Road and express freight are quoted live at checkout by postcode; free Click & Collect is available from Campbellfield VIC. Oversized freight is quoted separately."
+            "description": p.pickupOnly
+              ? "Free Click & Collect pickup from Campbellfield VIC; custom freight delivery quoted on request."
+              : "Road and express freight are quoted live at checkout by postcode; free Click & Collect is available from Campbellfield VIC."
           }
         };
       }
@@ -345,6 +357,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       const a = blog || NEWS.find((x) => x.slug === slug);
       canonicalPath = `/blogs/${a?.slug || slug}`;
       if (a) {
+        ogType = "article";
         title = branded(a.seo?.metaTitle || a.title);
         desc = a.seo?.metaDescription || a.excerpt || a.summary || desc;
         if (a.seo?.keywords) keywords = a.seo.keywords;
@@ -361,6 +374,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "@type": "BlogPosting",
           "headline": a.title,
           "description": fitDescription(desc),
+          "url": SITE + canonicalPath,
           ...(published && { "datePublished": published, "dateModified": modified || published }),
           "author": { "@id": ORGANIZATION_ID },
           "publisher": { "@id": ORGANIZATION_ID },
@@ -399,6 +413,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       const staticG = guideFor(slug);
       const g = (blog?.type === "GUIDE" ? blog : null) || staticG;
       if (g) {
+        ogType = "article";
         const gMetaTitle = g.seo?.metaTitle || g.metaTitle || g.title;
         const gDesc = g.seo?.metaDescription || g.description || g.excerpt || g.summary;
         if (g.seo?.keywords) keywords = g.seo.keywords;
@@ -416,6 +431,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "@type": "Article",
           "headline": g.title,
           "description": fitDescription(desc),
+          "url": SITE + path,
           ...(gDate && { "datePublished": gDate, "dateModified": gDate }),
           "author": { "@id": ORGANIZATION_ID },
           "publisher": { "@id": ORGANIZATION_ID },
@@ -449,15 +465,31 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         }
       } else if (path === "/blogs" || guideMatch) {
         trail = [["Home", "/"], ["Blogs", "/blogs"]];
+      } else if (path === "/about") {
+        trail = [["Home", "/"], ["About Aurex", "/about"]];
+      } else if (path === "/contact") {
+        trail = [["Home", "/"], ["Contact", "/contact"]];
+      } else if (path === "/tail-lift-enquiry") {
+        trail = [["Home", "/"], ["Tail Lift Enquiry", "/tail-lift-enquiry"]];
+      } else if (path === "/policies") {
+        trail = [["Home", "/"], ["Policies", "/policies"]];
+      } else if (/^\/(shipping|returns|warranty|terms|privacy)$/.test(path)) {
+        const label = path.slice(1).charAt(0).toUpperCase() + path.slice(2);
+        trail = [["Home", "/"], ["Policies", "/policies"], [label, path]];
+      } else if (path === "/track") {
+        trail = [["Home", "/"], ["Track Order", "/track"]];
       }
     }
   }
 
-  // Homepage WebPage and FAQPage schemas
-  if (path === "/") {
+  const notFound = productMissing || blogMissing || !KNOWN_ROUTES.some((rx) => rx.test(path));
+  const robots = notFound || NOINDEX.test(path) ? "noindex, nofollow" : thin ? "noindex, follow" : "index, follow";
+
+  // Sitewide Organization + WebSite schemas on indexable pages; LocalBusiness + FAQPage on homepage
+  if (!notFound) {
     organizationSchema = {
       "@context": "https://schema.org",
-      "@type": ["Organization", "LocalBusiness", "AutoPartsStore"],
+      "@type": path === "/" ? ["Organization", "LocalBusiness", "AutoPartsStore"] : "Organization",
       "@id": ORGANIZATION_ID,
       "name": COMPANY.name,
       "legalName": COMPANY.legalName,
@@ -476,24 +508,26 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         "postalCode": "3061",
         "addressCountry": "AU"
       },
-      "geo": { "@type": "GeoCoordinates", "latitude": -37.6698, "longitude": 144.9572 },
-      "hasMap": "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
       "sameAs": ["https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061"],
-      "openingHoursSpecification": [{
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "17:00"
-      }],
-      "priceRange": "$$",
-      "currenciesAccepted": "AUD",
-      "paymentAccepted": "Cash, Credit Card, EFTPOS, Direct Bank Transfer, 30-Day Fleet Trade Account",
-      "areaServed": [
-        { "@type": "City", "name": "Campbellfield" },
-        { "@type": "City", "name": "Melbourne" },
-        { "@type": "AdministrativeArea", "name": "Victoria" },
-        { "@type": "Country", "name": "Australia" }
-      ]
+      ...(path === "/" ? {
+        "geo": { "@type": "GeoCoordinates", "latitude": -37.6698, "longitude": 144.9572 },
+        "hasMap": "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
+        "openingHoursSpecification": [{
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "17:00"
+        }],
+        "priceRange": "$$",
+        "currenciesAccepted": "AUD",
+        "paymentAccepted": "Cash, Credit Card, EFTPOS, Direct Bank Transfer, 30-Day Fleet Trade Account",
+        "areaServed": [
+          { "@type": "City", "name": "Campbellfield" },
+          { "@type": "City", "name": "Melbourne" },
+          { "@type": "AdministrativeArea", "name": "Victoria" },
+          { "@type": "Country", "name": "Australia" }
+        ]
+      } : {}),
     };
     websiteSchema = {
       "@context": "https://schema.org",
@@ -509,6 +543,10 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         "query-input": "required name=search_term_string"
       }
     };
+  }
+
+  // Homepage WebPage and FAQPage schemas
+  if (path === "/") {
     webPageSchema = {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -536,25 +574,33 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
     };
   }
 
-  // Category ItemList schema for rich catalogue indexation
-  if (shopMatch && items && items.length > 0) {
+  // Listing ItemList schema for shop category pages and blogs/guides hub
+  if ((shopMatch || path === "/blogs") && items && items.length > 0) {
     itemListSchema = {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "name": title,
       "description": fitDescription(desc),
       "numberOfItems": items.length,
-      "itemListElement": items.slice(0, 30).map((it, idx) => ({
-        "@type": "ListItem",
-        "position": idx + 1,
-        "name": it.name,
-        "url": `${SITE}/product/${it.slug || it.sku}`
-      }))
+      "itemListElement": items.slice(0, 30).map((it, idx) => {
+        const itemUrl = it.url
+          ? `${SITE}${it.url}`
+          : it.type === "GUIDE" || it.updated
+          ? `${SITE}/guides/${it.slug}`
+          : it.sku
+          ? `${SITE}/product/${it.slug || it.sku}`
+          : `${SITE}/blogs/${it.slug}`;
+        const itemDesc = it.desc || it.shortDescription || it.excerpt || it.description || it.summary || "";
+        return {
+          "@type": "ListItem",
+          "position": idx + 1,
+          "name": it.name || it.title,
+          "url": itemUrl,
+          ...(itemDesc ? { "description": String(itemDesc).replace(/\s+/g, " ").trim().slice(0, 200) } : {})
+        };
+      })
     };
   }
-
-  const notFound = productMissing || blogMissing || !KNOWN_ROUTES.some((rx) => rx.test(path));
-  const robots = notFound || NOINDEX.test(path) ? "noindex, nofollow" : thin ? "noindex, follow" : "index, follow";
 
   const schemas = [
     organizationSchema && { id: "organization-jsonld", data: organizationSchema },
@@ -576,6 +622,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
   return {
     title,
     desc: fitDescription(desc, { noShippingPadding: Boolean(pm && product?.pickupOnly) }),
+    ogType,
     keywords,
     image: socialImage,
     robots,
