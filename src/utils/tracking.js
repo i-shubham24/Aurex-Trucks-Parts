@@ -13,8 +13,10 @@
  */
 
 const SENT_KEY = "aurex_tracked_conversions";
+const SESSION_SENT = new Set();
 
 function alreadySent(key) {
+  if (SESSION_SENT.has(key)) return true;
   try {
     return JSON.parse(localStorage.getItem(SENT_KEY) || "[]").includes(key);
   } catch {
@@ -23,6 +25,7 @@ function alreadySent(key) {
 }
 
 function markSent(key) {
+  SESSION_SENT.add(key);
   try {
     const list = JSON.parse(localStorage.getItem(SENT_KEY) || "[]").filter((k) => k !== key);
     localStorage.setItem(SENT_KEY, JSON.stringify([key, ...list].slice(0, 100)));
@@ -44,11 +47,17 @@ const money = (n) => Math.round((Number(n) || 0) * 100) / 100;
  * trade account orders are sent when placed, marked payment_status "pending".
  */
 export function trackPurchase(order) {
-  const id = order?.orderNumber || order?.id || order?.ref;
-  if (!id) return false;
+  const rawId = order?.orderNumber || order?.id || order?.ref;
+  if (!rawId) return false;
+  const id = String(rawId).trim().toUpperCase();
 
-  const paid = ["PAID", "AUTHORIZED"].includes(order.paymentStatus);
-  const byCard = /card|stripe/i.test(order.payment || order.paymentMethod || "");
+  const paymentStatus = String(order.paymentStatus || order.payment?.status || "").toUpperCase();
+  const paymentMethod =
+    typeof order.payment === "string"
+      ? order.payment
+      : order.payment?.method || order.paymentMethod || "";
+  const paid = ["PAID", "AUTHORIZED"].includes(paymentStatus);
+  const byCard = /card|stripe/i.test(paymentMethod);
   if (byCard && !paid) return false;
 
   const key = `purchase:${id}`;
@@ -62,11 +71,17 @@ export function trackPurchase(order) {
   push({ ecommerce: null }); // clear the previous ecommerce object, as GA4 recommends
   push({
     event: "purchase",
-    payment_type: order.payment || order.paymentMethod || "",
+    value,
+    currency: "AUD",
+    transaction_id: id,
+    payment_type: paymentMethod,
     payment_status: paid ? "paid" : "pending",
-    shipping_method: order.shipping || order.shippingMethod || "",
+    shipping_method:
+      typeof order.shipping === "string"
+        ? order.shipping
+        : order.shippingMethod || order.shipping?.method || "",
     ecommerce: {
-      transaction_id: String(id),
+      transaction_id: id,
       value,
       tax: money(pricing.tax ?? order.tax),
       shipping: money(order.shippingFee ?? pricing.shippingFee),
