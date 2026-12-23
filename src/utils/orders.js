@@ -58,6 +58,18 @@ export function findOrder(id) {
   }) || null;
 }
 
+/** Adds live tracking to an order we already hold. The tracking view has no prices, so its lines
+ *  must not replace the ones saved at checkout. */
+export function mergeTracking(saved, live) {
+  if (!saved) return live;
+  const merged = { ...saved, ...live };
+  if ((saved.items || saved.lines || []).length) {
+    merged.items = saved.items;
+    merged.lines = saved.lines;
+  }
+  return merged;
+}
+
 export function makeId() {
   return "AX-" + Math.floor(100000 + Math.random() * 900000);
 }

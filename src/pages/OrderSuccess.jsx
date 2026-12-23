@@ -1,11 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { CheckCircle2, Printer, Truck, Loader2 } from "lucide-react";
 import { formatAUD } from "../data/products";
-import { downloadInvoice } from "../utils/invoice";
+import { downloadInvoice, hasInvoiceAmounts, openInvoice } from "../utils/invoice";
 import { useCompany } from "../store/site";
-import { findOrder, isFailedOrder } from "../utils/orders";
+import { findOrder, isFailedOrder, mergeTracking } from "../utils/orders";
 import { useSite } from "../store/site";
 import { useCart } from "../store/cart";
 import { api, API_ON, normaliseOrder } from "../lib/api";
@@ -16,6 +16,7 @@ export default function OrderSuccess() {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const sessionId = searchParams.get("session_id");
+  const navigate = useNavigate();
   const { settings } = useSite();
   const COMPANY = useCompany();
   const { clear } = useCart();
@@ -111,8 +112,7 @@ export default function OrderSuccess() {
             if (live2 && active) {
               const normalised2 = normaliseOrder(live2);
               setOrder((prev) => ({
-                ...prev,
-                ...normalised2,
+                ...mergeTracking(prev, normalised2),
                 paymentStatus: prev?.paymentStatus || normalised2.paymentStatus,
                 status: prev?.status || normalised2.status
               }));
@@ -131,9 +131,16 @@ export default function OrderSuccess() {
       active = false;
     };
   }, [id, sessionId]);
+  const printInvoice = async () => {
+    if (hasInvoiceAmounts(order)) return downloadInvoice(order);
+    // Only the price-less tracking view loaded: the Track page can ask for the checkout email.
+    if ((await openInvoice({ ...order, id })) !== "ok") navigate(`/track?id=${encodeURIComponent(id)}`);
+  };
   // An order is only "paid" once staff or the card gateway say so.
   const paid = ["PAID", "AUTHORIZED"].includes(order?.paymentStatus);
-  const awaitingPayment = Boolean(order) && !paid;
+  // The public tracking view has no payment or price details: say nothing about either.
+  const hasReceipt = hasInvoiceAmounts(order);
+  const awaitingPayment = hasReceipt && !paid;
   const byTransfer = awaitingPayment && /bank|transfer/i.test(order.payment || "");
   const { data: payConfig, isLoading: bankLoading } = useQuery({
     queryKey: ["payment-config"],
@@ -148,21 +155,22 @@ export default function OrderSuccess() {
     <main className="mx-auto max-w-3xl px-4 py-8">
       <div className="rounded-2xl border border-line bg-white p-6 text-center shadow-[0_16px_40px_rgba(0,32,73,0.08)]">
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-md bg-green-50 ring-1 ring-green-200"><CheckCircle2 size={32} className="text-green-700" /></span>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink">{awaitingPayment ? "Order received" : "Order locked in"}</h1>
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink">{paid ? "Order locked in" : "Order received"}</h1>
         <p className="mt-1 text-sm text-steel">
           {byTransfer ? "We pack and dispatch as soon as your transfer lands. Keep your order ID for tracking."
             : awaitingPayment ? "Pay when you collect from the Campbellfield counter. Keep your order ID for tracking."
-            : "Order confirmed. Allocated for warehouse packing."}
+            : paid ? "Order confirmed. Allocated for warehouse packing."
+            : "Keep your order ID. Track this order to see its latest status."}
         </p>
         <p className="mt-3 font-mono text-xl font-extrabold text-navy">{id}</p>
-        {(order?.isGuest || !order?.user) && (
+        {hasReceipt && (order.isGuest || !order.user) && (
           <p className="mt-2 text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-lg py-1.5 px-3 inline-block">
             ✓ <strong>Guest Order Saved:</strong> Saved to this browser for live tracking anytime without logging in.
           </p>
         )}
         <div className="mt-5 flex flex-wrap justify-center gap-2.5">
           <Link to={`/track?id=${id}`} className="rounded-lg bg-gold px-6 py-2.5 text-sm font-extrabold text-ink transition-colors hover:bg-navy hover:text-white">Track this order →</Link>
-          <button onClick={() => order ? downloadInvoice(order) : window.print()} className="flex items-center gap-2 rounded-lg border border-line-dark px-6 py-2.5 text-sm font-bold text-steel transition-colors hover:border-navy hover:text-navy"><Printer size={15} /> Print Tax Invoice</button>
+          <button onClick={printInvoice} className="flex items-center gap-2 rounded-lg border border-line-dark px-6 py-2.5 text-sm font-bold text-steel transition-colors hover:border-navy hover:text-navy"><Printer size={15} /> Print Tax Invoice</button>
           <Link to="/shop" className="rounded-lg border border-line-dark px-6 py-2.5 text-sm font-bold text-steel transition-colors hover:border-navy hover:text-navy">Keep shopping</Link>
         </div>
       </div>
@@ -171,7 +179,7 @@ export default function OrderSuccess() {
           <Loader2 className="animate-spin text-navy" size={18} />
           <span>Retrieving official tax invoice details…</span>
         </div>
-      ) : order ? (
+      ) : hasReceipt ? (
 
         <>
         {byTransfer && (
@@ -236,7 +244,7 @@ export default function OrderSuccess() {
         </div>
         </>
       ) : (
-        <p className="mt-5 rounded-md border border-line bg-mist p-5 text-center text-sm text-steel">Receipt not found on this device, but your order ID above still tracks fine.</p>
+        <p className="mt-5 rounded-md border border-line bg-mist p-5 text-center text-sm text-steel">Your receipt isn't saved on this device. Choose “Print Tax Invoice” and enter the email used at checkout to open it.</p>
       )}
       <p className="mt-4 text-center text-[13px] text-steel">Questions? <Link to="/contact" className="font-bold text-navy underline">Contact the counter</Link></p>
     </main>

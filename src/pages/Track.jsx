@@ -4,8 +4,8 @@ import { ArrowRight, Check, MapPin, PackageSearch, Truck, Printer } from "lucide
 import { formatAUD } from "../data/products";
 import { imgFor } from "../data/images";
 import SafeImage from "../components/SafeImage";
-import { findOrder, orderStatus } from "../utils/orders";
-import { downloadInvoice } from "../utils/invoice";
+import { findOrder, mergeTracking, orderStatus } from "../utils/orders";
+import { openInvoice } from "../utils/invoice";
 import { useNotification } from "../store/notification";
 import { api, API_ON, normaliseOrder } from "../lib/api";
 
@@ -52,17 +52,34 @@ export default function Track() {
   const [id, setId] = useState(paramId);
   const [order, setOrder] = useState(() => (paramId ? findOrder(paramId) : null));
   const [miss, setMiss] = useState(false);
+  const [askEmail, setAskEmail] = useState(false);
+  const [invoiceEmail, setInvoiceEmail] = useState("");
+  const [invoiceErr, setInvoiceErr] = useState("");
+  const [invoiceBusy, setInvoiceBusy] = useState(false);
   const { notify } = useNotification();
 
+  const getInvoice = async (email = "") => {
+    if (invoiceBusy) return;
+    setInvoiceBusy(true);
+    setInvoiceErr("");
+    const result = await openInvoice(order, { email });
+    setInvoiceBusy(false);
+    setAskEmail(result === "email-needed");
+    if (result === "email-needed" && email) setInvoiceErr("That email doesn't match this order. Use the one entered at checkout.");
+    if (result === "error") setInvoiceErr("We couldn't load your invoice just now. Please try again in a moment.");
+  };
+
   const resolveOrder = async (searchId) => {
-    const clean = String(searchId || '').trim();
+    setAskEmail(false);
+    setInvoiceErr("");
+    const clean = String(searchId || '').trim().toUpperCase();
     if (!clean) { setOrder(null); setMiss(false); return null; }
     let found = findOrder(clean);
     if (API_ON) {
       try {
         const res = await api.get(`/orders/track/${encodeURIComponent(clean)}`);
         const liveOrder = res?.order || res?.data?.order;
-        if (liveOrder) found = { ...(found || {}), ...normaliseOrder(liveOrder) };
+        if (liveOrder) found = mergeTracking(found, normaliseOrder(liveOrder));
       } catch {
         try {
           const res2 = await api.get(`/orders/${encodeURIComponent(clean)}`);
@@ -177,14 +194,41 @@ export default function Track() {
                   {order.shipping ? ` · ${order.shipping}` : ""}
                 </p>
               )}
+              {askEmail && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (invoiceEmail.trim()) getInvoice(invoiceEmail);
+                  }}
+                  className="mt-4 rounded-xl border border-line bg-mist p-3.5"
+                >
+                  <label htmlFor="invoice-email" className="block text-[13px] font-bold text-ink">
+                    Enter the email used at checkout to open your tax invoice
+                  </label>
+                  <div className="mt-2 flex gap-2">
+                    <input
+                      id="invoice-email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={invoiceEmail}
+                      onChange={(e) => setInvoiceEmail(e.target.value)}
+                      className="h-10 min-w-0 flex-1 rounded-lg border border-line-dark bg-white px-3 text-sm outline-none focus:border-navy"
+                    />
+                    <button disabled={invoiceBusy} className="shrink-0 rounded-lg bg-navy px-4 text-sm font-extrabold text-white transition hover:bg-ink">Open invoice</button>
+                  </div>
+                </form>
+              )}
+              {invoiceErr && <p role="alert" className="mt-2 text-[13px] font-semibold text-red-700">{invoiceErr}</p>}
               <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() => downloadInvoice(order)}
+                  onClick={() => getInvoice()}
+                  disabled={invoiceBusy}
                   className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line-dark bg-white py-2.5 text-sm font-extrabold text-navy shadow-xs transition hover:border-gold hover:text-ink cursor-pointer"
                   title="Print or Download Australian Tax Invoice"
                 >
-                  <Printer size={15} /> Download Tax Invoice
+                  <Printer size={15} /> {invoiceBusy ? "Preparing invoice…" : "Download Tax Invoice"}
                 </button>
                 <Link to="/orders" className="flex flex-1 items-center justify-center gap-1 rounded-lg bg-gold py-2.5 text-sm font-extrabold text-ink transition hover:bg-ink hover:text-white">View all my orders <ArrowRight size={15} /></Link>
                 <Link to="/shop" className="flex-1 rounded-lg border border-ink py-2.5 text-center text-sm font-extrabold transition hover:bg-ink hover:text-white">Keep shopping</Link>

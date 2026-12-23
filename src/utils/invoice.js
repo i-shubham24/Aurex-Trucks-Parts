@@ -3,6 +3,8 @@
  * Formatted for standard Australian A4 printing / PDF download.
  */
 
+import { api, normaliseOrder } from "../lib/api";
+
 /* Every customer- or product-supplied value goes through this before it is put in the
    invoice HTML, which is written into a window on our own origin (staff open these too). */
 const escapeHtml = (value) =>
@@ -14,6 +16,18 @@ const escapeHtml = (value) =>
     .replace(/'/g, "&#39;");
 
 const money = (n) => (Number.isFinite(n) ? n : 0).toFixed(2);
+
+const isAmount = (v) => v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v));
+
+/** False for the public tracking view of an order, which carries no prices or totals. */
+export function hasInvoiceAmounts(order) {
+  const lines = order?.items || order?.lines || [];
+  return (
+    isAmount(order?.pricing?.grandTotal ?? order?.total ?? order?.grandTotal) &&
+    lines.length > 0 &&
+    lines.every((l) => isAmount(l.price ?? l.unitPrice))
+  );
+}
 
 export function generateInvoiceHtml(order) {
   const orderId = escapeHtml(order.id || order.ref || order.orderNumber || "ATP-ORDER");
@@ -68,7 +82,8 @@ export function generateInvoiceHtml(order) {
     Math.max(0, grandTotal - coreDeposit - (subtotal - discount))
   );
   // GST is 1/11th of the taxable amount (goods after discount + freight); core deposits carry none.
-  const gstPortion = num(pricing.tax, order.tax, (grandTotal - coreDeposit) / 11);
+  // A stored 0 means "never recorded" (the schema default), not "no GST".
+  const gstPortion = num(pricing.tax || null, order.tax || null, Math.round(((grandTotal - coreDeposit) / 11) * 100) / 100);
 
   const itemsRows = items.map((l, idx) => {
     const qty = Number(l.qty || l.quantity || 1);
@@ -473,13 +488,61 @@ export function generateInvoiceHtml(order) {
 </html>`;
 }
 
+const openPrintWindow = () =>
+  window.open("", "_blank", "width=900,height=960,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes");
+
+/**
+ * Opens the Tax Invoice using the server's copy of the order, for pages that may only hold the
+ * price-less tracking view. The server releases it to the order's owner or its checkout email.
+ * Returns "ok", "email-needed" or "error"; never prints an invoice without amounts.
+ */
+export async function openInvoice(order, { email = "" } = {}) {
+  const ref = order?.orderNumber || order?.id || order?.ref;
+  if (!ref) return "error";
+
+  // Opened before the request: browsers block popups that don't come straight from the click.
+  const printWindow = openPrintWindow();
+  if (printWindow) printWindow.document.write("<p style='font-family:sans-serif;padding:24px'>Preparing your tax invoice…</p>");
+
+  let lastGuestEmail = "";
+  try { lastGuestEmail = localStorage.getItem("aurex_last_guest_email") || ""; } catch { /* private mode */ }
+  const known = [order.email, order.guestEmail, lastGuestEmail].filter((e) => e && !e.includes("*"));
+  const emails = email ? [email.trim()] : known.length ? [...new Set(known)] : [""];
+
+  let result = "error";
+  for (const candidate of emails) {
+    try {
+      const query = `?format=json${candidate ? `&email=${encodeURIComponent(candidate)}` : ""}`;
+      const res = await api.get(`/orders/${encodeURIComponent(ref)}/invoice${query}`);
+      const full = normaliseOrder(res?.order);
+      if (hasInvoiceAmounts(full)) {
+        downloadInvoice(full, printWindow);
+        return "ok";
+      }
+      result = "error";
+      break;
+    } catch (e) {
+      result = e?.status === 403 ? "email-needed" : "error";
+      if (result === "error") break;
+    }
+  }
+
+  // Server not reachable: the copy saved at checkout is still right if it has its amounts.
+  if (result === "error" && hasInvoiceAmounts(order)) {
+    downloadInvoice(order, printWindow);
+    return "ok";
+  }
+  printWindow?.close();
+  return result;
+}
+
 /**
  * Opens a print-ready window to print or save the Tax Invoice as PDF.
  */
-export function downloadInvoice(order) {
+export function downloadInvoice(order, openedWindow = null) {
   if (!order) return;
   const html = generateInvoiceHtml(order);
-  const printWindow = window.open("", "_blank", "width=900,height=960,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes");
+  const printWindow = openedWindow && !openedWindow.closed ? openedWindow : openPrintWindow();
 
   if (printWindow) {
     // noopener semantics: we still need the handle to write the page, but the page gets
