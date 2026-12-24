@@ -5,6 +5,7 @@ import { GUIDE_COVER } from "../data/images";
 import { useBlog, useBlogs } from "../hooks/api/useBlogs";
 import SafeImage from "../components/SafeImage";
 import { EDITORIAL_REFERENCES } from "../data/editorialReferences";
+import { NEWS } from "../data/content";
 
 const updatedOn = (iso) => {
   if (!iso) return "";
@@ -129,6 +130,9 @@ export default function Guide() {
   const cmsGuides = (allBlogsData?.blogs || []).filter((b) => b.type === "GUIDE" && b.slug);
   const guidePool = cmsGuides.length > 0 ? cmsGuides : GUIDES;
   const others = guidePool.filter((g) => g.slug !== guide.slug);
+  // The weekly counter notes, so each one is linked from the guides as well as the blog index.
+  const cmsPosts = (allBlogsData?.blogs || []).filter((b) => b.type !== "GUIDE" && b.slug);
+  const posts = cmsPosts.length > 0 ? cmsPosts : NEWS;
   const cover = GUIDE_COVER[guide.slug];
   const heroSrc = guide.coverImage || guide.img || cover?.src;
   const heroAlt = cover?.alt || "";
@@ -194,6 +198,18 @@ export default function Guide() {
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((g) => <li key={g.slug}><GuideCard g={g} /></li>)}
         </ul>
+        {posts.length > 0 && (
+          <>
+            <h2 className="mt-8 text-xl font-extrabold tracking-tight">More from the counter</h2>
+            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+              {posts.map((p) => (
+                <li key={p.slug}>
+                  <Link to={`/blogs/${p.slug}`} className="font-semibold text-navy underline-offset-2 hover:underline">{p.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </section>
     </main>
   );

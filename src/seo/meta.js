@@ -12,11 +12,15 @@ export const BASE = "Aurex Truck Parts Australia";
 /* The www host is the one Vercel serves; the bare domain 308-redirects to it. */
 export const SITE = "https://www.aurextruckparts.com.au";
 const ORGANIZATION_ID = `${SITE}/#organization`;
+/* One type set for the business on every page: search engines merge nodes by @id, and a node that is an
+   Organization on one page and a LocalBusiness on another leaves them guessing which is right. */
+const ORGANIZATION_TYPES = ["Organization", "LocalBusiness", "AutoPartsStore"];
 /* Default share image (1200 x 630, as index.html declares); the logo stays the Organization logo. */
 export const DEFAULT_IMAGE = `${SITE}/images/web/aurex-og.jpg`;
 
 /* What SEO tools accept before flagging a tag: titles of at most 60 characters that also fit Google's title
    width (Screaming Frog flags over 561px), and descriptions of 120 to 155 characters. */
+const TITLE_MIN = 30;
 const TITLE_MAX = 60;
 const TITLE_PX_MAX = 561;
 const DESC_MIN = 120;
@@ -54,6 +58,14 @@ const DESC_PADDING = [
   "Shipped Australia-wide.",
 ];
 
+/* For a short description that already says the part is collected from Campbellfield: neutral closers that
+   make no freight or delivery promise. */
+const PICKUP_PADDING = [
+  "Sold by Aurex Truck Parts Australia.",
+  "Sold by Aurex Truck Parts.",
+  "Sold by Aurex.",
+];
+
 /* "02 Sep 2026" -> "2026-09-02"; null when the date can't be read. */
 function isoDate(text) {
   const d = new Date(`${text} 12:00 UTC`);
@@ -61,17 +73,25 @@ function isoDate(text) {
 }
 
 /* Brings any description into DESC_MIN..DESC_MAX: a short one gets a closing sentence, a long one is cut at
-   its last full sentence (or, failing that, its last whole word). */
+   its last full sentence, else its last clause (";" or ","), and ends with a full stop. It is never cut
+   mid-phrase with an ellipsis: a result page then shows a stump like "delivery by…". */
 function fitDescription(text, { noShippingPadding = false } = {}) {
   let d = String(text || "").replace(/\s+/g, " ").trim();
   if (d.length > DESC_MAX) {
     const head = d.slice(0, DESC_MAX + 1);
-    const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
-    d = sentenceEnd + 1 >= DESC_MIN ? d.slice(0, sentenceEnd + 1) : `${d.slice(0, d.lastIndexOf(" ", DESC_MAX - 1)).replace(/[\s,;:.-]+$/, "")}…`;
+    const lastOf = (...marks) => Math.max(...marks.map((m) => head.lastIndexOf(m)));
+    const sentenceEnd = lastOf(". ", "! ", "? ");
+    const clauseEnd = lastOf("; ", ", ", " - ", " – ");
+    const stop = (s) => `${s.replace(/[\s,;:.–-]+$/, "")}.`;
+    if (sentenceEnd + 1 >= DESC_MIN) d = d.slice(0, sentenceEnd + 1);
+    else if (clauseEnd >= DESC_MIN - 1) d = stop(d.slice(0, clauseEnd));
+    else if (sentenceEnd > 0) d = d.slice(0, sentenceEnd + 1);
+    else d = stop(d.slice(0, d.lastIndexOf(" ", DESC_MAX - 1)));
   }
-  const skipShipping = noShippingPadding || (/campbellfield vic/i.test(d) && /pickup|pick up/i.test(d));
-  if (d.length < DESC_MIN && !skipShipping) {
-    const pad = DESC_PADDING.find((p) => d.length + 1 + p.length <= DESC_MAX);
+  const saysPickup = /campbellfield vic/i.test(d) && /pickup|pick up/i.test(d);
+  if (d.length < DESC_MIN) {
+    const options = noShippingPadding || saysPickup ? PICKUP_PADDING : DESC_PADDING;
+    const pad = options.find((p) => d.length + 1 + p.length <= DESC_MAX);
     if (pad) d = `${/[.!?…]$/.test(d) ? d : `${d}.`} ${pad}`;
   }
   return d;
@@ -127,8 +147,8 @@ const KNOWN_ROUTES = [
   /^\/checkout$/, /^\/order-success\/[^/]+$/, /^\/thank-you$/, /^\/orders$/, /^\/profile$/, /^\/track$/,
   /^\/login$/, /^\/signup$/, /^\/forgot-password$/, /^\/reset-password$/,
 ];
-/* Private, transactional and sign-in pages stay out of search results. */
-const NOINDEX = /^\/(admin|account|orders|profile|checkout|order-success|thank-you|login|signup|forgot-password|reset-password)(\/|$)/;
+/* Private, transactional and sign-in pages stay out of search results (robots.txt also disallows them). */
+const NOINDEX = /^\/(admin|account|orders|profile|checkout|order-success|thank-you|track|login|signup|forgot-password|reset-password)(\/|$)/;
 
 /* A malformed escape in the URL (e.g. /product/%E0) must not crash the app. */
 export const safeDecode = (value) => {
@@ -279,7 +299,9 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
       const curated = PRODUCT_SEO[p.sku] || PRODUCT_SEO[String(p.sku || "").toUpperCase()];
       const rawTitle = (p.seo?.metaTitle && String(p.seo.metaTitle).trim()) || curated?.metaTitle;
       const rawDesc = (p.seo?.metaDescription && String(p.seo.metaDescription).trim()) || curated?.metaDescription;
-      title = rawTitle ? (titleFits(rawTitle) ? rawTitle : productTitle(rawTitle)) : productTitle(p.name || p.sku);
+      // A curated title under TITLE_MIN ("Aluminium Tube 6.5m | Buy Now") says too little; use the part name.
+      const usableTitle = rawTitle && rawTitle.length >= TITLE_MIN ? rawTitle : null;
+      title = usableTitle ? (titleFits(usableTitle) ? usableTitle : productTitle(usableTitle)) : productTitle(p.name || p.sku);
       desc = rawDesc || productDescription(p);
       keywords = (p.seo?.keywords && String(p.seo.keywords).trim()) || curated?.keywords || `${p.name}, ${p.sku}, ${p.sub || ""}, ${DEFAULT_KEYWORDS}`;
       const pImg = productImage(p);
@@ -301,9 +323,11 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         "brand": { "@id": ORGANIZATION_ID },
       };
 
-      // Price-on-application parts have no public price; publishing zero or invalid prices would be wrong.
+      // Every product gets an Offer (where to buy it, stock, returns, freight). Price-on-application parts have
+      // no public price, so their Offer carries none: publishing zero or a made-up price would be wrong.
       const price = Number(p.price);
-      if (p.price != null && Number.isFinite(price) && price > 0) {
+      const hasPrice = p.price != null && Number.isFinite(price) && price > 0;
+      {
         const isOutOfStock = /out of stock/i.test(p.stockStatus || "");
         const isPreOrder = /built to order|order/i.test(p.stockStatus || "");
         const availability = isOutOfStock
@@ -316,7 +340,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "@type": "Offer",
           "url": `${SITE}${canonicalPath}`,
           "priceCurrency": "AUD",
-          "price": price,
+          ...(hasPrice ? { "price": price } : {}),
           "itemCondition": "https://schema.org/NewCondition",
           "availability": availability,
           "seller": { "@id": ORGANIZATION_ID },
@@ -485,21 +509,19 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
   const notFound = productMissing || blogMissing || !KNOWN_ROUTES.some((rx) => rx.test(path));
   const robots = notFound || NOINDEX.test(path) ? "noindex, nofollow" : thin ? "noindex, follow" : "index, follow";
 
-  // Sitewide Organization + WebSite schemas on indexable pages; LocalBusiness + FAQPage on homepage
-  if (!notFound) {
-    organizationSchema = {
+  // Structured data only on pages search engines may index: a noindexed or robots-blocked page (/track,
+  // checkout, sign-in) gains nothing from it. The business is declared in full once, on the homepage; every
+  // other page carries a short node with the same @id, types and identity, which Product brand/seller and
+  // Article publisher/author point at, so no page can contradict another.
+  if (!notFound && robots.startsWith("index")) {
+    const identity = {
       "@context": "https://schema.org",
-      "@type": path === "/" ? ["Organization", "LocalBusiness", "AutoPartsStore"] : "Organization",
+      "@type": ORGANIZATION_TYPES,
       "@id": ORGANIZATION_ID,
       "name": COMPANY.name,
-      "legalName": COMPANY.legalName,
-      "taxID": COMPANY.abn.replace(/\s/g, ""),
       "url": `${SITE}/`,
       "logo": `${SITE}/logo.jpeg`,
-      "image": `${SITE}/images/web/aurex-trade-counter.jpg`,
-      "description": "Australian truck and trailer parts supplier with a physical trade counter and warehouse in Campbellfield, Melbourne, offering hydraulic tail lifts, trailer hardware, truck body parts and fleet accessories.",
       "telephone": COMPANY.phone.replace(/\s/g, ""),
-      "email": COMPANY.email,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "77 Capital Link Drive",
@@ -508,26 +530,32 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         "postalCode": "3061",
         "addressCountry": "AU"
       },
+    };
+    organizationSchema = path !== "/" ? identity : {
+      ...identity,
+      "legalName": COMPANY.legalName,
+      "taxID": COMPANY.abn.replace(/\s/g, ""),
+      "image": `${SITE}/images/web/aurex-trade-counter.jpg`,
+      "description": "Australian truck and trailer parts supplier with a physical trade counter and warehouse in Campbellfield, Melbourne, offering hydraulic tail lifts, trailer hardware, truck body parts and fleet accessories.",
+      "email": COMPANY.email,
       "sameAs": ["https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061"],
-      ...(path === "/" ? {
-        "geo": { "@type": "GeoCoordinates", "latitude": -37.6698, "longitude": 144.9572 },
-        "hasMap": "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
-        "openingHoursSpecification": [{
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "17:00"
-        }],
-        "priceRange": "$$",
-        "currenciesAccepted": "AUD",
-        "paymentAccepted": "Cash, Credit Card, EFTPOS, Direct Bank Transfer, 30-Day Fleet Trade Account",
-        "areaServed": [
-          { "@type": "City", "name": "Campbellfield" },
-          { "@type": "City", "name": "Melbourne" },
-          { "@type": "AdministrativeArea", "name": "Victoria" },
-          { "@type": "Country", "name": "Australia" }
-        ]
-      } : {}),
+      "geo": { "@type": "GeoCoordinates", "latitude": -37.6698, "longitude": 144.9572 },
+      "hasMap": "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "17:00"
+      }],
+      "priceRange": "$$",
+      "currenciesAccepted": "AUD",
+      "paymentAccepted": "Cash, Credit Card, EFTPOS, Direct Bank Transfer, 30-Day Fleet Trade Account",
+      "areaServed": [
+        { "@type": "City", "name": "Campbellfield" },
+        { "@type": "City", "name": "Melbourne" },
+        { "@type": "AdministrativeArea", "name": "Victoria" },
+        { "@type": "Country", "name": "Australia" }
+      ]
     };
     websiteSchema = {
       "@context": "https://schema.org",
@@ -606,7 +634,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
     organizationSchema && { id: "organization-jsonld", data: organizationSchema },
     websiteSchema && { id: "website-jsonld", data: websiteSchema },
     productSchema && { id: "product-jsonld", data: productSchema },
-    trail && !notFound && !thin && { id: "breadcrumb-jsonld", data: breadcrumbList(trail) },
+    trail && robots.startsWith("index") && { id: "breadcrumb-jsonld", data: breadcrumbList(trail) },
     article && { id: "article-jsonld", data: article },
     webPageSchema && { id: "webpage-jsonld", data: webPageSchema },
     faqSchema && { id: "faq-jsonld", data: faqSchema },

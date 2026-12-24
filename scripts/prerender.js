@@ -95,6 +95,11 @@ function pageHtml(template, pathname, { product = null, blog = null, items = nul
   if (meta.keywords) html = setTagContent(html, "name", "keywords", meta.keywords);
   html = setTagContent(html, "name", "robots", robots);
   html = setTagContent(html, "property", "og:type", meta.ogType || "website");
+  // The template's og:url points at the homepage: rewrite it in place (a second og:url later in <head> loses to
+  // the first one) and drop it where the page has no canonical.
+  html = canonical
+    ? setTagContent(html, "property", "og:url", meta.canonical)
+    : html.replace(/\s*<meta property="og:url" content="[^"]*" \/>/, "");
   html = setTagContent(html, "property", "og:title", meta.title);
   html = setTagContent(html, "property", "og:description", meta.desc);
   html = setTagContent(html, "property", "og:image", meta.image);
@@ -106,9 +111,12 @@ function pageHtml(template, pathname, { product = null, blog = null, items = nul
 
   const head = [
     canonical && `<link rel="canonical" href="${esc(meta.canonical)}" />`,
-    canonical && `<meta property="og:url" content="${esc(meta.canonical)}" />`,
     pathname.startsWith("/guides/") && GUIDE_COVER[pathname.slice("/guides/".length)]?.src
       ? `<link rel="preload" as="image" href="${esc(GUIDE_COVER[pathname.slice("/guides/".length)].src)}" fetchpriority="high" />`
+      : null,
+    // A product page's main photo is its largest paint: fetch it with the HTML, not after the app starts.
+    product && productImage(product)
+      ? `<link rel="preload" as="image" href="${esc(productImage(product))}" fetchpriority="high" />`
       : null,
     // Same ids PageMeta uses, so the app updates these scripts instead of adding second copies.
     ...meta.schemas.map((s) => `<script type="application/ld+json" id="${s.id}">${jsonLd(s.data)}</script>`),
@@ -137,7 +145,8 @@ function frame(categories, main) {
     + `<footer><p>${esc(COMPANY.name)} (${esc(COMPANY.legalName)}), ABN ${esc(COMPANY.abn)}</p>`
     + `<p>${esc(COMPANY.address)}</p>`
     + `<p>Phone <a href="${esc(COMPANY.phoneHref)}">${esc(COMPANY.phone)}</a> · Email <a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></p>`
-    + `<p>Trading hours: ${esc(COMPANY.hours)}</p><p><a href="/privacy">Privacy Policy</a></p></footer>`;
+    + `<p>Trading hours: ${esc(COMPANY.hours)}</p>`
+    + `<nav aria-label="Policies"><ul><li><a href="/policies">All policies</a></li><li><a href="/shipping">Shipping policy</a></li><li><a href="/returns">Returns and refunds</a></li><li><a href="/warranty">Warranty policy</a></li><li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy">Privacy Policy</a></li></ul></nav></footer>`;
 }
 
 /* Notes, FAQs and guide links, as on the category and type pages (ShelfContent in Shop.jsx). */
@@ -169,7 +178,13 @@ function productBody(p, category, related) {
     + (related.length ? `<h2>You May Also Need</h2><ul>${related.map((s) => `<li>${productLink(s)}</li>`).join("")}</ul>` : "");
 }
 
-function guideBody(g) {
+/* The weekly counter notes, linked from every guide and story so none of them hangs off the blog index alone. */
+const postLinks = (posts, exceptSlug) => {
+  const others = posts.filter((p) => p.slug && p.slug !== exceptSlug);
+  return others.length ? `<h2>More from the counter</h2>${linkList(others.map((p) => [p.title, `/blogs/${p.slug}`]))}` : "";
+};
+
+function guideBody(g, posts = []) {
   const localGuide = guideContentFor(g.slug);
   g = EXPANDED_GUIDE_SLUGS.has(g.slug) && localGuide?.body?.length
     ? { ...g, body: localGuide.body }
@@ -192,10 +207,11 @@ function guideBody(g) {
     + g.body.map(block).join("")
     + (g.sources.length ? `<h2>Source</h2>${linkList(g.sources.map((s) => [s.label, s.url]))}` : "")
     + editorialReferenceList(g.slug, g.sources.map((source) => source.url))
-    + "</article>";
+    + "</article>"
+    + postLinks(posts);
 }
 
-function articleBody(post) {
+function articleBody(post, posts = []) {
   const localPost = ARTICLE_BODIES.find((item) => item.slug === post.slug);
   const fullPost = EXPANDED_ARTICLE_SLUGS.has(post.slug) && localPost?.body?.length
     ? { ...post, body: localPost.body }
@@ -211,6 +227,7 @@ function articleBody(post) {
     + (sections.length ? sections.join("") : fullPost.content ? `<p>${esc(fullPost.content)}</p>` : "")
     + editorialReferenceList(fullPost.slug)
     + "</article>"
+    + postLinks(posts, fullPost.slug)
     // Mirrors Article.jsx, which ends each story with the parts guides.
     + `<h2>Parts guides</h2>${linkList(GUIDES.map((g) => [g.title, `/guides/${g.slug}`]))}`;
 }
@@ -270,7 +287,7 @@ function llmsTxt() {
     `- Address: ${COMPANY.address}`,
     `- Hours: ${COMPANY.hours} (closed weekends)`,
     `- Phone: ${COMPANY.phone} · Email: ${COMPANY.email}`,
-    "- Prices are in AUD and include GST. Stocked lines ordered by 2pm are dispatched the same business day. Tail lifts and some panels are priced on application.",
+    "- Prices are in AUD (A$) and include GST. Freight is quoted live at checkout; free Click & Collect from Campbellfield. Tail lifts and some panels are priced on application.",
     "",
     "## Shop",
     link("All products", "/shop"),
@@ -379,7 +396,7 @@ export async function prerender(outDir) {
     const pathname = `/blogs/${post.slug}`;
     await write(outDir, pathname, pageHtml(template, pathname, {
       blog: post,
-      body: frame(categories, articleBody(post)),
+      body: frame(categories, articleBody(post, posts)),
     }));
     count++;
   }
@@ -388,7 +405,7 @@ export async function prerender(outDir) {
   for (const g of guides) {
     await write(outDir, `/guides/${g.slug}`, pageHtml(template, `/guides/${g.slug}`, {
       blog: g,
-      body: frame(categories, guideBody(g)),
+      body: frame(categories, guideBody(g, posts)),
     }));
     count++;
   }

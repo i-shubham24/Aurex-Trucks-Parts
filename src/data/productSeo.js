@@ -50,7 +50,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-ACC-10": {
     "metaTitle": "FRP Honeycomb Door Panel 3200x1200x20mm | Aurex",
-    "metaDescription": "Enquire on 3200x1200x20mm full-height FRP honeycomb rear door panels for linehaul pantechs and mega-trailers. Pickup in Campbellfield VIC; delivery by quote.",
+    "metaDescription": "Enquire on 3200x1200x20mm full-height FRP honeycomb rear door panels for linehaul pantechs and mega-trailers. Pickup in Campbellfield VIC.",
     "keywords": "FRP Honeycomb Door Panel 3200x1200x20mm, ATP-ACC-10, FRP Honeycomb Panels, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-11": {
@@ -110,7 +110,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-TL-06": {
     "metaTitle": "12V 2.2kW Hydraulic Power Unit with Accessories | Buy Now",
-    "metaDescription": "12V 2.2kW hydraulic power unit supplied with accessories. Pickup in Campbellfield VIC; delivery by quote.",
+    "metaDescription": "12V 2.2kW hydraulic power unit supplied with fittings and accessories for hydraulic truck tail lifts. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Hydraulic Power Unit 12V 2.2kW c/w Accessories, ATP-TL-06, Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift Australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield, fleet truck parts supplier"
   },
   "ATP-TP-01": {
@@ -145,7 +145,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-07": {
     "metaTitle": "Steel Q Track 4.5m Australia | Shop Now at Aurex",
-    "metaDescription": "4.5m steel Q track for truck curtains and load restraint in Australia. Pickup in Campbellfield VIC; delivery by quote.",
+    "metaDescription": "4.5m steel Q track for truck curtains, load restraint and tie-down points in Australia. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Steel Q Track 4.5m, ATP-TP-07, Tracks, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-08": {
@@ -475,7 +475,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-52": {
     "metaTitle": "Cargo I-Track 132mm x 3.0m Zinc Plated | Buy Now",
-    "metaDescription": "132mm x 3.0m zinc-plated structural steel I-track load restraint rail for vans, trailers and freight bodies. Pickup in Campbellfield VIC; delivery by quote.",
+    "metaDescription": "132mm x 3.0m zinc-plated steel I-track load restraint rail for vans, trailers and freight bodies. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Cargo \"I\" Track Zinc Plated 132mm 3.0M, ATP-TP-52, Tracks, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-54": {
