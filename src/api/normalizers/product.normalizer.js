@@ -4,6 +4,21 @@ const toSlug = (text) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)+/g, '');
 
+const normalizeEnAuText = (value) =>
+  String(value || "").replace(/\bsliding center post\b/gi, (m) =>
+    m[0] === "S" ? "Sliding centre post" : "sliding centre post"
+  );
+
+const normalizeSpecs = (raw) => {
+  if (!raw || typeof raw !== "object") return {};
+  const out = {};
+  for (const [key, val] of Object.entries(raw)) {
+    const cleanKey = key === "Color" ? "Colour" : key;
+    out[cleanKey] = typeof val === "string" ? normalizeEnAuText(val) : val;
+  }
+  return out;
+};
+
 /**
  * Normalizes backend product payload into a consistent frontend entity
  */
@@ -11,6 +26,11 @@ export function normalizeProduct(p) {
   if (!p) return null;
 
   const sku = p.sku ? p.sku.toUpperCase() : '';
+  // Disambiguate ATP-TP-61 (502mm Arm 274mm) when the stored name duplicates its 545mm sibling.
+  const rawName = p.name || '';
+  const name = sku === 'ATP-TP-61' && /545mm Arm 432mm/i.test(rawName)
+    ? rawName.replace(/545mm Arm 432mm/i, '502mm Arm 274mm')
+    : rawName;
   const rawSellingPrice = p.pricing?.sellingPrice ?? p.price;
   const sellingPriceNumber = typeof rawSellingPrice === 'string' && rawSellingPrice.trim() !== ''
     ? Number(rawSellingPrice)
@@ -31,8 +51,8 @@ export function normalizeProduct(p) {
     id: p._id || p.id || sku,
     _id: p._id || p.id || sku,
     sku,
-    name: p.name || '',
-    slug: p.slug || toSlug(p.name) || sku.toLowerCase(),
+    name,
+    slug: p.slug || toSlug(name) || sku.toLowerCase(),
     category: categorySlug,
     categorySlug,
     categoryName: typeof p.category === 'object' ? p.category?.name : '',
@@ -62,10 +82,10 @@ export function normalizeProduct(p) {
     lead: p.leadTimeDays
       ? `${p.leadTimeDays} days`
       : /^ships in 24 ?hrs?$/i.test(String(p.lead || '').trim()) ? '' : (p.lead || ''),
-    desc: p.description || p.desc || p.name || '',
-    description: p.description || p.desc || p.name || '',
-    shortDescription: p.shortDescription || p.desc || '',
-    specs: (p.specs && typeof p.specs === 'object') ? p.specs : (p.technicalSpecifications || {}),
+    desc: normalizeEnAuText(p.description || p.desc || name || ''),
+    description: normalizeEnAuText(p.description || p.desc || name || ''),
+    shortDescription: normalizeEnAuText(p.shortDescription || p.desc || ''),
+    specs: normalizeSpecs((p.specs && typeof p.specs === 'object') ? p.specs : (p.technicalSpecifications || {})),
     images: Array.isArray(p.images) && p.images.length > 0 ? p.images : (imageUrl ? [{ url: imageUrl, publicId: sku }] : []),
     imageUrl,
     inventory: p.inventory || { stock: 15 },

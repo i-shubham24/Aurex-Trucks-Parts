@@ -20,6 +20,7 @@ import { normalizeCategory } from "../src/api/normalizers/category.normalizer.js
 import { GUIDE_COVER, productImage } from "../src/data/images.js";
 import { EXPANDED_ARTICLE_SLUGS, NEWS } from "../src/data/content.js";
 import { COMPANY, CONTACT_LOCAL, FAQS } from "../src/data/company.js";
+import { buildPolicies, POLICIES_UPDATED } from "../src/data/policies.js";
 import { formatAUD } from "../src/data/products.js";
 import { CATEGORY_CONTENT, CATEGORY_NAMES, HOME_CONTENT, SUB_CONTENT, subSlug } from "../src/data/seoContent.js";
 import { EXPANDED_GUIDE_SLUGS, GUIDES, GUIDE_TABLE_CAPTIONS, guideFor } from "../src/data/guides.js";
@@ -195,7 +196,7 @@ function guideBody(g, posts = []) {
     if (b.list) return `<ul>${b.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>`;
     if (b.table) {
       const caption = b.caption || GUIDE_TABLE_CAPTIONS[g.slug];
-      return `<table><thead><tr>${b.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("")}</tr>`).join("")}</tbody></table>${caption ? `<p>${esc(caption)}</p>` : ""}`;
+      return `<table><thead><tr>${b.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${caption ? `<p>${esc(caption)}</p>` : ""}`;
     }
     if (b.note) return `<aside><p>${esc(b.note)}</p></aside>`;
     if (b.links) return linkList(b.links.map((l) => [l.label, l.to]));
@@ -365,6 +366,13 @@ export async function prerender(outDir) {
       })
     : GUIDES;
 
+  const settings = settingsRes.status === "fulfilled" ? settingsRes.value?.data?.settings || settingsRes.value?.settings || {} : {};
+  const policySections = buildPolicies({ company: COMPANY, settings });
+  const renderPolicySection = (sec) =>
+    `<section><h2>${esc(sec.title)}</h2><p>${esc(sec.intro)}</p>`
+    + sec.body.map(([h, paras]) => `<h3>${esc(h)}</h3>${paras.map((para) => `<p>${esc(para)}</p>`).join("")}`).join("")
+    + `</section>`;
+
   let count = 0;
   for (const pathname of STATIC_PAGES) {
     const { title, desc } = getPageMeta(pathname);
@@ -376,6 +384,16 @@ export async function prerender(outDir) {
     }
     if (pathname === "/contact") {
       extra = `<h2>${esc(CONTACT_LOCAL.heading)}</h2>` + CONTACT_LOCAL.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
+    }
+    if (pathname === "/policies") {
+      extra = policySections.map(renderPolicySection).join("") + `<p>Last updated ${esc(POLICIES_UPDATED)}.</p>`;
+    } else if (/^\/(shipping|returns|warranty|terms|privacy)$/.test(pathname)) {
+      const id = pathname.slice(1);
+      const sec = policySections.find((s) => s.id === id);
+      if (sec) {
+        const otherPolicies = policySections.filter((s) => s.id !== id).map((s) => [s.title, `/${s.id}`]);
+        extra = renderPolicySection(sec) + `<h2>Other store policies</h2>${linkList(otherPolicies)}<p>Last updated ${esc(POLICIES_UPDATED)}.</p>`;
+      }
     }
     await write(outDir, pathname, pageHtml(template, pathname, {
       body: frame(categories, `<h1>${esc(title.split(" | ")[0])}</h1><p>${esc(desc)}</p>${extra}`),
@@ -412,8 +430,11 @@ export async function prerender(outDir) {
 
   const typePages = [];
   if (catalogueOk && products.length && categories.length) {
+    // Keep category hubs within a clean internal link budget (<100 links/page); every line is linked in full on its /shop/:category/:type page.
+    const allTypeLinks = Object.entries(SUB_CONTENT).map(([key, e]) => [e.name, `/shop/${key}`]);
     const shopMain = crumbs([["Home", "/"], ["Shop"]]) + `<h1>Shop All Products</h1><p>All commercial lines across tail lifts, trailer parts and accessories.</p>`
-      + categories.map((c) => `<h2><a href="/shop/${encodeURIComponent(c.slug)}">${esc(c.name)}</a></h2><ul>${products.filter((p) => p.categorySlug === c.slug).map((p) => `<li>${productLink(p)}</li>`).join("")}</ul>`).join("");
+      + categories.map((c) => `<h2><a href="/shop/${encodeURIComponent(c.slug)}">${esc(c.name)}</a></h2><ul>${products.filter((p) => p.categorySlug === c.slug).slice(0, 6).map((p) => `<li>${productLink(p)}</li>`).join("")}</ul>`).join("")
+      + `<h2>Shop by part type</h2>${linkList(allTypeLinks)}`;
     await write(outDir, "/shop", pageHtml(template, "/shop", { body: frame(categories, shopMain), items: products }));
     count++;
 
@@ -438,10 +459,11 @@ export async function prerender(outDir) {
     for (const c of categories) {
       const pathname = `/shop/${c.slug}`;
       const catItems = products.filter((p) => p.categorySlug === c.slug);
+      const visibleCatItems = catItems.length > 24 ? catItems.slice(0, 24) : catItems;
       const typeLinks = Object.entries(SUB_CONTENT).filter(([k]) => k.startsWith(`${c.slug}/`) && liveTypes.has(`/shop/${k}`)).map(([k, e]) => [e.name, `/shop/${k}`]);
       const main = crumbs([["Home", "/"], ["Shop", "/shop"], [c.name]])
         + `<h1>${esc(CATEGORY_CONTENT[c.slug]?.h1 || c.name)}</h1>` + (c.blurb ? `<p>${esc(c.blurb)}</p>` : "")
-        + `<ul>${catItems.map((p) => `<li>${productLink(p)}</li>`).join("")}</ul>`
+        + `<ul>${visibleCatItems.map((p) => `<li>${productLink(p)}</li>`).join("")}</ul>`
         + shelfHtml(CATEGORY_CONTENT[c.slug]?.heading || c.name, CATEGORY_CONTENT[c.slug], typeLinks);
       await write(outDir, pathname, pageHtml(template, pathname, { body: frame(categories, main), items: catItems }));
       count++;
@@ -479,10 +501,10 @@ export async function prerender(outDir) {
 
   // Homepage: index.html is only served for "/", since app routes are rewritten to app.html.
   // Same free-freight amount the app puts into the FAQ answers (Home.jsx).
-  const settings = settingsRes.status === "fulfilled" ? settingsRes.value?.data?.settings || settingsRes.value?.settings || {} : {};
   const freeOver = formatAUD(settings.freeFreightOver || 200);
   const homeMain = `<h1>${esc(HOME_CONTENT.h1)}</h1><h2>${esc(HOME_CONTENT.heading)}</h2>`
     + HOME_CONTENT.paragraphs.map((p) => `<p>${esc(p.replace("{address}", COMPANY.address))}</p>`).join("")
+    + `<p><a href="/about">About Aurex Truck Parts</a> · <a href="/contact">Campbellfield trade counter</a> · <a href="/policies">Shipping and returns policies</a></p>`
     + linkList(HOME_CONTENT.links)
     + `<h2>Guides</h2>${linkList(guides.map((g) => [g.title, `/guides/${g.slug}`]))}`
     + `<h2>Straight Answers</h2><dl>${FAQS.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a.split("$500").join(freeOver))}</dd>`).join("")}</dl>`;

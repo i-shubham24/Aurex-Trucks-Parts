@@ -702,6 +702,11 @@ function HomeIntro() {
               </Link>
             ))}
           </div>
+          <p className="mt-4 text-xs text-steel">
+            Learn more <Link to="/about" className="font-bold text-navy underline hover:text-ink">about Aurex Truck Parts</Link>, visit our{" "}
+            <Link to="/contact" className="font-bold text-navy underline hover:text-ink">Campbellfield trade counter</Link>, or view{" "}
+            <Link to="/policies" className="font-bold text-navy underline hover:text-ink">shipping and returns policies</Link>.
+          </p>
         </div>
         <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4">
           {tiles.map(([label, to, sku]) => (

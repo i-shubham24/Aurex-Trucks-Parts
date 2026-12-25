@@ -195,7 +195,7 @@ export default function ProductCard({ p, joined, eager = false }) {
         {!enquiry ? (
           <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between gap-2 bg-navy px-3 py-1.5 transition-transform duration-200 group-hover:translate-y-0 group-focus-within:translate-y-0">
             <span className="text-[12px] font-bold text-white underline underline-offset-4 transition-colors hover:text-gold">
-              View Details →
+              View Part Details →
             </span>
             <span
               role="button"
@@ -221,7 +221,7 @@ export default function ProductCard({ p, joined, eager = false }) {
         ) : (
           <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-between gap-2 bg-navy px-3 py-1.5 transition-transform duration-200 group-hover:translate-y-0 group-focus-within:translate-y-0">
             <span className="text-[12px] font-bold text-white underline underline-offset-4 transition-colors hover:text-gold">
-              View Specifications →
+              View Part Specs →
             </span>
             <button
               type="button"

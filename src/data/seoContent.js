@@ -99,8 +99,8 @@ export const SUB_CONTENT = {
   "trailer-parts/tipper-hardware": {
     name: "Tipper Hardware",
     title: "Tipper Body Hardware & Tailgate Hinges",
-    description: "Heavy-duty tipper hinges with gudgeons, a 25mm tailgate grain lock bolt, an aluminium grain lock, a 400mm alloy grain door and tipper ladders.",
-    intro: "Heavy-duty tipper tailgate hinges with gudgeons (with or without a hole), a 25mm tailgate grain lock bolt, an aluminium grain lock and a 400mm alloy grain door, plus slide-out and fixed ladders for tipper bodies.",
+    description: "Heavy-duty tipper tailgate hinges with gudgeons, 25mm tailgate grain lock bolt, alloy grain door, grain lock and tipper ladders.",
+    intro: "Heavy-duty tipper tailgate hinge sets with gudgeons (with or without a hole), a 25mm tailgate grain lock bolt, an aluminium grain lock and a 400mm alloy grain door, plus slide-out and fixed ladders for tipper bodies and hungry board builds.",
     notes: [
       "A tipper tailgate hangs from hinges along its top edge so it can swing out as the body tips. A 2-way tailgate also drops down from the bottom, and a 3-way (swing) tailgate can swing to the side as well. Whichever type you run, the tipper body hinges and their gudgeons take the full weight of the gate and the load pushing against it, so replace worn pins and gudgeons before the gate starts to sag or drag.",
       "The 400mm alloy grain door and the 25mm grain lock fit tailgate cut-outs on grain tippers and trailers, for controlled unloading.",
@@ -145,9 +145,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/door-seals": {
     name: "Door Seals",
-    title: "Truck & Trailer Door Seals",
-    description: "PVC door seals in 20, 25, 30, 55 and 85mm profiles, PVC J-profile and 30 × 55mm rubber seal, with corner tabs, for pantech, van and refrigerated doors.",
-    intro: "PVC door seals in 20, 25, 30, 55 and 85mm profiles (4 to 5m lengths), a 25 × 30mm PVC J-profile, a 30 × 55mm rubber seal and matching corner tabs for pantech, van, trailer and refrigerated doors.",
+    title: "Truck & Trailer Door Seals & J-Seals",
+    description: "Truck door seal and trailer door seal profiles in PVC (20–85mm), PVC J-seal (25 × 30mm) and 30 × 55mm rubber seals with corner tabs.",
+    intro: "Commercial truck door seals and trailer door seal profiles in 20, 25, 30, 55 and 85mm PVC (4 to 5m lengths), a 25 × 30mm PVC J-seal profile, a 30 × 55mm rubber seal and matching corner tabs for pantech, van, trailer and refrigerated doors.",
     notes: [
       "Choose the profile by the gap it has to close. With the door shut, measure the gap between door and frame, then the depth of the face the seal mounts to. The wider 55 and 85mm profiles suit wide-gap trailer and pantech rear doors.",
       "Grey PVC and black rubber corner tabs finish the seal neatly at the door corners.",
@@ -203,9 +203,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/profiles": {
     name: "Profiles",
-    title: "Aluminium Truck Body Profiles",
-    description: "Aluminium body extrusions: top rail (5.0m), intermediate body profile (4.3m), bottom rail side coaming (4.3m) and roof bow support top-hat (5.0m).",
-    intro: "Aluminium body extrusions for truck and trailer builders: top rail body profile (5.0m), intermediate body profile (4.3m), bottom rail side coaming (4.3m) and a roof bow support top-hat profile (5.0m).",
+    title: "Aluminium Truck Body Profiles & Coaming Rail",
+    description: "Aluminium body extrusions: top rail (5.0m), intermediate profile (4.3m), bottom coaming rail (4.3m) and top-hat roof bow support (5.0m).",
+    intro: "Aluminium body extrusions for truck and trailer builders: top rail body profile (5.0m), intermediate body profile (4.3m), bottom side coaming rail (4.3m) and a roof bow support top-hat profile (5.0m).",
     notes: [
       "Profiles frame and join body panels. The top rail runs along the roof line, the bottom rail and side coaming finish the floor edge, the intermediate profile joins wall panels, and the top-hat section supports roof bows.",
       "Profiles are sold in the lengths shown, for cutting to suit. Check the profile's panel channel against your panel thickness before ordering.",
@@ -259,9 +259,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/curtain-gear": {
     name: "Curtain Gear",
-    title: "Curtainsider & Tautliner Gear",
-    description: "Left- and right-hand HT curtain tensioners and a sliding post base locking assembly for curtainsider and tautliner bodies.",
-    intro: "Left- and right-hand HT curtain tensioners and a sliding post base locking assembly for curtainsider and tautliner bodies.",
+    title: "Curtain Tensioners & Tautliner Gear",
+    description: "Left- and right-hand HT curtain tensioner assemblies and a sliding post base locking assembly for curtainsider and tautliner bodies.",
+    intro: "Left- and right-hand HT curtain tensioner assemblies and a sliding centre post base locking assembly for curtainsider and tautliner bodies.",
     notes: [
       "Curtain tensioners tighten the side curtain at the ends of the body. Sliding post base locks hold the removable side posts in position. Tensioners are handed, so order the left or right version to suit the end of the body.",
       "Worn tensioners are the usual cause of a curtain that flaps at speed or will not close square at the rear post. Replace tensioners in pairs on the same side so both ends of the curtain pull evenly, and check the curtain buckles and straps at the same time.",
@@ -421,9 +421,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/gates": {
     name: "Gates",
-    title: "Curtainsider Steel Side Gates (1220 x 1500mm)",
-    description: "Enamel-blue 1220 x 1500mm tubular steel curtainsider side gate with horizontal bracing and drop-in 4-inch pocket pins.",
-    intro: "1220 x 1500mm welded tubular steel curtainsider side containment gate with mid-rail brace and drop-in pins seating straight into 4-inch trailer coaming pockets.",
+    title: "Curtainsider Steel Side Gates for Trucks",
+    description: "Enamel-blue 1220 x 1500mm tubular steel side gates for trucks and curtainsiders with horizontal bracing and drop-in 4-inch pocket pins.",
+    intro: "1220 x 1500mm welded tubular steel side containment gates for trucks and curtainsiders, with mid-rail brace and drop-in pins seating straight into 4-inch trailer coaming rail pockets.",
     notes: [
       "Pair with our Weld-On 4-Inch Gate Pockets (100 x 50mm opening) and HT-01/HT-02 curtain tensioners for complete tautliner load containment.",
       "Side gates hold the load in when the curtain is open and stop freight pushing against the curtain on the road. Check that the gate pins are straight and the coaming pockets are clean before loading, and replace a bent gate rather than forcing it into the pockets.",
@@ -455,13 +455,13 @@ export const SUB_CONTENT = {
     name: "Brackets",
     title: "Semi-Trailer Radius Guard Mounting Brackets",
     description: "Galvanised 275 x 65 x 5mm gusseted steel radius mudguard mounting brackets for semi-trailers and heavy trucks.",
-    intro: "Heavy 5mm galvanized structural steel radius mounting brackets (275 x 65mm) with triangular bracing for rigid trailer wheel mudguards.",
+    intro: "Heavy 5mm galvanised structural steel radius mounting brackets (275 x 65mm) with triangular bracing for rigid trailer wheel mudguards.",
     notes: [
       "Inspect mudguard brackets regularly on linehaul and quarry trailers; replace bent mounts before guards crack or foul tyres.",
       "Mudguard brackets take vibration and stone strikes all day. Check them for cracks at the weld and at the bend whenever the trailer is serviced. A broken bracket lets the guard drop onto the tyre, so replace cracked brackets in pairs on the same axle.",
     ],
     faqs: [
-      { q: "Do radius guard brackets come galvanized?", a: "Yes, this heavy 5mm bracket is galvanized against road spray and gravel impact." },
+      { q: "Do radius guard brackets come galvanised?", a: "Yes, this heavy 5mm bracket is galvanised against road spray and gravel impact." },
       { q: "What size are the brackets?", a: "They are 275 × 65mm in 5mm galvanised steel with a brace for extra strength." },
       { q: "Do they suit any mudguard?", a: "They suit radius mudguards on semi-trailers and heavy trucks. Check the hole positions against your guard before ordering." },
     ],

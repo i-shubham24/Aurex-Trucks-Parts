@@ -73,6 +73,7 @@ export const EDITORIAL_REFERENCES = {
     { label: "Curtainsider tensioners and gate hardware", href: "/shop/trailer-parts/curtain-gear" },
     { label: "Cargo track profiles and restraint fittings", href: "/guides/cargo-track-e-track-f-track-q-track-guide" },
     LOAD_RESTRAINT,
+    NTC_LOAD_RESTRAINT,
   ],
   "frp-honeycomb-vs-plywood-vs-xps-panels": [
     { label: "FRP honeycomb truck body panels", href: "/shop/accessories/frp-honeycomb-panels" },
@@ -89,6 +90,7 @@ export const EDITORIAL_REFERENCES = {
     { label: "Tipper body hardware and tailgate fittings", href: "/shop/trailer-parts/tipper-hardware" },
     { label: "Cargo track profiles and restraint fittings", href: "/guides/cargo-track-e-track-f-track-q-track-guide" },
     LOAD_RESTRAINT,
+    AUSTRALIAN_DESIGN_RULES,
   ],
   "truck-toolboxes-latches-wheel-nut-accessories": [
     { label: "Steel truck toolbox specifications", href: "/product/steel-tool-box-1200x450x400" },

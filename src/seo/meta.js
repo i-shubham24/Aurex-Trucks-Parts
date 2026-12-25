@@ -320,7 +320,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         ...(p.sku ? { "sku": p.sku, "mpn": p.sku } : {}),
         ...(p.gtin13 || p.barcode ? { "gtin13": String(p.gtin13 || p.barcode) } : { "identifier_exists": false }),
         "category": p.categorySlug || p.category || "Commercial Vehicle Parts",
-        "brand": { "@id": ORGANIZATION_ID },
+        "brand": { "@type": "Brand", "name": COMPANY.name },
       };
 
       // Every product gets an Offer (where to buy it, stock, returns, freight). Price-on-application parts have
@@ -510,53 +510,52 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
   const robots = notFound || NOINDEX.test(path) ? "noindex, nofollow" : thin ? "noindex, follow" : "index, follow";
 
   // Structured data only on pages search engines may index: a noindexed or robots-blocked page (/track,
-  // checkout, sign-in) gains nothing from it. The business is declared in full once, on the homepage; every
-  // other page carries a short node with the same @id, types and identity, which Product brand/seller and
-  // Article publisher/author point at, so no page can contradict another.
+  // checkout, sign-in) gains nothing from it. The business is declared in full once on the homepage with
+  // @id; sub-routes reference { "@id": ORGANIZATION_ID } via publisher/seller/author rather than repeating
+  // LocalBusiness across every URL (which triggers entity-per-page & property-conflict warnings).
   if (!notFound && robots.startsWith("index")) {
-    const identity = {
-      "@context": "https://schema.org",
-      "@type": ORGANIZATION_TYPES,
-      "@id": ORGANIZATION_ID,
-      "name": COMPANY.name,
-      "url": `${SITE}/`,
-      "logo": `${SITE}/logo.jpeg`,
-      "telephone": COMPANY.phone.replace(/\s/g, ""),
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "77 Capital Link Drive",
-        "addressLocality": "Campbellfield",
-        "addressRegion": "VIC",
-        "postalCode": "3061",
-        "addressCountry": "AU"
-      },
-    };
-    organizationSchema = path !== "/" ? identity : {
-      ...identity,
-      "legalName": COMPANY.legalName,
-      "taxID": COMPANY.abn.replace(/\s/g, ""),
-      "image": `${SITE}/images/web/aurex-trade-counter.jpg`,
-      "description": "Australian truck and trailer parts supplier with a physical trade counter and warehouse in Campbellfield, Melbourne, offering hydraulic tail lifts, trailer hardware, truck body parts and fleet accessories.",
-      "email": COMPANY.email,
-      "sameAs": ["https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061"],
-      "geo": { "@type": "GeoCoordinates", "latitude": -37.6698, "longitude": 144.9572 },
-      "hasMap": "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
-      "openingHoursSpecification": [{
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "17:00"
-      }],
-      "priceRange": "$$",
-      "currenciesAccepted": "AUD",
-      "paymentAccepted": "Cash, Credit Card, EFTPOS, Direct Bank Transfer, 30-Day Fleet Trade Account",
-      "areaServed": [
-        { "@type": "City", "name": "Campbellfield" },
-        { "@type": "City", "name": "Melbourne" },
-        { "@type": "AdministrativeArea", "name": "Victoria" },
-        { "@type": "Country", "name": "Australia" }
-      ]
-    };
+    if (path === "/") {
+      organizationSchema = {
+        "@context": "https://schema.org",
+        "@type": ORGANIZATION_TYPES,
+        "@id": ORGANIZATION_ID,
+        "name": COMPANY.name,
+        "url": `${SITE}/`,
+        "logo": `${SITE}/logo.jpeg`,
+        "telephone": COMPANY.phone.replace(/\s/g, ""),
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "77 Capital Link Drive",
+          "addressLocality": "Campbellfield",
+          "addressRegion": "VIC",
+          "postalCode": "3061",
+          "addressCountry": "AU"
+        },
+        "legalName": COMPANY.legalName,
+        "taxID": COMPANY.abn.replace(/\s/g, ""),
+        "image": `${SITE}/images/web/aurex-trade-counter.jpg`,
+        "description": "Australian truck and trailer parts supplier with a physical trade counter and warehouse in Campbellfield, Melbourne, offering hydraulic tail lifts, trailer hardware, truck body parts and fleet accessories.",
+        "email": COMPANY.email,
+        "sameAs": ["https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061"],
+        "geo": { "@type": "GeoCoordinates", "latitude": -37.6698, "longitude": 144.9572 },
+        "hasMap": "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
+        "openingHoursSpecification": [{
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "17:00"
+        }],
+        "priceRange": "$$",
+        "currenciesAccepted": "AUD",
+        "paymentAccepted": "Cash, Credit Card, EFTPOS, Direct Bank Transfer, 30-Day Fleet Trade Account",
+        "areaServed": [
+          { "@type": "City", "name": "Campbellfield" },
+          { "@type": "City", "name": "Melbourne" },
+          { "@type": "AdministrativeArea", "name": "Victoria" },
+          { "@type": "Country", "name": "Australia" }
+        ]
+      };
+    }
     websiteSchema = {
       "@context": "https://schema.org",
       "@type": "WebSite",

@@ -611,9 +611,10 @@ export default function ProductDetail() {
               </div>
               <Link
                 to={relevantGuide.url}
+                aria-label={`Read ${relevantGuide.title} guide`}
                 className="shrink-0 rounded bg-navy px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-ink whitespace-nowrap"
               >
-                Read Guide →
+                Read {relevantGuide.badge} →
               </Link>
             </div>
           )}
@@ -935,9 +936,9 @@ export default function ProductDetail() {
                 <div className="mt-4 flex items-center justify-between rounded-md border border-gold/40 bg-gold/10 p-3.5 text-xs text-ink">
                   <div>
                     <span className="font-bold">Need customized platform dimensions or higher tonnage?</span>
-                    <p className="text-steel">We supply customized arm centers, roll stops, and battery isolation setups.</p>
+                    <p className="text-steel">We supply customised arm centres, roll stops, and battery isolation setups.</p>
                   </div>
-                  <Link to={`/tail-lift-enquiry?sku=${p.sku}`} className="rounded bg-navy px-3.5 py-2 font-bold text-white hover:bg-ink">Submit Spec →</Link>
+                  <Link to={`/tail-lift-enquiry?sku=${p.sku}`} aria-label={`Submit tail lift specification enquiry for ${p.name}`} className="rounded bg-navy px-3.5 py-2 font-bold text-white hover:bg-ink">Submit Lift Spec →</Link>
                 </div>
               )}
             </div>

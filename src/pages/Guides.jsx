@@ -35,9 +35,9 @@ function Block({ b, defaultCaption }) {
             <tbody>
               {b.table.rows.map((row) => (
                 <tr key={row.join("|")} className="border-t border-line align-top">
-                  {row.map((cell, i) => i === 0
-                    ? <th key={i} scope="row" className="px-3 py-2 font-bold text-ink">{cell}</th>
-                    : <td key={i} className="px-3 py-2 text-steel">{cell}</td>)}
+                  {row.map((cell, i) => (
+                    <td key={i} className={i === 0 ? "px-3 py-2 font-bold text-ink" : "px-3 py-2 text-steel"}>{cell}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>

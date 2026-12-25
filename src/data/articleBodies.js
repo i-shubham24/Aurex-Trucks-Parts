@@ -2,13 +2,13 @@
 export const NEWS = [
   {
     title: "New Aurex range: tail lifts land in VIC", date: "02 Sep 2026", tag: "Tail Lifts", img: "https://res.cloudinary.com/yltvvyl6/image/upload/v1792223367/aurex_truck_parts/blogs/aurex-tail-lift.webp",
-    slug: "tail-lifts-land-in-vic", excerpt: "1.5T aluminium to 3T steel tail lifts with full fitting kits, stocked in Campbellfield and VIN-matched before dispatch.",
+    slug: "tail-lifts-land-in-vic", excerpt: "1.5T aluminium to 3T steel hydraulic loaders with full fitting kits, stocked in Campbellfield and VIN-matched before dispatch.",
     body: [
-      { p: "Our new tail lift range has landed in Campbellfield VIC: 1.5-tonne aluminium lifts for vans and light rigids, 2-tonne aluminium and steel lifts for general rigid work, and 3-tonne steel lifts for heavy pallet and fleet bodies. Every lift ships as a complete kit with platform, arms, powerpack, controls, lights and fasteners, so nothing holds up the fit-off." },
-      { h: "Picking the right capacity", p: "Match the lift to body type, pallet weight and lift height, not just the badge on the door. Most general-freight rigids suit a 2T lift. Heavy pallet, beverage or building-supply work calls for 3T steel. Vans and light rigids are best served by 1.5T aluminium, which saves tare weight for payload." },
-      { h: "Voltage, platform and controls", p: "All Aurex lifts run 12V or 24V electro-hydraulics to suit the truck's system. Platform widths follow the W2450 standard with heights from 2200 to 2600mm. Foot controllers come standard, with hand controllers and wireless options on request." },
-      { h: "VIN-matched before dispatch", p: "Send your VIN, body measurements and a photo of the rear frame. Our counter confirms voltage, platform size and bracket geometry before a lift leaves Campbellfield, and every consignment carries its fitting checklist." },
-      { list: ["Free VIN and fitment check on every tail lift order", "Live courier freight rates at checkout", "Fitting support from the counter during business hours", "Warranty support with parts ex VIC stock"] },
+      { p: "Our new hydraulic loader range has landed in Campbellfield VIC: 1.5-tonne aluminium units for vans and light rigids, 2-tonne aluminium and steel platforms for general rigid work, and 3-tonne steel assemblies for heavy pallet and fleet bodies. Every package ships as a complete kit with platform, arms, powerpack, controls, lights and fasteners, so nothing holds up the fit-off." },
+      { h: "Picking the right capacity", p: "Match the loader to body type, pallet weight and deck height, not just the badge on the door. Most general-freight rigids suit a 2T platform. Heavy pallet, beverage or building-supply work calls for 3T steel. Vans and light rigids are best served by 1.5T aluminium, which saves tare weight for payload." },
+      { h: "Voltage, platform and controls", p: "All Aurex units run 12V or 24V electro-hydraulics to suit the vehicle's electrical system. Platform widths follow the W2450 standard with heights from 2200 to 2600mm. Foot controllers come standard, with hand controllers and wireless options on request." },
+      { h: "VIN-matched before dispatch", p: "Send your VIN, body measurements and a photo of the rear frame. Our counter confirms voltage, platform size and bracket geometry before dispatch from Campbellfield, and every consignment carries its fitting checklist." },
+      { list: ["Free VIN and fitment check on every hydraulic loader order", "Live courier freight rates at checkout", "Fitting support from the counter during business hours", "Warranty support with parts ex VIC stock"] },
     ],
   },
   {
@@ -23,13 +23,13 @@ export const NEWS = [
   },
   {
     title: "Tracks, caps and fittings explained", date: "09 Aug 2026", tag: "Trailer Parts", img: "https://res.cloudinary.com/yltvvyl6/image/upload/v1792223370/aurex_truck_parts/blogs/trailer-parts-category.webp",
-    slug: "tracks-caps-fittings-explained", excerpt: "Q-track vs F-track, lengths, materials and end fittings: how to spec restraint track for tautliners and flat tops.",
+    slug: "tracks-caps-fittings-explained", excerpt: "Q-track vs F-track profiles, lengths, materials and end fittings: how to spec cargo restraint channel for tautliners and flat tops.",
     body: [
-      { p: "Restraint track looks simple until you try to order it: Q-track and F-track profiles are not interchangeable, lengths run to 3050mm and beyond, and end caps, joiners and fasteners differ by system. This guide covers how our counter specs track for tautliner curtains, flat-top decks and fit-outs." },
-      { h: "Q-track vs F-track", p: "Q-track suits recessed curtain applications with its positive-lock buckle interface, while F-track is the flat-deck standard for load binders and straps. Confirm which buckles and fittings your fleet already runs before adding length, because mixing systems across a fleet doubles spares holdings." },
-      { h: "Lengths, materials and finishes", p: "Standard lengths centre on 3050mm in zinc and stainless finishes. Stainless earns its keep on coastal, livestock and chemical washdown bodies; zinc is the value choice for general freight. End caps keep water and grit out of the channel and should be replaced with the track, not reused." },
-      { h: "Send measurements, get an exact price", p: "Trailer parts are enquiry-only because profiles and hands vary. Photos plus millimetre measurements, or your VIN and body type, get you an exact price and lead time, usually within 4 business hours." },
-      { list: ["Millimetre measurements beat part names every time", "Confirm buckle and fitting system before ordering length", "Stainless for coastal and washdown bodies", "Caps and joiners quoted with every track length"] },
+      { p: "Cargo restraint channel looks simple until you try to order it: Q-profile and F-profile sections are not interchangeable, lengths run to 3050mm and beyond, and end caps, joiners and fasteners differ by system. This guide covers how our counter specs rail for tautliner curtains, flat-top decks and fit-outs." },
+      { h: "Q-track vs F-track", p: "Q-profile suits recessed curtain applications with its positive-lock buckle interface, while F-profile is the flat-deck standard for load binders and straps. Confirm which buckles and fittings your fleet already runs before adding extra length, because mixing systems across a fleet doubles spares holdings." },
+      { h: "Lengths, materials and finishes", p: "Standard lengths centre on 3050mm in zinc and stainless finishes. Stainless earns its keep on coastal, livestock and chemical washdown bodies; zinc is the value choice for general freight. End caps keep water and grit out of the channel and should be replaced with the rail, not reused." },
+      { h: "Send measurements, get an exact price", p: "Profile and handings vary across builds, so enquiry-only lines are quoted to order. Photos plus millimetre measurements, or your VIN and body type, get you an exact price and lead time from our Campbellfield team." },
+      { list: ["Millimetre measurements beat part names every time", "Confirm buckle and fitting system before ordering length", "Stainless for coastal and washdown bodies", "Caps and joiners quoted with every channel length"] },
     ],
   },
   {
