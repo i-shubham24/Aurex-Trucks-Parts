@@ -837,7 +837,10 @@ export default function Checkout() {
     if (API_ON && payId === "Card") {
       try {
         const orderRef = order.orderNumber || order.ref || order.id;
-        const res = await api.post("/payments/create-checkout-session", { ref: orderRef });
+        const res = await api.post("/payments/create-checkout-session", {
+          ref: orderRef,
+          ...(!user && details.email ? { email: details.email } : {})
+        });
         if (res?.url) {
           // Keep cart intact so if user cancels or navigates back, their cart is NOT empty!
           // The cart will be cleared on OrderSuccess only when payment is confirmed.

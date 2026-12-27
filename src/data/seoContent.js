@@ -98,9 +98,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/tipper-hardware": {
     name: "Tipper Hardware",
-    title: "Tipper Body Hardware & Tailgate Hinges",
-    description: "Heavy-duty tipper tailgate hinges with gudgeons, 25mm tailgate grain lock bolt, alloy grain door, grain lock and tipper ladders.",
-    intro: "Heavy-duty tipper tailgate hinge sets with gudgeons (with or without a hole), a 25mm tailgate grain lock bolt, an aluminium grain lock and a 400mm alloy grain door, plus slide-out and fixed ladders for tipper bodies and hungry board builds.",
+    title: "Tipper Body Hinges & Tailgate Hardware",
+    description: "Heavy-duty tipper body hinges with gudgeons, 25mm tailgate grain lock bolts, aluminium grain locks, 400mm alloy grain doors and tipper ladders.",
+    intro: "Heavy-duty tipper body hinges and tailgate hinges with gudgeons (with or without a hole), a 25mm tailgate grain lock bolt, an aluminium grain lock and a 400mm alloy grain door, plus slide-out and fixed ladders for tipper bodies.",
     notes: [
       "A tipper tailgate hangs from hinges along its top edge so it can swing out as the body tips. A 2-way tailgate also drops down from the bottom, and a 3-way (swing) tailgate can swing to the side as well. Whichever type you run, the tipper body hinges and their gudgeons take the full weight of the gate and the load pushing against it, so replace worn pins and gudgeons before the gate starts to sag or drag.",
       "The 400mm alloy grain door and the 25mm grain lock fit tailgate cut-outs on grain tippers and trailers, for controlled unloading.",
@@ -114,9 +114,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/side-guards": {
     name: "Side Guards",
-    title: "Truck & Trailer Side Guards",
-    description: "Aluminium side guard systems (3500mm and 6500mm pairs), 6.5m profile tube, adjustable brackets, rail caps, corner covers and 90° connectors.",
-    intro: "Aluminium side guard systems in 3500mm and 6500mm pairs, plus 6.5m profile tube, adjustable 735mm rail brackets, rail end caps, corner covers and 90° connectors for repairs and custom lengths.",
+    title: "Truck Chassis Guardrails & Side Guards",
+    description: "Aluminium truck chassis guardrails, side guards and chassis guard hardware in 3500mm and 6500mm pairs, 6.5m profile tube and brackets.",
+    intro: "Aluminium truck chassis guardrails and lateral protection side guard systems in 3500mm and 6500mm pairs, plus 6.5m profile tube, adjustable 735mm rail brackets, rail end caps, corner covers and 90° connectors for repairs and custom lengths.",
     notes: [
       "Side guards, also called lateral protection, fill the open space between the wheels to reduce the risk of pedestrians, cyclists and motorcyclists going under the vehicle.",
       "The 3500mm pair suits rigid trucks and short trailers, and the 6500mm pair suits semi-trailers and B-doubles. The rail caps suit 100 × 30mm tube.",
@@ -146,7 +146,7 @@ export const SUB_CONTENT = {
   "trailer-parts/door-seals": {
     name: "Door Seals",
     title: "Truck & Trailer Door Seals & J-Seals",
-    description: "Truck door seal and trailer door seal profiles in PVC (20–85mm), PVC J-seal (25 × 30mm) and 30 × 55mm rubber seals with corner tabs.",
+    description: "Truck and trailer door seal profiles in 20–85mm PVC, 25 × 30mm J-seal and 30 × 55mm rubber seals with corner tabs. In stock VIC.",
     intro: "Commercial truck door seals and trailer door seal profiles in 20, 25, 30, 55 and 85mm PVC (4 to 5m lengths), a 25 × 30mm PVC J-seal profile, a 30 × 55mm rubber seal and matching corner tabs for pantech, van, trailer and refrigerated doors.",
     notes: [
       "Choose the profile by the gap it has to close. With the door shut, measure the gap between door and frame, then the depth of the face the seal mounts to. The wider 55 and 85mm profiles suit wide-gap trailer and pantech rear doors.",
@@ -230,9 +230,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/latches": {
     name: "Latches",
-    title: "Trailer Gate & Tailgate Latches",
-    description: "Spring-loaded locking latches, a heavy-duty 12mm-pin spring latch and an over-centre latch fastener for trailer gates, ramps, tailgates and drop sides.",
-    intro: "A spring-loaded locking latch, a heavy-duty spring latch with 12mm pin (160mm long) and a heavy-duty over-centre latch fastener for trailer gates, ramps, tailgates, ute trays, drop sides and tipper gates.",
+    title: "Heavy-Duty Over-Centre Latches & Gate Locks",
+    description: "Heavy-duty over-centre latch fasteners, box toggle latches and 12mm-pin spring latches for truck toolboxes, gates, ramps and drop sides.",
+    intro: "Heavy-duty over-centre latch fasteners for truck toolboxes, containers and drop sides, alongside a 12mm-pin spring-loaded locking latch (160mm) for trailer gates, ramps, ute trays and tipper tailgates.",
     notes: [
       "Spring latches lock a pin into a gate, ramp or door. Over-centre fasteners pull a gate or drop side up tight and hold it there under tension.",
       "Check three things before ordering a replacement latch: the pin diameter, how far the pin has to travel to engage the keeper, and whether the latch bolts or welds on. Measuring the old latch and its keeper together avoids a part that fits the gate but misses the striker.",

@@ -45,5 +45,11 @@ test_*.jpg
 *.docx
 *.xlsx
 *.csv
+*.zip
+*-audit.*
+*-plan.*
+*-report.*
+/tmp/
+/temp/
 .env
 .env*.local

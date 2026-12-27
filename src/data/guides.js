@@ -9,9 +9,9 @@ export const EXPANDED_GUIDE_SLUGS = new Set([
 export const GUIDES = [
   {
     slug: "rear-marking-plates-vsb12",
-    title: "Rear Marking Plates: Which Ones Your Truck or Trailer Needs (VSB 12)",
-    metaTitle: "Rear Marking Plates: What Your Truck Needs (VSB 12)",
-    description: "Which vehicles need rear marking plates, what Categories 33, 34A/B, 41, 81, 615 and 161 mean, where they mount, and the 7.5m DO NOT OVERTAKE rule.",
+    title: "VSB 12 Rear Marking Plates: Which Ones Your Truck or Trailer Needs",
+    metaTitle: "VSB 12 Rear Marking Plates: Truck & Trailer Guide",
+    description: "VSB 12 rules for Australian trucks and trailers: Categories 33, 34A/B, 41, 81 and 615 plates, mounting rules and 7.5m turning signs.",
     updated: "2026-10-28",
     category: "trailer-parts",
     sub: "safety-signage-marker-plates",

@@ -81,8 +81,8 @@ export function AuthCard({ mode: initial = "login", onComplete }) {
       if (!name.trim()) fe.name = "Enter your full name.";
       if (!phone.trim()) fe.phone = "Mobile number is required.";
       else if (!phoneRx.test(phone.replace(/\s/g, ""))) fe.phone = "Enter a 10-digit AU mobile, e.g. 04XX XXX XXX.";
-      if (pass.length < 6)
-        fe.pass = "Password must be at least 6 characters.";
+      if (pass.length < 8)
+        fe.pass = "Password must be at least 8 characters.";
     } else if (!pass) {
       fe.pass = "Enter your password.";
     }
@@ -206,10 +206,10 @@ export function AuthCard({ mode: initial = "login", onComplete }) {
         ) : (
           emailField
         )}
-        <Field label={tab === "signup" ? "Create password" : "Password"} hint={tab === "signup" ? "Min 6 characters" : ""} error={fieldErr.pass}>
+        <Field label={tab === "signup" ? "Create password" : "Password"} hint={tab === "signup" ? "Min 8 characters" : ""} error={fieldErr.pass}>
           <span className={inputCls(fieldErr.pass)}>
             <Lock size={16} className="shrink-0 text-faint" />
-            <input disabled={loading} required value={pass} onChange={(e) => setPass(e.target.value)} type={show ? "text" : "password"} maxLength={72} placeholder={tab === "signup" ? "Choose a password (e.g. 123456)" : "Your password"} className="h-full w-full bg-transparent outline-none disabled:opacity-60" autoComplete={tab === "signup" ? "new-password" : "current-password"} />
+            <input disabled={loading} required value={pass} onChange={(e) => setPass(e.target.value)} type={show ? "text" : "password"} maxLength={72} placeholder={tab === "signup" ? "At least 8 characters" : "Your password"} className="h-full w-full bg-transparent outline-none disabled:opacity-60" autoComplete={tab === "signup" ? "new-password" : "current-password"} />
             <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} className="-mr-1.5 shrink-0 rounded p-2 text-faint hover:bg-mist hover:text-ink">
               {show ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
