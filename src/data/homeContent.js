@@ -14,11 +14,11 @@ export const HOME_CONTENT = {
     },
     {
       title: "Cargo Restraint, Composite Panels & Statutory Vehicle Signage",
-      content: "Outfit pantechs, tautliners and tippers with structural F-track, E-track, I-track, O-track and stainless Q-track cargo systems alongside load-rated webbing fittings, shoring bars, recessed 2T lashing rings and 3500mm/6500mm ADR 84/00 lateral side guards. All Class 1 3M rear marker plates (Cat 33, 34, 41, 615), LONG VEHICLE / ROAD TRAIN / OVERSIZE signs and ADG 15-flip dangerous goods placards meet Australian NHVR and VSB 12 requirements.",
+      content: "Outfit pantechs, tautliners and tippers with structural F-track, E-track, I-track, O-track and stainless Q-track cargo systems alongside load-rated webbing fittings, shoring bars, recessed 2T lashing rings and 3500mm/6500mm aluminium lateral side guards. All Class 1 3M rear marker plates (Cat 33, 34, 41, 615), LONG VEHICLE / ROAD TRAIN / OVERSIZE signs and ADG 15-flip dangerous goods placards meet Australian NHVR and VSB 12 requirements.",
     },
     {
       title: "Hydraulic Cantilever Tail Lifts & Power Packs",
-      content: "Matched to Australian fleet chassis and payloads, our 24V aluminium cantilever tail lifts (1.5T and 2.0T) and 3.0T hot-dip galvanized steel units feature four-cylinder geometry, hose-burst safety valves and full ADR 84/00 & AS/NZS 1418.8 compliance, backed by 12V 2.2kW replacement hydraulic power units.",
+      content: "Matched to Australian fleet chassis and payloads, our 24V aluminium cantilever tail lifts (1.5T and 2.0T) and 3.0T hot-dip galvanized steel units feature four-cylinder geometry, hose-burst safety valves and AS/NZS 1418.8 approval, backed by 12V 2.2kW replacement hydraulic power units.",
     },
     {
       title: "Live Freight Rates & Free Melbourne Click & Collect",

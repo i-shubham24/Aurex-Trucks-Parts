@@ -108,7 +108,7 @@ const ROUTE_KEYWORDS = [
   [/^\/shop/, "truck parts online, trailer parts online, truck and trailer parts australia, buy truck parts online australia, Shop Heavy Vehicle Spares, truck and trailer parts online, commercial truck parts, truck parts supplier, fleet truck parts supplier"],
   [/^\/tail-lift-enquiry$/, "Tail Lift Parts & Accessories, tail lift truck parts in australia, tail lift truck parts melbourne, hydraulic tail lift quote, truck parts trade counter, truck parts campbellfield"],
   [/^\/(about|contact)$/, "Aurex Truck Parts Australia, truck parts trade counter, truck parts campbellfield, truck parts melbourne, truck parts victoria, truck parts supplier, fleet truck parts supplier"],
-  [/^\/(blogs|guides)/, "truck parts blog Australia, trailer hardware guides, VSB 12 rear marking plates, ADR 84 side guards, cargo restraint track guide, tail lift buying guide, Aurex Truck Parts"],
+  [/^\/(blogs|guides)/, "truck parts blog Australia, trailer hardware guides, VSB 12 rear marking plates, ADR 106 side guards, cargo restraint track guide, tail lift buying guide, Aurex Truck Parts"],
 ];
 
 const META = [
@@ -137,7 +137,7 @@ const META = [
   [/^\/warranty$/, [branded("Warranty Policy"), "12-month commercial replacement warranty on Aurex truck and trailer body hardware, locks, hinges, and accessories."]],
   [/^\/terms$/, [branded("Terms & Conditions of Sale"), "Official terms and conditions for commercial vehicle parts sales, orders, quotations, and warranties with Aurex Truck Parts Australia."]],
   [/^\/privacy$/, [branded("Privacy Policy"), "How Aurex Truck Parts collects, handles, and protects customer, account, and quotation data under Australian privacy law."]],
-  [/^\/blogs$/, [branded("Truck & Trailer Blogs & Guides"), "Weekly fleet and workshop blogs plus buying guides on VSB 12 signage, ADR 84/00 side guards, cargo tracks, trailer hardware and tail lifts."]],
+  [/^\/blogs$/, [branded("Truck & Trailer Blogs & Guides"), "Weekly fleet and workshop blogs plus buying guides on VSB 12 signage, ADR 106/00 side guards, cargo tracks, trailer hardware and tail lifts."]],
 ];
 
 /* Routes the app actually serves (see App.jsx); anything else renders the 404 page. */
@@ -536,7 +536,35 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         "image": `${SITE}/images/web/aurex-trade-counter.jpg`,
         "description": "Australian truck and trailer parts supplier with a physical trade counter and warehouse in Campbellfield, Melbourne, offering hydraulic tail lifts, trailer hardware, truck body parts and fleet accessories.",
         "email": COMPANY.email,
-        "sameAs": ["https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061"],
+        "alternateName": ["Aurex Truck Parts", "Aurex"],
+        "identifier": { "@type": "PropertyValue", "propertyID": "ABN", "value": COMPANY.abn.replace(/\s/g, "") },
+        /* Profiles that describe this same business, so engines can join them into one entity. The first is the
+           Google Business Profile by its Knowledge Graph id. Add social pages here once their URLs are confirmed. */
+        "sameAs": [
+          "https://www.google.com/search?kgmid=/g/11p2h_cp0m",
+          `https://abr.business.gov.au/ABN/View?abn=${COMPANY.abn.replace(/\s/g, "")}`,
+          "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": COMPANY.phone.replace(/\s/g, ""),
+          "email": COMPANY.email,
+          "areaServed": "AU",
+          "availableLanguage": "en-AU"
+        },
+        "knowsAbout": [
+          "Hydraulic truck tail lifts", "AS/NZS 1418.8", "Truck body hardware", "Trailer parts",
+          "Rear marking plates (VSB 12)", "Side underrun protection (ADR 106/00)", "Cargo restraint tracks",
+          "FRP honeycomb and XPS composite truck body panels"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Truck and trailer parts",
+          "itemListElement": Object.entries(CATEGORY_NAMES).map(([slug, name]) => ({
+            "@type": "OfferCatalog", "name": name, "url": `${SITE}/shop/${slug}`
+          }))
+        },
         "geo": { "@type": "GeoCoordinates", "latitude": -37.6698, "longitude": 144.9572 },
         "hasMap": "https://maps.google.com/?q=77+Capital+Link+Drive,+Campbellfield+VIC+3061",
         "openingHoursSpecification": [{

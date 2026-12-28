@@ -237,7 +237,7 @@ function getRelevantGuide(p, isTailLift) {
   }
   if (p.sub === 'Side Guards') {
     return {
-      title: "ADR 84/00 Side Guards & Lateral Protection",
+      title: "Side Guards & Lateral Protection (ADR 106/00)",
       url: "/guides/adr-84-side-guards-lateral-protection",
       badge: "Lateral Protection Guide",
       snippet: "Select 3500mm/6500mm rail kits, 735mm brackets and corner joints."
@@ -991,8 +991,8 @@ export default function ProductDetail() {
 
               {p.category === "tail-lifts" && (
                 <div className="rounded-md bg-mist p-3 text-xs leading-relaxed">
-                  <p className="font-bold text-ink">ADR 84/00 & AS/NZS 1418.8 Fleet Check:</p>
-                  <p>All Aurex cantilever tail lifts are engineered to meet Australian rear underrun safety and commercial vehicle hoist guidelines. Provide your chassis model, overhang, and bed height for engineering sign-off before dispatch.</p>
+                  <p className="font-bold text-ink">AS/NZS 1418.8 Fleet Check:</p>
+                  <p>All Aurex cantilever tail lifts are supplied to the AS/NZS 1418.8 standard for vehicle tail lifts. Provide your chassis model, overhang, and bed height for engineering sign-off before dispatch.</p>
                 </div>
               )}
               <p>Check measurements against your old part, or send our VIC desk your VIN through the <Link className="font-bold text-navy underline" to="/contact">contact form</Link>.</p>

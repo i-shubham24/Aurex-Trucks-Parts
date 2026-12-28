@@ -56,6 +56,7 @@ export const EDITORIAL_REFERENCES = {
     { label: "Side guard rails and fitment components", href: "/shop/trailer-parts/side-guards" },
     { label: "Aluminium side guard rail system", href: "/product/side-guard-lateral-protection-system-3500mm-pair" },
     AUSTRALIAN_DESIGN_RULES,
+    { label: "Rear marking plates: which ones your truck or trailer needs (VSB 12)", href: "/guides/rear-marking-plates-vsb12" },
   ],
   "cargo-track-e-track-f-track-q-track-guide": [
     { label: "Truck and trailer cargo tracks", href: "/shop/trailer-parts/tracks" },
@@ -63,6 +64,7 @@ export const EDITORIAL_REFERENCES = {
     LOAD_RESTRAINT,
     SAFE_WORK_MANUAL_TASKS,
     NTC_LOAD_RESTRAINT,
+    { label: "Curtainsider hardware and side gates guide", href: "/guides/curtainsider-tautliner-gates-tensioners-guide" },
   ],
   "choosing-a-tail-lift": [
     { label: "Hydraulic 2T aluminium tail lift specifications", href: "/product/hydraulic-tail-lift-2t-aluminium-w2450xh2200-24v" },
@@ -74,6 +76,7 @@ export const EDITORIAL_REFERENCES = {
     { label: "Cargo track profiles and restraint fittings", href: "/guides/cargo-track-e-track-f-track-q-track-guide" },
     LOAD_RESTRAINT,
     NTC_LOAD_RESTRAINT,
+    { label: "Truck and trailer door hardware explained", href: "/guides/truck-trailer-door-hardware" },
   ],
   "frp-honeycomb-vs-plywood-vs-xps-panels": [
     { label: "FRP honeycomb truck body panels", href: "/shop/accessories/frp-honeycomb-panels" },
@@ -85,6 +88,7 @@ export const EDITORIAL_REFERENCES = {
     { label: "Category 615 rear marking plates", href: "/product/3m-class-1-reflective-sign-with-aluminium-plate-615a-600x150mm-left" },
     VSB12,
     AUSTRALIAN_DESIGN_RULES,
+    { label: "Side guards and lateral protection (ADR 106/00)", href: "/guides/adr-84-side-guards-lateral-protection" },
   ],
   "tipper-tailgate-hinges-grain-locks-guide": [
     { label: "Tipper body hardware and tailgate fittings", href: "/shop/trailer-parts/tipper-hardware" },
@@ -102,5 +106,6 @@ export const EDITORIAL_REFERENCES = {
     { label: "Truck and trailer door gear", href: "/shop/trailer-parts/door-gear" },
     { label: "Truck and trailer hinges", href: "/shop/trailer-parts/hinges" },
     ASSDA_TECHNICAL_ADVICE,
+    { label: "Curtainsider hardware: tensioners, rollers, sliding posts and side gates", href: "/guides/curtainsider-tautliner-gates-tensioners-guide" },
   ],
 };

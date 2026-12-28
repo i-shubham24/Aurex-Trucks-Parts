@@ -44,8 +44,8 @@ export const GUIDES = [
   },
   {
     slug: "adr-84-side-guards-lateral-protection",
-    title: "ADR 84/00 Side Guards & Lateral Protection for Australian Trucks",
-    metaTitle: "ADR 84/00 Side Guards & Protection Guide",
+    title: "Side Guards & Lateral Protection for Australian Trucks (ADR 106/00)",
+    metaTitle: "Truck Side Guards & ADR 106/00 Lateral Protection",
     description: "How to spec aluminium lateral protection rails (3500mm vs 6500mm), 735mm adjustable brackets, 90-degree corner joints and safety end caps.",
     updated: "2026-12-01",
     category: "trailer-parts",
@@ -90,7 +90,7 @@ export const GUIDES = [
 ];
 
 export const GUIDE_TABLE_CAPTIONS = {
-  "adr-84-side-guards-lateral-protection": "Basis: ADR 84/00 scope and Aurex Campbellfield component specifications. Confirm vehicle applicability with the bodybuilder.",
+  "adr-84-side-guards-lateral-protection": "Basis: ADR 106/00 scope and Aurex Campbellfield component specifications. Confirm vehicle applicability with the bodybuilder.",
   "cargo-track-e-track-f-track-q-track-guide": "Basis: Aurex Campbellfield track and fitting specifications. Confirm track compatibility against the vehicle's load restraint plan.",
   "choosing-a-tail-lift": "Basis: Aurex Campbellfield tail lift range and published capacity, platform and voltage specifications. Confirm model-specific details before ordering.",
   "frp-honeycomb-vs-plywood-vs-xps-panels": "Basis: Aurex Campbellfield panel dimensions and core descriptions.",

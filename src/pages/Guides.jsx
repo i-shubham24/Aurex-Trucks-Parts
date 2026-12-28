@@ -223,7 +223,7 @@ export function GuidesIndex() {
       </p>
       <h1 className="mt-1 text-3xl font-extrabold tracking-tight md:text-4xl">Truck &amp; Trailer Parts Guides</h1>
       <p className="mt-1 max-w-2xl text-sm text-steel">
-        Plain-English buying and sizing guides from our Australian trade team: VSB 12 compliance, ADR 84/00 side guards, cargo restraint tracks, door hardware, tippers and tail lifts.
+        Plain-English buying and sizing guides from our Australian trade team: VSB 12 compliance, ADR 106/00 side guards, cargo restraint tracks, door hardware, tippers and tail lifts.
       </p>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {GUIDES.map((g) => <li key={g.slug}><GuideCard g={g} size="lg" /></li>)}

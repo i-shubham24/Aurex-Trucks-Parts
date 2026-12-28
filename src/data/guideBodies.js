@@ -7,6 +7,11 @@ const VSB12 = {
   url: "https://www.nhvr.gov.au/files/media/document/815/202511-0849-vsb12-national-code-of-practice-rear-marking-plates-v2-3.pdf",
 };
 
+const ADR106 = {
+  label: "Federal Register of Legislation, Vehicle Standard (Australian Design Rule 106/00 – Side Underrun Protection) 2023",
+  url: "https://www.legislation.gov.au/F2023L01317/asmade/details",
+};
+
 export const GUIDES = [
   {
     slug: "rear-marking-plates-vsb12",
@@ -233,14 +238,15 @@ export const GUIDES = [
   },
   {
     slug: "adr-84-side-guards-lateral-protection",
-    title: "ADR 84/00 Side Guards & Lateral Protection for Australian Trucks",
-    metaTitle: "ADR 84/00 Side Guards & Protection Guide",
+    title: "Side Guards & Lateral Protection for Australian Trucks (ADR 106/00)",
+    metaTitle: "Truck Side Guards & ADR 106/00 Lateral Protection",
     description: "How to spec aluminium lateral protection rails (3500mm vs 6500mm), 735mm adjustable brackets, 90-degree corner joints and safety end caps.",
     updated: "2026-12-01",
     category: "trailer-parts",
     sub: "Side Guards",
-    sources: [],
+    sources: [ADR106],
     body: [
+      { p: "Short answer: in Australia, truck side guards are covered by ADR 106/00 – Side Underrun Protection, a 2023 vehicle standard under the Road Vehicle Standards Act 2018. It requires lateral protection devices that form a practically continuous barrier along the sides of medium and heavy goods vehicles, so people on bikes or on foot can't fall under the wheels. ADR 84/00 is a different rule: it covers front underrun protection." },
       { p: "Lateral protection devices (commonly called truck or trailer side guards) fill the open space between steer, drive and trailer axles to help stop cyclists, motorcyclists and pedestrians from sliding underneath the chassis." },
       { h: "Complete kits vs individual repair parts" },
       { table: {
@@ -251,12 +257,12 @@ export const GUIDES = [
           ["Replacement profile tube", "6500mm x 100 x 30mm", "Cut-to-length chassis spans and accident repairs"],
           ["Adjustable side rail bracket", "735mm (250mm telescopic stroke)", "Clearing fuel tanks, air tanks and toolboxes"],
         ],
-      }, caption: "Basis: ADR 84/00 scope and Aurex Campbellfield component specifications. Confirm vehicle applicability with the bodybuilder." },
+      }, caption: "Basis: ADR 106/00 scope and Aurex Campbellfield component specifications. Confirm vehicle applicability with the bodybuilder." },
       { h: "Finishing corners and cut rail ends" },
       { p: "Never leave sheared aluminium tube ends exposed along a walkway or kerb edge. Fit moulded tube end caps on open ends of 100 x 30mm side guard extrusion, and use 90-degree cast corner connectors plus corner cover caps on cab-to-body or rear-overhang returns." },
       { h: "What to check with your bodybuilder" },
       { list: [
-        "Confirm whether ADR 84/00 or customer tender rules require lateral protection on your truck GVM and build date",
+        "Confirm whether ADR 106/00 or customer tender rules require side underrun protection on your vehicle category and build date",
         "Measure wheelbase gaps cleanly past fuel tanks, exhaust mufflers, batteries and landing legs",
         "Keep ground clearance and vertical rail spacing aligned with your bodybuilder drawing",
       ] },

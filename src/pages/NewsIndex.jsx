@@ -38,7 +38,7 @@ export default function NewsIndex() {
             Truck &amp; Trailer Parts Blogs &amp; Guides
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-steel">
-            Weekly workshop notes, fleet maintenance updates and plain-English buying guides from our Campbellfield VIC trade team: VSB 12 compliance, ADR 84/00 side guards, cargo tracks, trailer hardware and tail lifts.
+            Weekly workshop notes, fleet maintenance updates and plain-English buying guides from our Campbellfield VIC trade team: VSB 12 compliance, ADR 106/00 side guards, cargo tracks, trailer hardware and tail lifts.
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2" role="tablist" aria-label="Filter blogs and guides">

@@ -46,7 +46,7 @@ const DEFAULT_SPECS_TEMPLATES = [
   { key: "Material", value: "Commercial Marine-Grade Aluminium" },
   { key: "Dimensions", value: "600 × 150 mm" },
   { key: "Finish", value: "High Visibility Reflective Class 1" },
-  { key: "Standards", value: "ADR 84/00 & AS/NZS 1418.8 Fleet Check" },
+  { key: "Standards", value: "VSB 12 Class 1 Reflective" },
   { key: "Warranty", value: "12-Month Aurex Commercial Warranty" },
 ];
 

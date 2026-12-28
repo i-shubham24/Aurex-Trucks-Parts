@@ -22,9 +22,9 @@ export const CATEGORY_CONTENT = {
     h1: "Hydraulic Tail Lifts for Trucks",
     heading: "Choosing a tail lift",
     notes: [
+      "A truck tail lift is a hydraulic platform at the rear of the body that raises loads from the ground to the deck, turning a rigid truck into a hydraulic lift truck for pallet work without a forklift. It is also called a tailgate lift, a taillift, a liftgate or, in the UK, a lorry tail lift. Aurex supplies tailgate lifts Australia-wide from our Campbellfield VIC counter, quoted to suit each truck.",
       "Our hydraulic cantilever tail lifts come in three capacities: 1.5 tonne aluminium, 2 tonne aluminium and 3 tonne steel. All run on 24V and have 2450mm-wide platforms, with depths of 2200, 2400 or 2600mm depending on the model. A 12V 2.2kW hydraulic power unit is also listed for tail lift systems.",
       "As a rule of thumb from the counter: 1.5T aluminium suits vans and light rigids, 2T aluminium suits most rigid trucks and tray bodies, and 3T steel suits heavy rigids and heavy pallet work.",
-      "A truck tail lift is a hydraulic platform at the rear of the body that raises loads from the ground to the deck, turning a rigid truck into a hydraulic lift truck for pallet work without a forklift. It is also called a tailgate lift, a taillift, a liftgate or, in the UK, a lorry tail lift. Aurex supplies tailgate lifts Australia-wide from our Campbellfield VIC counter, quoted to suit each truck.",
       "Aluminium truck tail lifts weigh less than steel ones, which leaves more payload on light rigids and vans. Steel lifts suit the heaviest daily work, such as beverage, building supplies and pallet freight, where the platform takes knocks from pallet jacks and forklifts.",
       "Tail lifts are quoted rather than sold off the shelf, because each one is matched to the chassis, platform size, voltage and mounting brackets. Send your chassis model, rear overhang, bed height, body type and the heaviest load you lift, and we confirm the fit before quoting.",
     ],
@@ -38,7 +38,7 @@ export const CATEGORY_CONTENT = {
   "trailer-parts": {
     heading: "Truck body hardware and trailer parts",
     notes: [
-      "Truck body hardware for building and repairing truck and trailer bodies: door gear and cam locks, hinges, door retainers, paddle locks, door seals, cargo tracks and restraint fittings, curtainsider gear, tipper hardware, side guards, aluminium body profiles and corner caps, plus rear marking plates and heavy vehicle signs.",
+      "Truck body hardware is the set of fittings that holds a truck or trailer body together and keeps its doors, curtains and loads secure. Our range for building and repairing bodies covers door gear and cam locks, hinges, door retainers, paddle locks, door seals, cargo tracks and restraint fittings, curtainsider gear, tipper hardware, side guards, aluminium body profiles and corner caps, plus rear marking plates and heavy vehicle signs.",
       "Most of these truck and trailer components are stocked at our Melbourne trade counter in Campbellfield VIC, where workshops and body builders can collect, and the rest of Australia is served by road freight. Matching a replacement for an original (OEM) part is easiest with measurements of the old part and a photo, so send both if you're unsure.",
       "For refrigerated, food and wash-down bodies, the stainless steel truck components are listed together across the range: 304 stainless rear door and side door hinges, a stainless door retainer, a stainless grab handle, stainless T-handle, flush and recessed paddle locks, and 304 stainless Q-track. All are supplied from our Melbourne counter in Campbellfield.",
       "Body builders usually order by system rather than by single part: a rear door set (locking gear, hinges, seals and retainers), a curtainsider set (tensioners, post bases, gates and pockets) or a tipper set (tailgate hinges, lock bolts and grain locks). Ordering a set together means the parts are checked against each other before dispatch.",
@@ -52,7 +52,7 @@ export const CATEGORY_CONTENT = {
   accessories: {
     heading: "Body panels and fleet accessories",
     notes: [
-      "Composite panels for truck and van bodies (FRP honeycomb, FRP plywood and XPS insulated panels) alongside rubber buffers, chrome wheel nut covers and a steel tool box.",
+      "Truck body accessories are the panels and add-on fittings a body builder or fleet fits to a truck or van body. Ours are composite panels for truck and van bodies (FRP honeycomb, FRP plywood and XPS insulated panels), rubber buffers, chrome wheel nut covers and a steel tool box.",
       "Panels are quoted to order. Send the body dimensions and use (dry freight, heavy-duty doors or refrigerated) and the counter will recommend the panel and sizes.",
     ],
     faqs: [

@@ -590,12 +590,12 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-80": {
     "metaTitle": "Side Guard Protection System 3500mm Pair | Buy Now",
-    "metaDescription": "Complete 3500mm ADR 84/00 aluminium lateral side guard protection kit pair with brackets for rigid trucks. Pickup in Campbellfield VIC; delivery by quote.",
+    "metaDescription": "Complete 3500mm aluminium lateral side guard protection kit pair with brackets for rigid trucks. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Side Guard Lateral Protection System 3500mm (Pair), ATP-TP-80, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-81": {
     "metaTitle": "Side Guard Protection System 6500mm Pair | Buy Now",
-    "metaDescription": "6500mm ADR 84/00 aluminium lateral side guard protection system pair for semi-trailers and B-doubles. Pickup in Campbellfield VIC; delivery by quote.",
+    "metaDescription": "6500mm aluminium lateral side guard protection system pair for semi-trailers and B-doubles. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Side Guard Lateral Protection System 6500mm (Pair), ATP-TP-81, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-82": {
@@ -610,7 +610,7 @@ export const PRODUCT_SEO = {
   },
   "ATP-TP-84": {
     "metaTitle": "Aluminium Side Guard Rail End Cap 100x30 | Buy Now",
-    "metaDescription": "Die-cast aluminium end cover cap to suit 100x30mm ADR 84/00 truck and trailer side guard rail tubes. Pickup in Campbellfield VIC; delivery by quote.",
+    "metaDescription": "Die-cast aluminium end cover cap to suit 100x30mm truck and trailer side guard rail tubes. Pickup in Campbellfield VIC; delivery by quote.",
     "keywords": "Aluminium Side Guard Rail End Cover Cap (Suits 100x30mm Tube), ATP-TP-84, Side Guards, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-85": {
