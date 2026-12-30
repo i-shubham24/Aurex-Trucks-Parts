@@ -215,15 +215,17 @@ const TABS = [
   { id: "tail-lifts", label: "Tail Lifts" },
 ];
 
-/* Category grids fetch a compact initial pool for fast first-screen load while still mixing part types. */
-const HOME_POOL = 24;
+/* Category grids fetch popular hardware first, excluding signage tapes/marker plates so metal and
+   rubber trailer parts headline the homepage. */
+const HOME_POOL = 40;
+const isSignagePart = (p) => /signage|marker/i.test(p?.sub || "");
 
 /* One of each part type, then a second of each, and so on, so a grid reads as a wide range rather than ten
-   of one thing. Signage goes last: a row of red/yellow marker plates swamps everything around it. */
+   of one thing. Signage stays out unless a caller leaves it in, in which case it goes last. */
 function mixTypes(list) {
   const groups = new Map();
   for (const p of list) {
-    const key = /signage|marker/i.test(p.sub || "") ? "~signage" : p.sub || p.category;
+    const key = isSignagePart(p) ? "~signage" : p.sub || p.category;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(p);
   }
@@ -240,11 +242,14 @@ function Arrivals() {
 
   // Best sellers are the parts ticked "Best Seller" in the admin (the API's popular sort puts them first).
   const queryParams = tab === "best"
-    ? { sort: "popular", limit: 10 }
-    : { category: tab, limit: HOME_POOL };
+    ? { sort: "popular", limit: 20 }
+    : { category: tab, sort: "popular", limit: HOME_POOL };
 
   const { data, isLoading } = useProducts(queryParams);
-  const items = useMemo(() => mixTypes(data?.products || []).slice(0, 10), [data]);
+  const items = useMemo(() => {
+    const raw = (data?.products || []).filter((p) => !isSignagePart(p));
+    return mixTypes(raw).slice(0, 10);
+  }, [data]);
 
   return (
     <section id="bestsellers" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-10">
@@ -347,13 +352,13 @@ function LiftsBand() {
 }
 
 function TrailerBlock() {
-  // Same pool as the Trailer Parts tab above (one request), showing the next ten so the two don't repeat.
-  const { data, isLoading } = useProducts({ category: "trailer-parts", limit: HOME_POOL });
+  // Show popular metal & rubber hardware parts across trailer sub-categories (never signage tapes).
+  const { data, isLoading } = useProducts({ category: "trailer-parts", sort: "popular", limit: HOME_POOL });
   const { data: categories = [] } = useCategories();
   const trailerCat = categories.find((c) => c.slug === "trailer-parts");
   const parts = useMemo(() => {
-    const mixed = mixTypes(data?.products || []);
-    return mixed.length >= 20 ? mixed.slice(10, 20) : mixed.slice(0, 10);
+    const hardware = (data?.products || []).filter((p) => !isSignagePart(p));
+    return mixTypes(hardware).slice(0, 10);
   }, [data]);
   const totalCount = trailerCat?.count ?? trailerCat?.productCount ?? data?.pagination?.total ?? (parts.length > 0 ? parts.length : 114);
 

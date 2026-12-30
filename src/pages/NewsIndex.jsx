@@ -1,29 +1,18 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { NEWS } from "../data/content";
 import { GUIDES } from "../data/guides";
 import { blogImage } from "../data/images";
 import { useBlogs } from "../hooks/api/useBlogs";
 import SafeImage from "../components/SafeImage";
 import { GuideCard } from "./Guides";
-import { useSite } from "../store/site";
-import { useAuth } from "../store/auth";
-import { useNotification } from "../store/notification";
 import { makeMatcher } from "../utils/search";
 
 /* /blogs: unified hub showing weekly CMS blog posts alongside all existing buying & compliance guides. */
 export default function NewsIndex() {
   const [tab, setTab] = useState("all");
   const [query, setQuery] = useState("");
-  const [email, setEmail] = useState("");
-  const [subBusy, setSubBusy] = useState(false);
-  const [subDone, setSubDone] = useState(false);
-  const [subError, setSubError] = useState(false);
-
-  const { user } = useAuth();
-  const { addEnquiry } = useSite();
-  const { notify } = useNotification();
   const { data } = useBlogs({ limit: 100 });
   const apiAll = (data?.blogs || []).filter((b) => b.slug);
   const apiPosts = apiAll.filter((b) => b.type !== "GUIDE");
@@ -56,49 +45,6 @@ export default function NewsIndex() {
     { id: "guides", label: `Technical Guides (${guides.length})` },
     { id: "articles", label: `Weekly Blogs (${posts.length})` },
   ];
-
-  const handleSubscribe = async (e) => {
-    e.preventDefault();
-    if (subBusy) return;
-    const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail) return;
-    setSubBusy(true);
-    setSubError(false);
-    const payload = {
-      name: user?.name || "Weekly blog subscriber",
-      email: cleanEmail,
-      topic: "Weekly blog subscription",
-      message: "Please send weekly Aurex workshop notes, compliance guides and stock updates.",
-    };
-    try {
-      if (user) {
-        await addEnquiry(payload);
-      } else {
-        try {
-          await addEnquiry(payload);
-        } catch {
-          const raw = localStorage.getItem("aurex_newsletter_subscribers") || "[]";
-          const subs = JSON.parse(raw);
-          subs.push({ email: cleanEmail, source: "blogs", subscribedAt: new Date().toISOString() });
-          localStorage.setItem("aurex_newsletter_subscribers", JSON.stringify(subs));
-        }
-      }
-    } catch {
-      setSubBusy(false);
-      setSubError(true);
-      return;
-    }
-    setSubBusy(false);
-    setSubDone(true);
-    setEmail("");
-    notify.success({
-      kicker: "WEEKLY BLOGS SUBSCRIBED",
-      title: "Subscribed Successfully!",
-      message: "You'll receive our weekly workshop notes and compliance guides.",
-      icon: "mail",
-      sound: true,
-    });
-  };
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6">
@@ -244,56 +190,6 @@ export default function NewsIndex() {
           </ul>
         </section>
       )}
-
-      <section aria-labelledby="weekly-blogs-subscribe" className="mt-12 rounded-md border border-line bg-mist p-5 sm:p-7">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-              <Mail size={14} className="text-gold" /> Weekly Workshop Dispatch
-            </p>
-            <h2 id="weekly-blogs-subscribe" className="mt-1 text-xl font-extrabold tracking-tight text-ink">
-              Subscribe for Weekly Blogs &amp; Compliance Updates
-            </h2>
-            <p className="mt-1 text-sm text-steel">
-              Get new technical fitment guides, ADR / VSB 12 compliance notes and fresh Campbellfield VIC stock arrivals straight to your inbox.
-            </p>
-          </div>
-          <div className="w-full max-w-md shrink-0">
-            <form onSubmit={handleSubscribe} className="flex">
-              <input
-                type="email"
-                required
-                maxLength={120}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your work or personal email"
-                aria-label="Email address for weekly blog updates"
-                className="h-11 w-full rounded-l-md border border-line-dark bg-white px-3.5 text-sm text-ink outline-none placeholder:text-faint focus:border-navy"
-              />
-              <button
-                type="submit"
-                disabled={subBusy}
-                className="h-11 shrink-0 rounded-r-md bg-gold px-5 text-sm font-bold text-ink transition-colors hover:bg-navy hover:text-white disabled:opacity-60"
-              >
-                {subBusy ? "Sending…" : "Subscribe"}
-              </button>
-            </form>
-            {subError ? (
-              <p role="alert" className="mt-2 text-xs font-semibold text-red-600">
-                Could not subscribe right now. Please try again.
-              </p>
-            ) : subDone ? (
-              <p className="mt-2 text-xs font-semibold text-green-700">
-                Subscribed — you&apos;re on the list for weekly blogs and guides.
-              </p>
-            ) : (
-              <p className="mt-2 text-[11px] text-faint">
-                No spam — unsubscribe anytime. We never share your email.
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
     </main>
   );
 }
