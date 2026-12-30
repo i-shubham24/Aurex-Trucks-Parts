@@ -670,8 +670,8 @@ export default function ProductDetail() {
                 </div>
                 <p className="mt-1 text-[13px] text-steel">
                   {isTailLift
-                    ? "Custom sized to your truck chassis and body dimensions. Engineering review in 4 hours."
-                    : "Priced to your fleet requirements. Fast quote back within 4 business hours."}
+                    ? "Custom sized to your truck chassis and body dimensions from our Melbourne engineering desk."
+                    : "Priced to your fleet requirements by our Campbellfield VIC trade counter."}
                 </p>
                 <div className="mt-3 flex flex-col gap-2">
                   {isTailLift ? (
@@ -705,7 +705,7 @@ export default function ProductDetail() {
                     </a>
                   )}
                 </div>
-                <p className="mt-2.5 text-center font-mono text-[11px] text-faint">RESPONSE IN 4 BUSINESS HOURS</p>
+                <p className="mt-2.5 text-center font-mono text-[11px] text-faint">CAMPBELLFIELD VIC TRADE COUNTER</p>
               </>
             ) : (
               <><div className="flex flex-wrap items-baseline justify-between gap-2">

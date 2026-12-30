@@ -84,7 +84,7 @@ export default function Contact() {
     notify.success({
       kicker: "ENQUIRY SUBMITTED",
       title: "Contact Form Submitted Successfully!",
-      message: `Thanks ${firstName}! Our Campbellfield parts desk will review your details and respond within 4 business hours.`,
+      message: `Thanks ${firstName}! Our Campbellfield parts desk will review your details and reply shortly.`,
       icon: "mail",
       duration: 5000,
       sound: true,
@@ -149,7 +149,7 @@ export default function Contact() {
               Thank You! Your Enquiry Has Been Received.
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-steel max-w-lg mx-auto">
-              Our Campbellfield parts and engineering desk will review your details and get back to you within 4 business hours.
+              Our Campbellfield parts and engineering desk will review your details and get back to you shortly.
             </p>
             {sentDetails.ref && (
               <div className="mt-4 inline-flex items-center gap-2 font-mono text-xs font-bold text-steel">
@@ -239,7 +239,7 @@ export default function Contact() {
           <div className="mt-5 border-t border-gray-700 pt-4">
             <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">What happens next</p>
             <ol className="mt-3 space-y-3 text-sm text-gray-200">
-              {["We check stock and match the part to your vehicle.", "You get an exact price within 4 business hours.", "Order online, or collect from the Campbellfield counter."].map((step, k) => (
+              {["We check stock and match the part to your vehicle.", "You get an exact, VIN-matched price from our Melbourne counter.", "Order online, or collect from our Campbellfield VIC counter."].map((step, k) => (
                 <li key={step} className="flex gap-3">
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded-sm bg-gold text-[11px] font-extrabold text-ink">{k + 1}</span>
                   {step}

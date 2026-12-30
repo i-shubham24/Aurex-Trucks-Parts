@@ -114,9 +114,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/side-guards": {
     name: "Side Guards",
-    title: "Truck Chassis Guardrails & Side Guards",
-    description: "Aluminium truck chassis guardrails, side guards and chassis guard hardware in 3500mm and 6500mm pairs, 6.5m profile tube and brackets.",
-    intro: "Aluminium truck chassis guardrails and lateral protection side guard systems in 3500mm and 6500mm pairs, plus 6.5m profile tube, adjustable 735mm rail brackets, rail end caps, corner covers and 90° connectors for repairs and custom lengths.",
+    title: "Truck Chassis Guardrails & Side Guards Melbourne",
+    description: "Aluminium truck chassis guardrails, side guards and brackets in 3500mm and 6500mm pairs. Stocked in Campbellfield VIC for Melbourne & Australia delivery.",
+    intro: "Aluminium truck chassis guardrails and lateral protection side guard systems in 3500mm and 6500mm pairs, plus 6.5m profile tube, adjustable 735mm rail brackets, rail end caps, corner covers and 90° connectors — stocked in Campbellfield, Melbourne VIC.",
     notes: [
       "Side guards, also called lateral protection, fill the open space between the wheels to reduce the risk of pedestrians, cyclists and motorcyclists going under the vehicle.",
       "The 3500mm pair suits rigid trucks and short trailers, and the 6500mm pair suits semi-trailers and B-doubles. The rail caps suit 100 × 30mm tube.",
@@ -145,9 +145,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/door-seals": {
     name: "Door Seals",
-    title: "Truck & Trailer Door Seals & J-Seals",
-    description: "Truck and trailer door seal profiles in 20–85mm PVC, 25 × 30mm J-seal and 30 × 55mm rubber seals with corner tabs. In stock VIC.",
-    intro: "Commercial truck door seals and trailer door seal profiles in 20, 25, 30, 55 and 85mm PVC (4 to 5m lengths), a 25 × 30mm PVC J-seal profile, a 30 × 55mm rubber seal and matching corner tabs for pantech, van, trailer and refrigerated doors.",
+    title: "Truck & Trailer Door Seals Melbourne VIC",
+    description: "Truck and trailer door seal profiles in 20–85mm PVC, 25 × 30mm J-seal and 30 × 55mm rubber seals with corner tabs. Pickup Campbellfield VIC or AU freight.",
+    intro: "Commercial truck door seals and trailer door seal profiles in 20, 25, 30, 55 and 85mm PVC (4 to 5m lengths), a 25 × 30mm PVC J-seal profile, a 30 × 55mm rubber seal and matching corner tabs — in stock in Melbourne VIC for pickup or Australia-wide freight.",
     notes: [
       "Choose the profile by the gap it has to close. With the door shut, measure the gap between door and frame, then the depth of the face the seal mounts to. The wider 55 and 85mm profiles suit wide-gap trailer and pantech rear doors.",
       "Grey PVC and black rubber corner tabs finish the seal neatly at the door corners.",
@@ -160,9 +160,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/tracks": {
     name: "Tracks",
-    title: "Cargo Tracks: E, F, O and Q Track",
-    description: "Zinc-plated E-track (132mm, 3.0m), O-track (85mm, 3.0m), steel F-track and steel or 304 stainless Q-track (4.5m) for load restraint.",
-    intro: "Zinc-plated E-track (132mm, 3.0m), O-track (85mm, 3.0m), steel F-track (3050mm) and Q-track in steel or 304 stainless (4.5m) for load restraint in vans, pantechs, trailers and curtainsiders.",
+    title: "E-Track, F-Track, O-Track & Q-Track Melbourne",
+    description: "Zinc-plated E-track (3.0m), O-track (85mm, 3.0m), steel F-track and 304 stainless Q-track (4.5m) for cargo restraint. Melbourne VIC & Australia-wide.",
+    intro: "Zinc-plated E-track (132mm, 3.0m), O-track (85mm, 3.0m), steel F-track (3050mm) and Q-track in steel or 304 stainless (4.5m) for load restraint in vans, pantechs, trailers and curtainsiders — stocked in Campbellfield, Melbourne VIC.",
     notes: [
       "Track is fixed to walls, floors or curtain rails and accepts end fittings and straps at many points along its length, so the load can be restrained wherever it sits.",
       "Stainless Q-track suits wet and marine conditions. Finish exposed track ends with the safety end caps listed under Cargo Control.",
@@ -217,9 +217,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/corner-caps": {
     name: "Corner Caps",
-    title: "Truck Body Aluminium Corner Caps",
-    description: "Aluminium corner caps for square-cornered truck and trailer bodies: 3-way corner cap, and ALLT and PTB caps with matching outer covers.",
-    intro: "Aluminium corner caps for square-cornered truck and trailer bodies: a 3-way corner cap, and ALLT and PTB corner caps with matching outer covers.",
+    title: "Aluminium Truck Corner Caps Melbourne & AU",
+    description: "Aluminium corner caps for truck and trailer bodies: 3-way, ALLT and PTB caps with outer covers. Stocked in Campbellfield VIC for Melbourne & AU delivery.",
+    intro: "Aluminium corner caps for square-cornered truck and trailer bodies: a 3-way corner cap, and ALLT and PTB corner caps with matching outer covers — stocked at our Melbourne trade counter in Campbellfield VIC.",
     notes: [
       "Corner caps close and protect the joint where the roof, walls and front or rear frame meet. Match the cap style (3-way, ALLT or PTB) to the profile system on your body. The PTB cap suits the front top corner of van and pantech bodies.",
     ],
@@ -230,9 +230,9 @@ export const SUB_CONTENT = {
   },
   "trailer-parts/latches": {
     name: "Latches",
-    title: "Heavy-Duty Over-Centre Latches & Gate Locks",
-    description: "Heavy-duty over-centre latch fasteners, box toggle latches and 12mm-pin spring latches for truck toolboxes, gates, ramps and drop sides.",
-    intro: "Heavy-duty over-centre latch fasteners for truck toolboxes, containers and drop sides, alongside a 12mm-pin spring-loaded locking latch (160mm) for trailer gates, ramps, ute trays and tipper tailgates.",
+    title: "Heavy-Duty Over-Centre Latches & Ute Tray Locks",
+    description: "Heavy-duty & industrial over-centre toggle latches, lockable draw latches and 12mm spring latches for ute trays, toolboxes, containers and gates. AU & VIC.",
+    intro: "Heavy-duty, industrial and lockable over-centre latch fasteners (225 × 45mm) for ute trays, toolboxes, crates, containers and drop sides, alongside 12mm-pin spring-loaded locking latches for trailer gates, ramps and tipper tailgates.",
     notes: [
       "Spring latches lock a pin into a gate, ramp or door. Over-centre fasteners pull a gate or drop side up tight and hold it there under tension.",
       "Check three things before ordering a replacement latch: the pin diameter, how far the pin has to travel to engage the keeper, and whether the latch bolts or welds on. Measuring the old latch and its keeper together avoids a part that fits the gate but misses the striker.",

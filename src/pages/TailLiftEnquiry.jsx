@@ -264,9 +264,9 @@ Notes / VIN: ${form.vinOrNotes.trim() || "None provided"}
 
             <div className="flex flex-col items-start gap-2 rounded-md border border-line bg-mist p-4 text-left sm:items-end sm:text-right">
               <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-steel">
-                <Clock size={14} className="text-primary" /> Response Time
+                <Clock size={14} className="text-primary" /> Fitment Review
               </span>
-              <p className="text-lg font-extrabold text-navy">Within 4 Business Hours</p>
+              <p className="text-lg font-extrabold text-navy">Campbellfield VIC Desk</p>
             </div>
           </div>
         </div>

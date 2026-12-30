@@ -9,9 +9,9 @@ export const PRODUCT_SEO = {
     "keywords": "Rubber Buffer 250x80, ATP-ACC-01, Buffers, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-02": {
-    "metaTitle": "Steel Tool Box 1200x450x400mm Australia | Buy Now",
-    "metaDescription": "Buy a lockable 1200x450x400mm steel truck tool box for ute trays and trailer drawbars. Shop commercial truck accessories at Aurex Australia.",
-    "keywords": "Steel Tool Box 1200x450x400, ATP-ACC-02, Tool Boxes, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts campbellfield, buy truck parts online australia"
+    "metaTitle": "Steel Tool Box 1200x450x400mm Melbourne & AU",
+    "metaDescription": "Buy a lockable 1200x450x400mm steel truck tool box for ute trays and trailer drawbars. Pickup in Campbellfield VIC or freight across Melbourne & Australia.",
+    "keywords": "Steel Tool Box 1200x450x400, ATP-ACC-02, Tool Boxes, truck accessories australia, trailer accessories australia, Truck & Trailer Parts Australia, commercial truck parts, heavy vehicle spare parts, truck body parts, truck parts melbourne, truck parts victoria, truck parts campbellfield, buy truck parts online australia"
   },
   "ATP-ACC-03": {
     "metaTitle": "32mm Chrome Wheel Nut Covers 10 Pack | Buy Now",
@@ -564,9 +564,9 @@ export const PRODUCT_SEO = {
     "keywords": "Heavy Duty Tipper Hinge with Gudgeon (Without Hole), ATP-TP-74, Tipper Hardware, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
   },
   "ATP-TP-75": {
-    "metaTitle": "Industrial Over Centre Latch, Heavy Duty | Aurex",
-    "metaDescription": "Buy a 225x45mm forged zinc-plated adjustable over-centre toggle draw latch with padlock catch for ute trays and tipper gates. Shop Aurex Australia.",
-    "keywords": "Over Centre Latch Fastener - Heavy Duty, ATP-TP-75, Latches, Trailer Parts & Accessories Online Australia, Trailer Spare parts Australia, trailer parts online, buy online trailer parts in australia, trailer parts Melbourne, truck body parts, truck hardware, commercial truck parts, heavy vehicle spare parts, truck parts campbellfield"
+    "metaTitle": "Heavy-Duty Over Centre Latch 225mm | Lockable",
+    "metaDescription": "Buy an industrial 225x45mm forged zinc-plated over-centre toggle latch with padlock catch for ute trays, toolboxes, crates and containers. Campbellfield VIC & AU.",
+    "keywords": "Over Centre Latch Fastener - Heavy Duty, over center latch, industrial over centre latch, large over centre latches, lockable over centre latch, ute tray latches, box over centre latches, container over centre latch, ATP-TP-75, Latches, truck parts melbourne, truck parts victoria, truck parts campbellfield"
   },
   "ATP-TP-76": {
     "metaTitle": "Spring Loaded Slide Bolt Locking Latch | Buy Now",

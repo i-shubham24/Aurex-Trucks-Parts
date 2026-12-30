@@ -554,10 +554,10 @@ function Blog() {
 function Trust() {
   const { settings } = useSite();
   const items = [
-    [Truck, "Freight Australia Wide", "Live courier rates by weight, size and postcode at checkout."],
-    [ClipboardCheck, "Quotes in 4 Business Hours", "Send VIN or photos for an exact price."],
+    [Truck, "Melbourne & AU Freight", "Live courier rates by weight, size and postcode, plus free Campbellfield pickup."],
+    [ClipboardCheck, "VIN-Matched Quotes", "Send VIN or photos for an exact price from our Melbourne counter."],
     [BadgeCheck, "VIN Matched Catalogue", "Every line crossed to make, model and OEM."],
-    [Headset, "Talk to a Specialist", "Real advice from the counter, no scripts."],
+    [Headset, "Talk to a Specialist", "Real advice from the Campbellfield VIC counter, no scripts."],
   ];
   return (
     <section className="mx-auto max-w-7xl px-4 pt-10">

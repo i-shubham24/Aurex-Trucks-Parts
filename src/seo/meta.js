@@ -112,14 +112,14 @@ const ROUTE_KEYWORDS = [
 ];
 
 const META = [
-  [/^\/$/, ["Truck & Trailer Parts Australia | Buy Online at Aurex", "Buy truck and trailer parts online at Aurex Australia. Explore hydraulic tail lifts, trailer hardware and truck accessories. Browse our range today!"]],
-  [/^\/shop\/tail-lifts$/, ["Hydraulic Tail Lifts Australia | Shop Online at Aurex", "Hydraulic truck tail lifts (tailgate lifts) in 1.5T, 2T and 3T, aluminium and steel, quoted to suit your truck. Supplied Australia-wide from Campbellfield VIC."]],
-  [/^\/shop\/trailer-parts$/, ["Trailer Parts & Hardware Australia | Buy Online", "Shop truck and trailer parts including door locks, hinges, cargo tracks, seals and latches. Browse commercial hardware online at Aurex Australia."]],
-  [/^\/shop\/accessories$/, ["Truck Body Accessories Australia | Shop Now", "Shop truck body and fleet accessories, including toolboxes, rubber buffers, wheel nut covers and composite panels at Aurex Truck Parts Australia."]],
-  [/^\/shop(\/|$)/, ["Truck & Trailer Parts Online Australia | Buy Now", "Browse hydraulic tail lifts, trailer hardware and truck accessories in one place. Find commercial truck and trailer parts online at Aurex Australia."]],
-  [/^\/tail-lift-enquiry$/, [branded("Tail Lift Quote & Fitment Enquiry"), "Request a quote and fitment advice for a hydraulic tail lift. Send your chassis and body details and our Melbourne team replies within 4 business hours."]],
-  [/^\/about$/, ["About Aurex Truck Parts | Our Story & Expertise", "Get to know Aurex Truck Parts, an Australian supplier of truck and trailer components, hydraulic tail lifts and commercial vehicle accessories."]],
-  [/^\/contact$/, ["Contact Aurex | Truck & Trailer Parts Australia", "Contact Aurex Truck Parts Australia for truck parts, trailer components, hydraulic tail lifts and accessories. Get pricing and expert support today."]],
+  [/^\/$/, ["Truck & Trailer Parts Melbourne & Australia | Aurex", "Buy truck and trailer parts online in Melbourne VIC and Australia-wide at Aurex. Hydraulic tail lifts, trailer hardware and truck accessories from Campbellfield."]],
+  [/^\/shop\/tail-lifts$/, ["Hydraulic Tail Lifts Melbourne & Australia | Aurex", "Hydraulic truck tail lifts (tailgate lifts) in 1.5T, 2T and 3T aluminium and steel, quoted to suit your truck. Supplied across Melbourne, Victoria and Australia."]],
+  [/^\/shop\/trailer-parts$/, ["Trailer Parts & Truck Hardware Melbourne VIC | Aurex", "Shop truck and trailer parts in Melbourne VIC and Australia-wide: door locks, hinges, cargo tracks, seals, side guards and latches at Aurex Campbellfield."]],
+  [/^\/shop\/accessories$/, ["Truck Body Accessories Melbourne & Australia | Aurex", "Shop truck body and fleet accessories in Victoria and Australia-wide: steel toolboxes, rubber buffers, wheel nut covers and composite panels at Aurex."]],
+  [/^\/shop(\/|$)/, ["Truck & Trailer Parts Online Australia | Buy Now", "Browse hydraulic tail lifts, trailer hardware and truck accessories in one place. Pickup in Campbellfield VIC or fast freight across Melbourne and Australia."]],
+  [/^\/tail-lift-enquiry$/, [branded("Tail Lift Quote & Fitment Enquiry"), "Request a quote and fitment advice for a hydraulic tail lift. Send your chassis and body details for a tailored Melbourne & Australia-wide quote."]],
+  [/^\/about$/, ["About Aurex Truck Parts | Melbourne & Campbellfield VIC", "Get to know Aurex Truck Parts, a Melbourne & Victoria supplier of truck and trailer components, hydraulic tail lifts and commercial vehicle accessories."]],
+  [/^\/contact$/, ["Contact Aurex | Truck Parts Campbellfield & Melbourne VIC", "Contact Aurex Truck Parts in Campbellfield VIC for truck parts, trailer hardware, hydraulic tail lifts and accessories across Melbourne, Victoria and Australia."]],
   [/^\/checkout$/, [branded("Checkout"), "Secure checkout for Aurex Truck Parts orders, with road and express freight Australia-wide or click-and-collect from our Campbellfield VIC counter."]],
   [/^\/track$/, [branded("Track Your Order"), "Track your Aurex Truck Parts order by order number or consignment ID and see its freight status from dispatch in Campbellfield VIC to delivery."]],
   [/^\/orders$/, [branded("My Orders"), "Your Aurex Truck Parts order history, with dispatch updates and freight tracking for every order placed on your account, all in one place."]],
