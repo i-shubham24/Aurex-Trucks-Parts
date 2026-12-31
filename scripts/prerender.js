@@ -66,16 +66,22 @@ const visibleDate = (iso) => {
   return Number.isNaN(date.getTime()) ? iso : date.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" });
 };
 
-/* One retry after a short pause: a busy API (rate limit, cold start) shouldn't cost a page its snapshot. */
-async function getJson(url, retries = 1) {
+/* Retry with backoff: a busy or cold-redeploying API (rate limit, 503, cold start) shouldn't cost a page its snapshot. */
+async function getJson(url, retries = 3, attempt = 0) {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+    if (!res.ok) {
+      const retryAfter = Number(res.headers.get("retry-after"));
+      const err = new Error(`${url} answered ${res.status}`);
+      err.retryAfterMs = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 15000) : 0;
+      throw err;
+    }
     return await res.json();
   } catch (err) {
     if (retries <= 0) throw err;
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    return getJson(url, retries - 1);
+    const waitMs = err.retryAfterMs || Math.min(1500 * 2 ** attempt, 8000);
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+    return getJson(url, retries - 1, attempt + 1);
   }
 }
 
@@ -493,7 +499,7 @@ export async function prerender(outDir) {
         }
       }
     };
-    await Promise.all(Array.from({ length: 8 }, worker));
+    await Promise.all(Array.from({ length: 4 }, worker));
     if (failed) console.warn(`[prerender] ${failed} product page(s) skipped`);
     // A skipped product is served by the noindex fallback until the next build, so don't publish many of them.
     if (process.env.VERCEL && failed > Math.max(3, products.length * 0.05)) {
