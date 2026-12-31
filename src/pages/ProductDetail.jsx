@@ -267,7 +267,15 @@ function getRelevantGuide(p, isTailLift) {
       snippet: "Check HT-01/HT-02 handing, sliding post bases and 4-inch gate pockets."
     };
   }
-  if (p.sub === 'Tool Boxes' || p.sub === 'Wheel Accessories' || p.sub === 'Buffers' || p.sub === 'Latches' || p.sub === 'Fasteners') {
+  if (p.sub === 'Latches' || p.sub === 'Fasteners') {
+    return {
+      title: "Over-Centre Latches & Ute Tray Fasteners Guide",
+      url: "/guides/over-centre-latches-ute-tray-guide",
+      badge: "Latch Fitment Guide",
+      snippet: "Compare heavy-duty over-centre latches, spring bolts and anti-luce clips."
+    };
+  }
+  if (p.sub === 'Tool Boxes' || p.sub === 'Wheel Accessories' || p.sub === 'Buffers') {
     return {
       title: "Truck Tool Boxes, Latches & Wheel Nut Care",
       url: "/guides/truck-toolboxes-latches-wheel-nut-accessories",

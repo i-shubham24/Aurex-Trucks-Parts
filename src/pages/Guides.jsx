@@ -128,7 +128,7 @@ export default function Guide() {
   }
 
   const cmsGuides = (allBlogsData?.blogs || []).filter((b) => b.type === "GUIDE" && b.slug);
-  const guidePool = cmsGuides.length > 0 ? cmsGuides : GUIDES;
+  const guidePool = [...cmsGuides, ...GUIDES.filter((g) => !cmsGuides.some((b) => b.slug === g.slug))];
   const others = guidePool.filter((g) => g.slug !== guide.slug);
   // The weekly counter notes, so each one is linked from the guides as well as the blog index.
   const cmsPosts = (allBlogsData?.blogs || []).filter((b) => b.type !== "GUIDE" && b.slug);

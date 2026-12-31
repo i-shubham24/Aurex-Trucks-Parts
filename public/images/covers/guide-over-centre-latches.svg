@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Heavy-duty over-centre toggle draw latch, 12mm spring latch and M12 bolt-on anti-luce fastener">
+<defs>
+  <pattern id="g1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1"/></pattern>
+  <pattern id="g2" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.5"/></pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb800"/></marker>
+</defs><style>
+  .ln{fill:none;stroke:#e3eaf5;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+  .lbl{font:700 22px Consolas, 'Courier New', monospace;fill:#e3eaf5;letter-spacing:2px}
+  .sm{font:400 18px Consolas, 'Courier New', monospace;fill:#9fb3cf;letter-spacing:1.5px}
+  .tag{font:700 26px Consolas, 'Courier New', monospace;fill:#ffb800;letter-spacing:6px}
+</style>
+<rect width="1600" height="900" fill="#0d2240"/><rect width="1600" height="900" fill="url(#g1)"/><rect width="1600" height="900" fill="url(#g2)"/>
+<text x="80" y="118" class="tag">AUREX BUYING GUIDE</text>
+<text x="1520" y="118" class="sm" text-anchor="end">LATCHES &amp; UTE TRAY HARDWARE</text>
+
+  <!-- Left: Heavy-Duty Over-Centre Toggle Draw Latch (ATP-TP-75) -->
+  <rect x="135" y="345" width="210" height="170" rx="10" fill="#15335e" stroke="#e3eaf5" stroke-width="4"/>
+  <circle cx="172" cy="382" r="10" fill="#0d2240" stroke="#9fb3cf" stroke-width="3"/><circle cx="172" cy="478" r="10" fill="#0d2240" stroke="#9fb3cf" stroke-width="3"/>
+  <rect x="275" y="375" width="280" height="110" rx="18" fill="#1c4377" stroke="#e3eaf5" stroke-width="4"/>
+  <circle cx="318" cy="430" r="15" fill="#0d2240" stroke="#ffb800" stroke-width="3.5"/>
+  <!-- Draw hook + adjustable link -->
+  <rect x="555" y="408" width="135" height="44" rx="10" fill="#15335e" stroke="#e3eaf5" stroke-width="4"/>
+  <path d="M690 430h58v-42c0-18 14-30 32-30h44v34h-32v80h-102" fill="none" stroke="#e3eaf5" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Keeper & Padlock Catch Eye -->
+  <rect x="810" y="345" width="84" height="170" rx="8" fill="#1c4377" stroke="#e3eaf5" stroke-width="4"/>
+  <circle cx="852" cy="382" r="9" fill="#0d2240" stroke="#9fb3cf" stroke-width="2.5"/><circle cx="852" cy="478" r="9" fill="#0d2240" stroke="#9fb3cf" stroke-width="2.5"/>
+  <circle cx="498" cy="430" r="14" fill="#0d2240" stroke="#ffb800" stroke-width="3.5"/>
+  <!-- Dimension arrow 225mm -->
+  <line x1="135" y1="565" x2="894" y2="565" stroke="#ffb800" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="515" y="608" class="lbl" text-anchor="middle">OVER-CENTRE LATCH · 225×45MM</text>
+  <!-- Callouts -->
+  <circle cx="498" cy="416" r="6" fill="#ffb800"/><polyline points="498,416 560,255 584,255" fill="none" stroke="#ffb800" stroke-width="2.5"/>
+  <text x="596" y="262" class="lbl">PADLOCK CATCH EYE</text>
+  <circle cx="622" cy="408" r="6" fill="#ffb800"/><polyline points="622,408 690,315 712,315" fill="none" stroke="#ffb800" stroke-width="2.5"/>
+  <text x="724" y="322" class="lbl">ADJUSTABLE LINK</text>
+
+  <!-- Right Top: Spring Barrel Latch (12mm pin) -->
+  <rect x="1040" y="255" width="380" height="190" rx="12" fill="#15335e" stroke="#9fb3cf" stroke-width="2.5"/>
+  <rect x="1100" y="322" width="190" height="56" rx="8" fill="#1c4377" stroke="#e3eaf5" stroke-width="3.5"/>
+  <line x1="1290" y1="350" x2="1380" y2="350" stroke="#ffb800" stroke-width="10" stroke-linecap="round"/>
+  <line x1="1185" y1="322" x2="1185" y2="282" stroke="#e3eaf5" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="1185" cy="278" r="10" fill="#ffb800"/>
+  <text x="1230" y="422" class="sm" text-anchor="middle">12MM SPRING LATCH</text>
+
+  <!-- Right Bottom: Bolt-On Anti-Luce Fastener (M12) -->
+  <rect x="1040" y="485" width="380" height="190" rx="12" fill="#15335e" stroke="#9fb3cf" stroke-width="2.5"/>
+  <rect x="1105" y="556" width="130" height="32" rx="4" fill="#1c4377" stroke="#e3eaf5" stroke-width="3.5"/>
+  <rect x="1235" y="544" width="28" height="56" rx="4" fill="#ffb800"/>
+  <rect x="1263" y="552" width="60" height="40" rx="8" fill="#1c4377" stroke="#e3eaf5" stroke-width="3.5"/>
+  <rect x="1323" y="542" width="22" height="60" rx="6" fill="#e3eaf5"/>
+  <text x="1230" y="652" class="sm" text-anchor="middle">M12 ANTI-LUCE CLIP</text>
+
+<text x="80" y="815" class="sm">AUREX TRUCK PARTS · CAMPBELLFIELD VIC</text>
+</svg>

@@ -2,6 +2,7 @@
 export const EXPANDED_GUIDE_SLUGS = new Set([
   "cargo-track-e-track-f-track-q-track-guide",
   "curtainsider-tautliner-gates-tensioners-guide",
+  "over-centre-latches-ute-tray-guide",
   "tipper-tailgate-hinges-grain-locks-guide",
   "truck-toolboxes-latches-wheel-nut-accessories",
 ]);
@@ -87,6 +88,15 @@ export const GUIDES = [
     category: "accessories",
     sub: "Tool Boxes",
   },
+  {
+    slug: "over-centre-latches-ute-tray-guide",
+    title: "Over-Centre Latches Guide: Heavy-Duty, Industrial & Ute Tray Fasteners",
+    metaTitle: "Over-Centre Latches Guide: Heavy-Duty & Ute Trays",
+    description: "How heavy-duty, industrial and lockable over-centre toggle latches work vs spring bolts and anti-luce clips for ute trays, toolboxes, crates and containers.",
+    updated: "2026-12-31",
+    category: "trailer-parts",
+    sub: "Latches",
+  },
 ];
 
 export const GUIDE_TABLE_CAPTIONS = {
@@ -94,6 +104,7 @@ export const GUIDE_TABLE_CAPTIONS = {
   "cargo-track-e-track-f-track-q-track-guide": "Basis: Aurex Campbellfield track and fitting specifications. Confirm track compatibility against the vehicle's load restraint plan.",
   "choosing-a-tail-lift": "Basis: Aurex Campbellfield tail lift range and published capacity, platform and voltage specifications. Confirm model-specific details before ordering.",
   "frp-honeycomb-vs-plywood-vs-xps-panels": "Basis: Aurex Campbellfield panel dimensions and core descriptions.",
+  "over-centre-latches-ute-tray-guide": "Basis: Aurex Campbellfield latch and fastener specifications. Always check keeper engagement and mounting clearance on the vehicle.",
   "rear-marking-plates-vsb12": "Basis: NHVR Vehicle Standards Bulletin 12 (VSB 12), Version 2.3, November 2025.",
 };
 

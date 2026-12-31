@@ -457,6 +457,54 @@ export const GUIDES = [
       ] },
     ],
   },
+  {
+    slug: "over-centre-latches-ute-tray-guide",
+    title: "Over-Centre Latches Guide: Heavy-Duty, Industrial & Ute Tray Fasteners",
+    metaTitle: "Over-Centre Latches Guide: Heavy-Duty & Ute Trays",
+    description: "How heavy-duty, industrial and lockable over-centre toggle latches work vs spring bolts and anti-luce clips for ute trays, toolboxes, crates and containers.",
+    updated: "2026-12-31",
+    category: "trailer-parts",
+    sub: "Latches",
+    sources: [],
+    body: [
+      { p: "Short answer: an over-centre latch (also spelled over center latch or toggle draw latch) pulls two mating faces tight under mechanical tension and locks past dead-centre so vibration on rough roads cannot shake a ute tray drop side, toolbox lid, shipping crate or container door open. Use an over-centre latch where clamping force stops rattle, a 12mm spring latch where a gate pin simply drops into a keeper, and an M12 bolt-on anti-luce clip on dropside posts." },
+      { h: "Where heavy-duty over-centre latches are used" },
+      { list: [
+        "Ute trays & truck dropsides: clamps sideboards and tailgates firmly against rubber seals to stop metal-on-metal rattle on unsealed tracks.",
+        "Underbody toolboxes, service bodies & site boxes: holds heavy steel or aluminium lids shut with a padlock eye for added security.",
+        "Industrial crates, machinery covers & containers: provides high-tension mechanical draw across large panels, access hatches and transport cases.",
+      ] },
+      { h: "Over-centre latch vs spring latch vs anti-luce fastener" },
+      { table: {
+        head: ["Fastener type", "Listed spec", "Locking action", "Best suited for"],
+        rows: [
+          ["Heavy-Duty Over-Centre Latch (ATP-TP-75)", "225 × 45mm forged zinc-plated steel, adjustable hook with padlock catch", "Toggle draw clamping past dead-centre", "Ute trays, toolboxes, crates, containers & vibrating drop sides"],
+          ["Spring Barrel Latch (ATP-TP-78)", "160mm length, 12mm zinc-plated steel pin with grip handle", "Spring-loaded shoot pin with hold-open notch", "Trailer gates, loading ramps, livestock cages & tailgates"],
+          ["Bolt-On Anti-Luce Fastener (ATP-TP-77)", "12mm pin, M12 shank with hex adjustment collar", "Threaded drop-in tongue pulled tight against collar", "Dropside gates & coaming posts where bolt-on fitment is preferred"],
+        ],
+      }, caption: "Basis: Aurex Campbellfield latch and fastener specifications. Check keeper spacing and clearance before ordering." },
+      { h: "How an adjustable lockable over-centre latch stops rattle" },
+      { p: "Aurex stocks the 225 × 45mm forged zinc-plated over-centre latch fastener (ATP-TP-75) with an adjustable threaded draw link and an integrated padlock eye. As the handle folds flat past its pivot centre line, the hook pulls the keeper inward so seals compress evenly. Because road vibration can loosen non-locking catches, passing a padlock or split pin through the catch eye keeps the handle from being bumped open in transit or off-road." },
+      { h: "Measuring and fitting an over-centre draw latch" },
+      { list: [
+        "Check overall footprint (225 × 45mm) and confirm the panel has flat mounting room clear of corner gussets, hinge straps and reflectors.",
+        "Position the catch plate so the adjustable hook engages with roughly half its thread travel left—that leaves adjustment room as door seals bed in over time.",
+        "Bolt or weld the base squarely to a structural rail rather than thin unsupported sheet metal, and deburr any drilled holes before painting or sealing.",
+        "On ute trays and tipper gates, fit matching latches at both ends so the tailgate pulls square without twisting.",
+      ] },
+      { h: "Melbourne counter pickup & Australia-wide freight" },
+      { p: "Over-centre latches, spring bolts and anti-luce fasteners are stocked at our Campbellfield VIC trade counter (77 Capital Link Drive, Melbourne Northern Corridor) for free Click & Collect, with tracked courier delivery across Melbourne, Geelong, Regional Victoria and Australia-wide. Send a photo and measurements of an existing latch to the counter if you need help matching hole centres or keeper height." },
+      { h: "Shop over-centre latches & trailer hardware" },
+      { links: [
+        { label: "Heavy-Duty Over Centre Latch (225×45mm)", to: "/product/over-centre-latch-fastener-heavy-duty" },
+        { label: "All Truck & Trailer Latches", to: "/shop/trailer-parts/latches" },
+        { label: "12mm Pin Spring Latch (160mm)", to: "/product/spring-latch-12mm-pin-160mm-length" },
+        { label: "12mm Bolt-On Anti-Luce Fastener", to: "/product/anti-luce-clip-12mm-bolt-on" },
+        { label: "1200×450×400mm Steel Tool Box", to: "/product/steel-tool-box-1200x450x400" },
+        { label: "Truck Tool Boxes & Hardware Guide", to: "/guides/truck-toolboxes-latches-wheel-nut-accessories" },
+      ] },
+    ],
+  },
 ];
 
 export const guideContentFor = (slug) => GUIDES.find((g) => g.slug === slug) || null;

@@ -202,12 +202,13 @@ function guideBody(g, posts = []) {
     if (b.links) return linkList(b.links.map((l) => [l.label, l.to]));
     return "";
   };
+  const sources = Array.isArray(g.sources) ? g.sources : Array.isArray(localGuide?.sources) ? localGuide.sources : [];
   return crumbs([["Home", "/"], ["Blogs", "/blogs"], [g.title]])
     + `<article><h1>${esc(g.title)}</h1><p>Updated ${esc(g.updated)} · Aurex trade counter, Campbellfield VIC</p>`
     + (GUIDE_COVER[g.slug] ? `<img src="${esc(GUIDE_COVER[g.slug].src)}" alt="${esc(GUIDE_COVER[g.slug].alt)}" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async" />` : "")
     + g.body.map(block).join("")
-    + (g.sources.length ? `<h2>Source</h2>${linkList(g.sources.map((s) => [s.label, s.url]))}` : "")
-    + editorialReferenceList(g.slug, g.sources.map((source) => source.url))
+    + (sources.length ? `<h2>Source</h2>${linkList(sources.map((s) => [s.label, s.url]))}` : "")
+    + editorialReferenceList(g.slug, sources.map((source) => source.url))
     + "</article>"
     + postLinks(posts);
 }
@@ -353,18 +354,19 @@ export async function prerender(outDir) {
   const apiBlogs = apiAll.filter((b) => b.type !== "GUIDE");
   const apiGuides = apiAll.filter((b) => b.type === "GUIDE");
   const posts = [...apiBlogs, ...NEWS.filter((n) => !apiBlogs.some((b) => b.slug === n.slug))];
-  const guides = apiGuides.length > 0
-    ? apiGuides.map((g) => {
-        const fallback = guideFor(g.slug);
-        return {
-          ...fallback,
-          ...g,
-          description: g.excerpt || g.summary || fallback?.description || "",
-          updated: g.updatedAt ? String(g.updatedAt).slice(0, 10) : g.publishedAt ? String(g.publishedAt).slice(0, 10) : fallback?.updated || "",
-          sources: Array.isArray(g.sources) && g.sources.length > 0 ? g.sources : fallback?.sources || [],
-        };
-      })
-    : GUIDES;
+  const guides = [
+    ...apiGuides.map((g) => {
+      const fallback = guideFor(g.slug);
+      return {
+        ...fallback,
+        ...g,
+        description: g.excerpt || g.summary || fallback?.description || "",
+        updated: g.updatedAt ? String(g.updatedAt).slice(0, 10) : g.publishedAt ? String(g.publishedAt).slice(0, 10) : fallback?.updated || "",
+        sources: Array.isArray(g.sources) && g.sources.length > 0 ? g.sources : fallback?.sources || [],
+      };
+    }),
+    ...GUIDES.filter((fg) => !apiGuides.some((ag) => ag.slug === fg.slug)),
+  ];
 
   const settings = settingsRes.status === "fulfilled" ? settingsRes.value?.data?.settings || settingsRes.value?.settings || {} : {};
   const policySections = buildPolicies({ company: COMPANY, settings });

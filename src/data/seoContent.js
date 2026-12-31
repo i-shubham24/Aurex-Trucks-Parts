@@ -47,7 +47,7 @@ export const CATEGORY_CONTENT = {
       { q: "Do you offer trade pricing?", a: "Yes. ABN workshops and fleet accounts save up to 5 to 10% with priority quotes and 30 day terms. Volume breaks apply over 5 units." },
       { q: "Can I collect from Campbellfield?", a: "Yes. Click and Collect from our Campbellfield trade counter is free, Monday to Friday during business hours." },
     ],
-    guides: ["truck-trailer-door-hardware", "rear-marking-plates-vsb12", "adr-84-side-guards-lateral-protection", "cargo-track-e-track-f-track-q-track-guide"],
+    guides: ["truck-trailer-door-hardware", "rear-marking-plates-vsb12", "adr-84-side-guards-lateral-protection", "cargo-track-e-track-f-track-q-track-guide", "over-centre-latches-ute-tray-guide"],
   },
   accessories: {
     heading: "Body panels and fleet accessories",
@@ -242,7 +242,7 @@ export const SUB_CONTENT = {
       { q: "Can I weld a spring latch onto a steel gate?", a: "Yes, on steel gates and drop sides. Remove the spring and any plastic parts first if the latch has them, keep the weld away from the pin bore, and paint the weld afterwards to stop rust. For aluminium bodies use a bolt-on latch." },
       { q: "Why does my tailgate still rattle with the latch closed?", a: "A spring latch locks a gate but does not pull it tight. If the gate rattles on rough roads, add an over-centre fastener or an anti-luce fastener so the gate is clamped against its stop." },
     ],
-    guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
+    guides: ["over-centre-latches-ute-tray-guide", "truck-toolboxes-latches-wheel-nut-accessories"],
   },
   "trailer-parts/locks": {
     name: "Locks",
@@ -481,7 +481,7 @@ export const SUB_CONTENT = {
       { q: "How is the fastener adjusted?", a: "Use the adjustment nut on the M12 shank to set how tightly the fastener pulls the gate closed, then lock it in place." },
       { q: "Is it suitable for ute trays?", a: "Yes. It suits ute tray dropsides, trailer gates and ramps." },
     ],
-    guides: ["truck-toolboxes-latches-wheel-nut-accessories"],
+    guides: ["over-centre-latches-ute-tray-guide", "truck-toolboxes-latches-wheel-nut-accessories"],
   },
   "trailer-parts/bolts": {
     name: "Bolts",

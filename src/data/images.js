@@ -68,6 +68,7 @@ export const GUIDE_COVER = {
   "cargo-track-e-track-f-track-q-track-guide": { src: "/images/covers/news-tracks-fittings.svg", alt: "Cargo load restraint track profiles, shoring fittings and recessed lashing rings" },
   "tipper-tailgate-hinges-grain-locks-guide": { src: "/images/covers/news-hinges-latches.svg", alt: "Heavy tipper gudgeon hinges, grain lock bolts and commercial tailgate hardware" },
   "curtainsider-tautliner-gates-tensioners-guide": { src: "/images/web/hero-trailer-parts-yellow.webp", alt: "Curtainsider trailer and tautliner truck body hardware including tensioners and side gates" },
+  "over-centre-latches-ute-tray-guide": { src: "/images/covers/guide-over-centre-latches.svg", alt: "Heavy-duty over-centre toggle latch fastener, spring bolts and ute tray gate hardware" },
   "truck-toolboxes-latches-wheel-nut-accessories": { src: "/images/covers/news-toolbox-hardware.svg", alt: "Lockable truck steel tool box, flush paddle locks, latches and buffers" },
 };
 

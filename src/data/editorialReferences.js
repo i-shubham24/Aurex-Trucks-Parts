@@ -96,6 +96,12 @@ export const EDITORIAL_REFERENCES = {
     LOAD_RESTRAINT,
     AUSTRALIAN_DESIGN_RULES,
   ],
+  "over-centre-latches-ute-tray-guide": [
+    { label: "Heavy-duty over-centre latch specifications", href: "/product/over-centre-latch-fastener-heavy-duty" },
+    { label: "All trailer & ute tray latches", href: "/shop/trailer-parts/latches" },
+    { label: "Truck tool boxes and latches guide", href: "/guides/truck-toolboxes-latches-wheel-nut-accessories" },
+    SAFE_WORK_MANUAL_TASKS,
+  ],
   "truck-toolboxes-latches-wheel-nut-accessories": [
     { label: "Steel truck toolbox specifications", href: "/product/steel-tool-box-1200x450x400" },
     { label: "Truck accessories and hardware", href: "/shop/accessories" },
