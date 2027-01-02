@@ -114,12 +114,12 @@ const ROUTE_KEYWORDS = [
 const META = [
   [/^\/$/, ["Truck & Trailer Parts Melbourne & Australia | Aurex", "Buy truck and trailer parts online in Melbourne VIC and Australia-wide at Aurex. Hydraulic tail lifts, trailer hardware and truck accessories from Campbellfield."]],
   [/^\/shop\/tail-lifts$/, ["Hydraulic Tail Lifts Melbourne & Australia | Aurex", "Hydraulic truck tail lifts (tailgate lifts) in 1.5T, 2T and 3T aluminium and steel, quoted to suit your truck. Supplied across Melbourne, Victoria and Australia."]],
-  [/^\/shop\/trailer-parts$/, ["Trailer Parts & Truck Hardware Melbourne VIC | Aurex", "Shop truck and trailer parts in Melbourne VIC and Australia-wide: door locks, hinges, cargo tracks, seals, side guards and latches at Aurex Campbellfield."]],
+  [/^\/shop\/trailer-parts$/, ["Trailer Parts & Truck Hardware Melbourne VIC | Aurex", "Shop OEM-spec truck and trailer body hardware and components in Melbourne VIC: door locks, hinges, cargo tracks, seals, side guards and latches at Aurex."]],
   [/^\/shop\/accessories$/, ["Truck Body Accessories Melbourne & Australia | Aurex", "Shop truck body and fleet accessories in Victoria and Australia-wide: steel toolboxes, rubber buffers, wheel nut covers and composite panels at Aurex."]],
   [/^\/shop(\/|$)/, ["Truck & Trailer Parts Online Australia | Buy Now", "Browse hydraulic tail lifts, trailer hardware and truck accessories in one place. Pickup in Campbellfield VIC or fast freight across Melbourne and Australia."]],
   [/^\/tail-lift-enquiry$/, [branded("Tail Lift Quote & Fitment Enquiry"), "Request a quote and fitment advice for a hydraulic tail lift. Send your chassis and body details for a tailored Melbourne & Australia-wide quote."]],
-  [/^\/about$/, ["About Aurex Truck Parts | Melbourne & Campbellfield VIC", "Get to know Aurex Truck Parts, a Melbourne & Victoria supplier of truck and trailer components, hydraulic tail lifts and commercial vehicle accessories."]],
-  [/^\/contact$/, ["Contact Aurex | Truck Parts Campbellfield & Melbourne VIC", "Contact Aurex Truck Parts in Campbellfield VIC for truck parts, trailer hardware, hydraulic tail lifts and accessories across Melbourne, Victoria and Australia."]],
+  [/^\/about$/, ["About Aurex Truck Parts | Melbourne & Campbellfield VIC", "Get to know Aurex Truck Parts, a Melbourne & Victoria supplier of OEM-spec truck and trailer components, hydraulic tail lifts and body hardware."]],
+  [/^\/contact$/, ["Contact Aurex | Truck Parts Campbellfield & Melbourne VIC", "Contact Aurex Truck Parts in Campbellfield VIC for OEM-spec truck parts, trailer body hardware, hydraulic tail lifts and accessories across Melbourne and Victoria."]],
   [/^\/checkout$/, [branded("Checkout"), "Secure checkout for Aurex Truck Parts orders, with road and express freight Australia-wide or click-and-collect from our Campbellfield VIC counter."]],
   [/^\/track$/, [branded("Track Your Order"), "Track your Aurex Truck Parts order by order number or consignment ID and see its freight status from dispatch in Campbellfield VIC to delivery."]],
   [/^\/orders$/, [branded("My Orders"), "Your Aurex Truck Parts order history, with dispatch updates and freight tracking for every order placed on your account, all in one place."]],
@@ -323,11 +323,11 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
         "brand": { "@type": "Brand", "name": COMPANY.name },
       };
 
-      // Every product gets an Offer (where to buy it, stock, returns, freight). Price-on-application parts have
-      // no public price, so their Offer carries none: publishing zero or a made-up price would be wrong.
+      // Attach Offer only to priced products; Google Merchant Listings rejects Offer objects without a numeric price,
+      // and incomplete OfferShippingDetails without shippingRate/deliveryTime causes Merchant Listing warnings.
       const price = Number(p.price);
       const hasPrice = p.price != null && Number.isFinite(price) && price > 0;
-      {
+      if (hasPrice) {
         const isOutOfStock = /out of stock/i.test(p.stockStatus || "");
         const isPreOrder = /built to order|order/i.test(p.stockStatus || "");
         const availability = isOutOfStock
@@ -340,7 +340,7 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "@type": "Offer",
           "url": `${SITE}${canonicalPath}`,
           "priceCurrency": "AUD",
-          ...(hasPrice ? { "price": price } : {}),
+          "price": price,
           "itemCondition": "https://schema.org/NewCondition",
           "availability": availability,
           "seller": { "@id": ORGANIZATION_ID },
@@ -352,13 +352,6 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
             "returnMethod": ["https://schema.org/ReturnByMail", "https://schema.org/ReturnInStore"],
             "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
             "merchantReturnLink": `${SITE}/returns`
-          },
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "AU" },
-            "description": p.pickupOnly
-              ? "Free Click & Collect pickup from Campbellfield VIC; custom freight delivery quoted on request."
-              : "Road and express freight are quoted live at checkout by postcode; free Click & Collect is available from Campbellfield VIC."
           }
         };
       }

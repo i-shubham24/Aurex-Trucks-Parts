@@ -11,8 +11,8 @@ export const GUIDES = [
   {
     slug: "rear-marking-plates-vsb12",
     title: "VSB 12 Rear Marking Plates: Which Ones Your Truck or Trailer Needs",
-    metaTitle: "VSB 12 Rear Marking Plates: Truck & Trailer Guide",
-    description: "VSB 12 rules for Australian trucks and trailers: Categories 33, 34A/B, 41, 81 and 615 plates, mounting rules and 7.5m turning signs.",
+    metaTitle: "VSB 12 Rear Marking Plates AU | Sizes & Rules",
+    description: "Check VSB 12 rules for Australian trucks (>12t) and trailers (>10t): Cat 33, 34A/B, 41, 81 & 615 plates, mounting heights and 7.5m turning signs. In stock VIC.",
     updated: "2026-10-28",
     category: "trailer-parts",
     sub: "safety-signage-marker-plates",
@@ -63,9 +63,9 @@ export const GUIDES = [
   },
   {
     slug: "tipper-tailgate-hinges-grain-locks-guide",
-    title: "Tipper Body Hardware: Grain Locks, Gudgeon Hinges & Access Ladders",
-    metaTitle: "Tipper Hardware: Grain Locks & Hinges",
-    description: "How to pick 25mm tipper gudgeon hinges, steel vs aluminium grain tailgate locks, 400mm alloy grain doors and slide-out underbody step ladders.",
+    title: "Tipper Body Hardware: Grain Locks, Gudgeon Hinges & Tailgate Fitment",
+    metaTitle: "Tipper Tailgate Hinges, Grain Locks & 2/3-Way Fitment",
+    description: "Pick 25mm tipper gudgeon hinges, side-swing & 2-way/3-way tailgate hardware, steel vs alloy grain locks, 400mm grain chutes and step ladders. Campbellfield VIC.",
     updated: "2026-12-01",
     category: "trailer-parts",
     sub: "Tipper Hardware",
