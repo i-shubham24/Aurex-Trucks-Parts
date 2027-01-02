@@ -393,6 +393,14 @@ export async function prerender(outDir) {
     if (pathname === "/contact") {
       extra = `<h2>${esc(CONTACT_LOCAL.heading)}</h2>` + CONTACT_LOCAL.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
     }
+    if (pathname === "/tail-lift-enquiry") {
+      extra = `<h2>Tail Lift Capacities &amp; Fitment Checklist</h2>`
+        + `<p>Aurex supplies 24V hydraulic cantilever tail lifts across Melbourne, Victoria and Australia-wide in 1.5T aluminium, 2T aluminium and 3T steel configurations (2450mm platform width, 2200mm to 2600mm platform depths), plus 12V 2.2kW hydraulic power units.</p>`
+        + `<ul><li><strong>Chassis &amp; body details:</strong> truck make and model, GVM, rear overhang, chassis rail width and bed height from ground.</li>`
+        + `<li><strong>Load &amp; platform specs:</strong> heaviest pallet weight, load centre, platform width/depth and whether aluminium or steel platform suits your freight.</li>`
+        + `<li><strong>Electrical &amp; mounting:</strong> 12V or 24V system voltage, rear door or curtain clearance, and Campbellfield VIC pickup or Australia-wide depot delivery.</li></ul>`
+        + `<p><a href="/shop/tail-lifts">Browse all hydraulic tail lifts</a> · <a href="/guides/choosing-a-tail-lift">Read our tail lift buying guide</a></p>`;
+    }
     if (pathname === "/policies") {
       extra = policySections.map(renderPolicySection).join("") + `<p>Last updated ${esc(POLICIES_UPDATED)}.</p>`;
     } else if (/^\/(shipping|returns|warranty|terms|privacy)$/.test(pathname)) {

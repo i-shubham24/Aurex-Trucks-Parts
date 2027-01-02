@@ -251,9 +251,11 @@ export const SUB_CONTENT = {
     intro: "Paddle lock kits for toolboxes, canopies and side doors: a 105 × 25mm left-hand kit and a flush-mount stainless lock with blind mount. Also a recessed stainless paddle lock kit (152 × 320mm) for rear trailer doors with 16mm rods.",
     notes: [
       "Check the handing before ordering: left- and right-hand kits mirror each other. For more paddle locks and handles, see Door Hardware.",
+      "Before replacing a toolbox or side-door paddle lock, measure the cut-out opening, overall faceplate size, mounting hole centres and panel thickness. Recessed 304 stainless paddle kits suit refrigerated, wash-down and rear trailer doors running 16mm vertical rods, while flush blind-mount locks keep fixings concealed on canopies and service bodies.",
     ],
     faqs: [
       { q: "Left or right hand?", a: "It depends on which side the lock's latch must throw. Match the part you're replacing, or tell the counter which way the door opens." },
+      { q: "What measurements help match a replacement paddle lock?", a: "Measure the rectangular cut-out in the door, overall faceplate dimensions, mounting bolt centres and door thickness, and send a photo of the rear latch mechanism to our Campbellfield VIC counter." },
     ],
     guides: ["truck-toolboxes-latches-wheel-nut-accessories", "truck-trailer-door-hardware"],
   },

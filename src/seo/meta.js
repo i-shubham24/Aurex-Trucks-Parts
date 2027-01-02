@@ -393,8 +393,8 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "description": fitDescription(desc),
           "url": SITE + canonicalPath,
           ...(published && { "datePublished": published, "dateModified": modified || published }),
-          "author": { "@id": ORGANIZATION_ID },
-          "publisher": { "@id": ORGANIZATION_ID },
+          "author": { "@type": "Organization", "@id": ORGANIZATION_ID, "name": COMPANY.name },
+          "publisher": { "@type": "Organization", "@id": ORGANIZATION_ID, "name": COMPANY.name, "logo": { "@type": "ImageObject", "url": `${SITE}/logo.jpeg` } },
           "mainEntityOfPage": SITE + canonicalPath,
           "image": [image],
         };
@@ -450,8 +450,8 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "description": fitDescription(desc),
           "url": SITE + path,
           ...(gDate && { "datePublished": gDate, "dateModified": gDate }),
-          "author": { "@id": ORGANIZATION_ID },
-          "publisher": { "@id": ORGANIZATION_ID },
+          "author": { "@type": "Organization", "@id": ORGANIZATION_ID, "name": COMPANY.name },
+          "publisher": { "@type": "Organization", "@id": ORGANIZATION_ID, "name": COMPANY.name, "logo": { "@type": "ImageObject", "url": `${SITE}/logo.jpeg` } },
           "mainEntityOfPage": SITE + path,
           "image": [image],
         };
@@ -620,6 +620,27 @@ export function getPageMeta(pathname, { product = null, productMissing = false, 
           "text": f.a
         }
       }))
+    };
+  }
+
+  if (path === "/about" || path === "/contact") {
+    webPageSchema = {
+      "@context": "https://schema.org",
+      "@type": path === "/contact" ? "ContactPage" : "AboutPage",
+      "@id": `${SITE}${path}#webpage`,
+      "name": title,
+      "url": `${SITE}${path}`,
+      "isPartOf": { "@id": `${SITE}/#website` },
+      "about": { "@id": ORGANIZATION_ID },
+      "mainEntity": {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        "name": COMPANY.name,
+        "url": `${SITE}/`,
+        "telephone": COMPANY.phone.replace(/\s/g, ""),
+        "email": COMPANY.email
+      },
+      "inLanguage": "en-AU"
     };
   }
 

@@ -149,7 +149,7 @@ export function buildPolicies({ company, settings = {} }) {
       intro: `${canonicalEntity} (trading as ${name}) handles personal information in line with the Privacy Act 1988 (Cth) and the Australian Privacy Principles.`,
       body: [
         ["What we collect", [
-          "Account details: your name, email address, phone number and, if you give it, your company name. Passwords are stored in hashed form; we cannot see them.",
+          "Account details: your name, email address, phone number and, if you give it, your business name. Passwords are stored in hashed form; we cannot see them.",
           "Order details: the delivery address, the parts ordered, delivery notes and your payment method and status.",
           "Enquiry details: the vehicle, body and part information, photos and any message you send with a quote request or contact form.",
         ]],
